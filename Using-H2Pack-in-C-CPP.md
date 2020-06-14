@@ -81,7 +81,7 @@ Once your point coordinates changed in your program, you must call `H2P_partitio
 
 H2Pack provides two methods for constructing proxy points for H2 construction: proxy point selection and surface proxy point. 
 
-Proxy point selection is a generic method for constructing proxy points. The following code is a typical way of using it:
+Proxy point selection is a generic method for constructing proxy points. An example code:
 
 ```c
 H2P_dense_mat_t *pp;    // For storing proxy points on each level
@@ -116,7 +116,7 @@ void H2P_generate_proxy_point_ID(
 
 If `tol_norm`, `max_L`, `krnl_param`, or `krnl_eval` is changed, you should call `H2P_generate_proxy_point_ID()` to generate a new set of proxy points. Using the old set of proxy points will lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation construction. However, if only `max_L` is changed and the difference between the old and the new `max_L` is very small, it should be OK to reuse the proxy points. 
 
-For 2D Laplace, 3D Coulomb kernel, 3D Stokes kernel, and 3D RPY kernel, you can also use surface proxy points. The following code is a typical way of using it:
+For 2D Laplace, 3D Coulomb kernel, 3D Stokes kernel, and 3D RPY kernel, you can also use surface proxy points. An example code:
 
 ```c
 H2P_dense_mat_t *pp;

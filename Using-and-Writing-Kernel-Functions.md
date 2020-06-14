@@ -20,7 +20,7 @@ To use these optimized kernels, add `#include "H2Pack_kernels.h"` to your C/C++ 
 * For `kernel_bimv_fptr`, the optimized kernels are named as `<kernel_prefix>_krnl_bimv_intrin_d`, the suffix `_intrin_d` means the function is manually vectorized for double precision.
 * For `krnl_bimv_flop`, the value are named as `<kernel_prefix>_krnl_bimv_flop`. 
 
-Here is the kernel prefix: 
+Kernel naming prefixes: 
 
 | Kernel             | Naming Prefix      |
 | ------------------ | ------------------ |
@@ -32,7 +32,7 @@ Here is the kernel prefix:
 | 3D Stokes          | Stokes             |
 | 3D RPY             | RPY                |
 
-Here is an example code for using 3D Gaussian kernel:
+An example code for using 3D Gaussian kernel:
 
 ```c
 // Kernel configuration
@@ -57,7 +57,7 @@ H2P_build(
 
 ### Writing Your Kernel
 
-It's easy to write your new kernel. To use your new kernel in H2Pack, you need to write a Kernel Matrix Evaluation (KME) function. A KME function MUST use the same definition: 
+To use your new kernel in H2Pack, you need to write a Kernel Matrix Evaluation (KME) function. A KME function MUST use the following definition: 
 
 ```c
 // Input parameters:
@@ -80,10 +80,12 @@ void name_of_your_kernel(
 
 It looks a little scary, but don't be scared! Let me explain it to you. 
 
-A KME function takes two sets of point coordinates and a parameter array as input and returns a kernel matrix. Two sets of point coordinates: `coord0` is a `pt_dim`-by-`ld0` row-major matrix, its first `n0` columns are point coordinates, and `n0` <= `ld0`. `coord1` is a `pt_dim`-by-`ld1` row-major matrix, its first `n1` columns are point coordinates, and `n1` <= `ld1`. The parameter array `krnl_param` contains the parameters used by the kernel. The returning matrix is a row-major matrix of size `n0`-by-`ld1`, its first `n0`-by-`n1` block stores the kernel matrix. Here is an example of a 2D Gaussian kernel:
+A KME function takes two sets of point coordinates and a parameter array as input and returns a kernel matrix. Two sets of point coordinates: `coord0` is a `pt_dim`-by-`ld0` row-major matrix, its first `n0` columns are point coordinates, and `n0` <= `ld0`. `coord1` is a `pt_dim`-by-`ld1` row-major matrix, its first `n1` columns are point coordinates, and `n1` <= `ld1`. The parameter array `krnl_param` contains the parameters used by the kernel. The returning matrix is a row-major matrix of size `n0`-by-`ld1`, its first `n0`-by-`n1` block stores the kernel matrix. 
+
+An example of a 3D Gaussian kernel:
 
 ```c
-void Gaussian_2D_eval_std(
+void Gaussian_3D_eval_std(
     const DTYPE *coord0, const int ld0, const int n0,
     const DTYPE *coord1, const int ld1, const int n1,
     const void *krnl_param, DTYPE *mat, const int ldm
@@ -91,18 +93,20 @@ void Gaussian_2D_eval_std(
 {
     const DTYPE *x0 = coord0 + ld0 * 0, *x1 = coord1 + ld1 * 0;
     const DTYPE *y0 = coord0 + ld0 * 1, *y1 = coord1 + ld1 * 1;
+    const DTYPE *z0 = coord0 + ld0 * 2, *z1 = coord1 + ld1 * 2;
     const DTYPE *krnl_param_ = (DTYPE*) krnl_param;
     const DTYPE l = krnl_param_[0];
     for (int i = 0; i < n0; i++)
     {
-        const DTYPE x0_i = x0[i], y0_i = y0[i];
+        const DTYPE x0_i = x0[i], y0_i = y0[i], z0_i = z0[i];
         DTYPE *kmat_i = kmat + i * ldm;
         #pragma omp simd  // Don't forget it! 
         for (int j = 0; j < n1; j++)
         {
             DTYPE dx = x1[j] - x0_i;
             DTYPE dy = y1[j] - y0_i;
-            DTYPE r2 = dx * dx + dy * dy;
+            DTYPE dz = z1[j] - z0_i;
+            DTYPE r2 = dx * dx + dy * dy + dz * dz;
             kmat_i[j] = DEXP(-l * r2);
         }
     }
@@ -112,6 +116,8 @@ void Gaussian_2D_eval_std(
  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction,![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec in JIT mode, and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul in JIT mode all need to evaluate a large number of kernel matrix blocks.  We know that it would be easier for users to program a function evaluating the kernel function for just a single pair of points.  However, such a single-value kernel function is not efficient enough. A KME function has just a few more lines than a single-value function, but it allows the compiler to vectorize kernel evaluations and get better performance. That's why we need the line `#pragma omp simd`. 
 
 You may also have noticed that we used a function `DEXP()` instead of `exp()`. `DEXP` is a macro defined in `src/include/H2Pack_config.h`, and by default `DEXP` is defined as `exp`. Use `DEXP()` instead of `exp()` allows H2Pack and your kernel to be [used in single precision mode](https://github.com/huanghua1994/H2Pack/wiki/Using-Single-Precision-Mode) without extra work. 
+
+Note, you don't need to worry about (and you should not try) parallelizing your KME function with multiple threads. A KME function should be single-threaded and should only use variables or memory that can be updated by the current thread.
 
 For better ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec performance, please read [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions). Don't worry, you can still use the JIT mode without providing a BKM function. 
 

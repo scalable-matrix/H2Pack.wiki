@@ -22,11 +22,10 @@ The algorithms used in H2Pack are discussed in the following papers:
 * [Using H2Pack in MATLAB](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-MATLAB)
 
 ## Using H2Pack Efficiently
-* [File Structure and H2Pack Datatype](https://github.com/huanghua1994/H2Pack/wiki/File-Structure-and-H2Pack-Datatype)
+
 * [Choosing the Running Mode (AOT/JIT)](https://github.com/huanghua1994/H2Pack/wiki/Choosing-the-Running-Mode)
 * [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)
 * [Using Vector Wrapper Functions in Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions)
-* [Using Single Precision Mode](https://github.com/huanghua1994/H2Pack/wiki/Using-Single-Precision-Mode)
 
 ## Benchmarks
 
