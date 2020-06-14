@@ -1,20 +1,3 @@
-Welcome to the H2Pack wiki!
-
-H2Pack is a high-performance, shared-memory library for constructing and operating with $\mathcal{H}^2$ matrix representations for kernel matrices. In the current version, the operations available are:
-
-* $O(N)$ complexity $\mathcal{H}^2$ matrix representation construction of a kernel matrix
-* $O(N)$ complexity $\mathcal{H}^2$ matrix-vector multiplication
-* $O(N)$ complexity $\mathcal{H}^2$ matrix - dense matrix (multiple vectors) multiplication
-
-H2Pack is written in C99 and provides a C/C++ interface. H2Pack also has experimental Python interface and MATLAB interface with restricted functionality. 
-
-The algorithms used in H2Pack are discussed in the following papers:
-
-* [Interpolative Decomposition via Proxy Points For Kernel Matrices](https://www.cc.gatech.edu/~echow/pubs/xing-chow-simax-2019.pdf)
-* [H2Pack: High-Performance $\mathcal{H}^2$ Matrix Package for Kernel Matrices Using the Proxy Point Method]()
-
-
-
 ## Getting Started
 
 * [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack)
@@ -24,14 +7,18 @@ The algorithms used in H2Pack are discussed in the following papers:
 * [Using H2Pack in MATLAB](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-MATLAB)
 
 ## Using H2Pack Efficiently
-
+* [File Structure and H2Pack Datatype](https://github.com/huanghua1994/H2Pack/wiki/File-Structure-and-H2Pack-Datatype)
 * [Using Vector Wrapper Functions in Kernel Function](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Function)
 * [Writting A Bi-Kernel Matvec (BKM) Function](https://github.com/huanghua1994/H2Pack/wiki/Writing-A-BKM-Function)
+* [Using Single Precision Mode](https://github.com/huanghua1994/H2Pack/wiki/Using-Single-Precision-Mode)
 
 ## Benchmarks
 
-* [On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-On-A-Desktop)
-* [On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-On-A-Server)
+* [On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop)
+* [On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server)
 
+## Last But Not Least
+
+* [Can I ...](https://github.com/huanghua1994/H2Pack/wiki/Can-I)
 
 

@@ -1,1 +1,0 @@
-## Writing A Simple Kernel Function

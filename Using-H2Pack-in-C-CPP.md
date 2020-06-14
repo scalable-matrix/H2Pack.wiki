@@ -1,1 +1,228 @@
 ## Using H2Pack in C/C++
+
+### Step 0: Adding H2Pack Header File
+
+To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. You can also include `H2Pack_kernels.h` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
+
+### Step 1: Initializing a H2Pack Data Structure
+
+Define a pointer to a H2Pack data structure and call `H2P_init()` to initialize a H2Pack data structure. For example, use the following code to initialize a H2Pack data structure for a scalar kernel function (the output of ![](https://latex.codecogs.com/svg.latex?K(x,%20y)) is a scalar) for 3D points and set the relative error threshold to be ![](https://latex.codecogs.com/svg.latex?10^{-6}). 
+
+```c
+H2Pack_t h2pack;
+int pt_dim = 3, krnl_dim = 1;
+DTYPE rel_tol = 1e-6;
+H2P_init(&h2pack, pt_dim, krnl_dim, QR_REL_NRM, &rel_tol);
+```
+
+Here, `DTYPE` is a macro defined in `src/include/H2Pack_config.h`. `DTYPE` controls the floating point data type used in H2Pack. By default, `DTYPE` is defined as `double`. 
+
+The definition of `H2P_init()` is:
+
+```c
+// Input parameters:
+//   pt_dim        : Dimension of point coordinate
+//   krnl_dim      : Dimension of kernel function output
+//   QR_stop_rank  : Partial QR stop criteria: QR_RANK, QR_REL_NRM, or QR_ABS_NRM
+//   QR_stop_param : Pointer to partial QR stop parameter
+// Output parameter:
+//   h2pack_ : Initialized H2Pack structure
+void H2P_init(
+    H2Pack_t *h2pack_, const int pt_dim, const int krnl_dim, 
+    const int QR_stop_type, void *QR_stop_param
+);
+```
+
+For the moment, H2Pack is designed for low-dimensional points and kernels. We tested 2D and 3D points with scalar & tensor kernels.
+
+### Step 2: Partitioning the Points
+
+Call `H2P_partition_points()` to perform hierarchical partitioning for your points. The definition of `H2P_partition_points()` is:
+
+```c
+// Input parameters:
+//   n_point         : Number of points for the kernel matrix
+//   coord           : Size pt_dim * n_point, each column is the coordinate of a point
+//   max_leaf_points : Maximum point in a leaf node's box. If <= 0, will use 200 for
+//                     2D points and 400 for other dimensions
+//   max_leaf_size   : Maximum size of a leaf node's box. If == 0, max_leaf_points
+//                     will be the only restriction.
+//   h2pack          : H2Pack structure initialized using H2P_init()
+// Output parameter:
+//   h2pack : H2Pack structure with point partitioning info
+void H2P_partition_points(
+    H2Pack_t h2pack, const int n_point, const DTYPE *coord, 
+    int max_leaf_points, DTYPE max_leaf_size
+);
+```
+
+Here is an example of storing the `coord` array. Assume that we have 10000 3D points and the i-th point has coordinate (i.1, i.2, i.3). The `coord ` array should be `[0.1, 1.1, 2.1, ..., 9999.1, 0.2, 1.2, 2.2, ..., 9999.2, 0.3, 1.3, 2.3, ..., 9999.3]`. 
+
+Usually, you can use `max_leaf_points = 0` and `max_leaf_size = 0` for `H2P_partition_points()`. A special case is using the RPY kernel. We need to ensure the size of each leaf box >= 2 * max(radii), so use the following code *before* calling `H2P_partition_points()`: 
+
+```c
+DTYPE max_leaf_size = 0.0;
+int max_leaf_points = 0;    // You can change this value
+H2P_run_RPY(h2pack);        // Enable special internal settings for RPY kernel
+DTYPE *radii = coord + pt_dim * n_point; 
+for (int i = 0; i < n_point; i++)
+    max_leaf_size = (max_leaf_size < radii[i]) ? radii[i] : max_leaf_size;
+max_leaf_size *= 4.0;
+H2P_partition_points(h2pack, n_point, coord, max_leaf_points, max_leaf_size);
+```
+
+Here `coord` is a (pt_dim+1)-by-n_point matrix instead of a pt_dim-by-n_point matrix. The last row of `coord` contains particle radii. 
+
+Note, the point coordinates stored in `h2pack->coord` are reordered for performance. Array `h2pack->coord_idx` stores the mappings from `h2pack->coord` to the input points: the i-th point in `h2pack->coord` is the `h2pack->coord_idx[i]`-th point in the input `coord` array. The input and output vector/matrix of  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplication should also be adjusted according to  `h2pack->coord_idx`. 
+
+Once your point coordinates changed in your program, you must call `H2P_partition_points()` again.
+
+### Step 3: Preparing Proxy Points for H2 Construction
+
+H2Pack provides two methods for constructing proxy points for H2 construction: proxy point selection and surface proxy point. 
+
+Proxy point selection is a generic method for constructing proxy points. The following code is a typical way of using it:
+
+```c
+H2P_dense_mat_t *pp;    // For storing proxy points on each level
+void *krnl_param = NULL;
+kernel_eval_fptr krnl_eval = Coulomb_3D_eval_intrin_d;
+DTYPE max_L = h2pack->enbox[h2pack->root_idx * 2 * pt_dim + pt_dim];
+H2P_generate_proxy_point_ID(
+    pt_dim, krnl_dim, rel_tol, h2pack->max_level, 
+    h2pack->min_adm_level, max_L, krnl_param, krnl_eval, &pp
+);
+```
+
+For `krnl_param` and `krnl_eval`, please read [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions). `max_L` is the size of the enclosing box of all points. The definition of `H2P_generate_proxy_point_ID()` is:
+
+```c
+// Input parameters:
+//   pt_dim      : Dimension of point coordinate
+//   krnl_dim    : Dimension of tensor kernel's return
+//   max_level   : Maximum level (included) of a H2 tree, (root level == 0)
+//   start_level : Minimum level that needs proxy points
+//   max_L       : The size of the root node's enclosing box
+//   krnl_eval   : Pointer to kernel matrix evaluation function
+//   krnl_param  : Pointer to kernel function parameter array
+// Output parameter:
+//   pp_  : Array of proxy points for each level
+void H2P_generate_proxy_point_ID(
+    const int pt_dim, const int krnl_dim, const DTYPE tol_norm, const int max_level, 
+    const int start_level, DTYPE max_L, const void *krnl_param, 
+    kernel_eval_fptr krnl_eval, H2P_dense_mat_t **pp_
+);
+```
+
+If `tol_norm`, `max_L`, `krnl_param`, or `krnl_eval` is changed, you should call `H2P_generate_proxy_point_ID()` to generate a new set of proxy points. Using the old set of proxy points will lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation construction. However, if only `max_L` is changed and the difference between the old and the new `max_L` is very small, it should be OK to reuse the proxy points. 
+
+For 2D Laplace, 3D Coulomb kernel, 3D Stokes kernel, and 3D RPY kernel, you can also use surface proxy points. The following code is a typical way of using it:
+
+```c
+H2P_dense_mat_t *pp;
+DTYPE max_L = h2pack->enbox[h2pack->root_idx * 2 * pt_dim + pt_dim];
+int xpt_dim = pt_dim;   // If you are using RPY kernel, xpt_dim = pt_dim + 1
+int num_pp, num_pp_dim = ceil(-log10(rel_tol)) - 1;
+if (num_pp_dim < 4 ) num_pp_dim = 4;
+if (num_pp_dim > 10) num_pp_dim = 10;
+if (pt_dim == 2) num_pp = 2 * pt_dim * num_pp_dim;
+if (pt_dim == 3) num_pp = 2 * pt_dim * num_pp_dim * num_pp_dim;
+H2P_generate_proxy_point_surface(
+    pt_dim, xpt_dim, num_pp, h2pack->max_level, 
+    h2pack->min_adm_level, max_L, &pp
+);
+```
+
+The definition of `H2P_generate_proxy_point_surface()` is:
+
+```c
+// Input parameters:
+//   pt_dim      : Dimension of point coordinate
+//   xpt_dim     : Dimension of extended point coordinate 
+//                 (for RPY xpt_dim == pt_dim+1, otherwise xpt_dim == pt_dim)
+//   min_npts    : Minimum number of proxy points on the box surface
+//   max_level   : Maximum level (included) of a H2 tree, (root level == 0)
+//   start_level : Minimum level that needs proxy points
+//   max_L       : The size of the root node's enclosing box
+// Output parameter:
+//   pp_  : Array of proxy points for each level
+void H2P_generate_proxy_point_surface(
+    const int pt_dim, const int xpt_dim, const int min_npts, const int max_level, 
+    const int start_level, DTYPE max_L, H2P_dense_mat_t **pp_
+);
+```
+
+If `tol_norm` or `max_L` is changed, you should call `H2P_generate_proxy_point_surface()` to generate a new set of proxy points. Using the old set of proxy points will lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation construction. However, if only `max_L` is changed and the difference between the old and the new `max_L` is very small, it should be OK to reuse the proxy points. 
+
+To delete a set of proxy points, use the following code:
+
+```c
+for (int i = 0; i <= h2pack->max_level; i++)
+    H2P_dense_mat_destroy(pp[i]);
+```
+
+### Step 4: Constructing H2 representation
+
+Call `H2P_build()` to construct the  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation. The definition of `H2P_build()` is:
+
+```c
+// Input parameters:
+//   h2pack          : H2Pack structure with point partitioning info
+//   pp              : Array of proxy points for each level
+//   BD_JIT          : 0 or 1, if B and D matrices are computed just-in-time in matvec
+//   krnl_param      : Pointer to kernel function parameter array
+//   krnl_eval       : Pointer to kernel matrix evaluation function
+//   krnl_bimv       : Pointer to kernel matrix bi-matvec function
+//   krnl_bimv_flops : FLOPs needed in kernel bi-matvec
+// Output parameter:
+//   h2pack : H2Pack structure with H2 representation matrices
+void H2P_build(
+    H2Pack_t h2pack, H2P_dense_mat_t *pp, const int BD_JIT, void *krnl_param, 
+    kernel_eval_fptr krnl_eval, kernel_bimv_fptr krnl_bimv, const int krnl_bimv_flops
+);
+```
+
+`BD_JIT` controls if H2Pack is running in ahead-of-time (AOT) construction mode or just-in-time (JIT) construction mode. If `BD_JIT = 0`, H2Pack will compute and store all  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation data but also consumes more memory. If `BD_JIT = 1`, H2Pack will skip the computation of some matrices in  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation, and compute these matrices when needed. For more information, please read [Choosing the Running Mode (AOT/JIT)](https://github.com/huanghua1994/H2Pack/wiki/Choosing-the-Running-Mode). 
+
+If your proxy points are generated by `H2P_generate_proxy_point_ID()`, you should use the same `krnl_param` and `krnl_eval` for `H2P_build`. `krnl_bimv` could be set as `NULL` if you don't know what to use and `krnl_bimv_flops` is only used for generating statistic information (for more information, please read [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)). 
+
+### Step 5: Multiplying the H2 Representation with Vector / Matrix
+
+Again, please check if you need to adjust the input and output vector/matrix of  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplication using `h2pack->coord_idx`.
+
+To multiply the constructed  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation with a vector (![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec), call `H2P_matvec()`. The definition of `H2P_matvec()` is:
+
+```c
+// Input parameters:
+//   h2pack : H2Pack structure with H2 representation
+//   x      : Size h2pack->krnl_mat_size, input dense vector
+// Output parameter:
+//   y      : Size h2pack->krnl_mat_size, output dense vector
+void H2P_matvec(H2Pack_t h2pack, const DTYPE *x, DTYPE *y);
+```
+
+To multiply the constructed  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation with multiple vectors (a dense matrix, ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul), you can call `H2P_matvec` multiple times (if these vectors are stored in column-major format) or call `H2P_matmul()`. The definition of `H2P_matmul()` is:
+
+```c
+// Input parameters:
+//   h2pack : H2Pack structure with H2 representation
+//   layout : CblasRowMajor/CblasColMajor if x & y are stored in row/column-major style
+//   n_vec  : Number of column vectors in mat_x
+//   mat_x  : Size >= h2pack->krnl_mat_size * ldx, input dense matrix, the leading 
+//            h2pack->krnl_mat_size-by-n_vec part of mat_x will be used
+//   ldx    : Leading dimension of mat_x, should >= n_vec if layout == CblasRowMajor,
+//            should >= h2pack->krnl_mat_size if layout == CblasColMajor
+//   ldy    : Leading dimension of mat_y, the same requirement of ldx
+// Output parameter:
+//   mat_y  : Size is the same as mat_x, output dense matrix, mat_y := A_{H2} * mat_x
+void H2P_matmul(
+    H2Pack_t h2pack, const CBLAS_LAYOUT layout, const int n_vec, 
+    const DTYPE *mat_x, const int ldx, DTYPE *mat_y, const int ldy
+);
+```
+
+For performance comparison between calling multiple `H2P_matvec` and calling a single `H2P_matmul`, please read [Benchmarks On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop) and [Benchmarks On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server). 
+
+### Step 6: Destroying a H2Pack structure
+
+Call `H2Pack_destroy(h2pack)` to destroy the H2Pack structure pointed by `h2pack`. Before destroying it, you can call `H2P_print_statistic(h2pack)` to print statistic information of the H2Pack structure pointed by `h2pack`.
