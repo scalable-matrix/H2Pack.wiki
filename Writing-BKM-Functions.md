@@ -58,7 +58,7 @@ void Gaussian_3D_krnl_bimv_std(
             DTYPE dz = z1[j] - z0_i;
             DTYPE r2 = dx * dx + dy * dy + dz * dz;
             DTYPE kval = DEXP(-l * r2);
-			sum_i += kval * x_in_0[j];
+            sum_i += kval * x_in_0[j];
             x_out_1[j] += kval * x_in_1_i;
         }
         x_out_0[i] += sum_i;

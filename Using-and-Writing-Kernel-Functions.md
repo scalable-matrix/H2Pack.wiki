@@ -22,15 +22,15 @@ To use these optimized kernels, add `#include "H2Pack_kernels.h"` to your C/C++ 
 
 Kernel naming prefixes: 
 
-| Kernel             | Naming Prefix      |
-| ------------------ | ------------------ |
-| 2D Laplace         | Laplace_2D         |
-| 3D Coulomb         | Coulomb_3D         |
-| 2D & 3D Gaussian   | Gaussian\_{2, 3}D  |
-| 2D & 3D Matern 3/2 | Matern32\_{2, 3}D  |
-| 2D & 3D Quadratic  | Quadratic_\{2, 3}D |
-| 3D Stokes          | Stokes             |
-| 3D RPY             | RPY                |
+| Kernel             | Naming Prefix     |
+| ------------------ | ----------------- |
+| 2D Laplace         | Laplace_2D        |
+| 3D Coulomb         | Coulomb_3D        |
+| 2D & 3D Gaussian   | Gaussian_{2, 3}D  |
+| 2D & 3D Matern 3/2 | Matern32_{2, 3}D  |
+| 2D & 3D Quadratic  | Quadratic_{2, 3}D |
+| 3D Stokes          | Stokes            |
+| 3D RPY             | RPY               |
 
 An example code for using 3D Gaussian kernel:
 

@@ -16,9 +16,9 @@ The beginning part in `x86_intrin_wrapper.h` lists all supported functions and t
 
 For BKM functions, H2Pack guarantees that:
 
-* `n{0,1}` are multiples of SIMD_LEN_{S, D};
-* The lengths of `x\_{in,out}\_{0,1}` are multiples of (SIMD_LEN_{S,D} * H2Pack->krnl\_dim);
-* The addresses of `coord{0,1}`, `x\_{in,out}\_{0,1}` are aligned to (SIMD_LEN_{S,D} * sizeof(DTYPE)).
+* `n{0,1}` are multiples of `SIMD_LEN_{S, D}`;
+* The lengths of `x_{in,out}_{0,1}` are multiples of (`SIMD_LEN_{S,D}` * `krnl_dim`);
+* The addresses of `coord{0,1}`, `x_{in,out}_{0,1}` are aligned to (`SIMD_LEN_{S,D}` * sizeof(DTYPE)).
 
 Therefore, you don't need to handle remainder loop in BKM function. 
 
