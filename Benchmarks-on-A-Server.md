@@ -32,7 +32,7 @@ For all tested kernel functions and types of point set, the relative errors of  
 
 For the strong scalability (fixed problem size) tests, we test the 3D Laplace kernel with a *ball* point set of size 200000 points and with 1e-6 prescribed relative error.  The figure below shows the timings of  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction ("build") and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec ("matvec") of H2Pack in AOT and JIT modes.
 
-
+[[images/scaling.png]]
 
 For both modes,  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction does not fully scale to all the cores. The reason is that the performance of  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction is limited by memory bandwidth. Intel VTune reports that  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction uses more than 85% of available memory bandwidth. 
 
@@ -64,5 +64,5 @@ We can see that both automatic and manual vectorization of KME and BKM functions
 
 The following figure shows the timings of  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul to multiply different numbers of vectors in AOT and JIT modes. 3D Laplace kernel, a *ball* point set with 1.6 million points, and prescribed relative error 1e-6 are used. We can see that the runtime of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul increases much more slowly with the number of vectors compared to ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec. 
 
-
+[[images/matmul.png]]
 
