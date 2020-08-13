@@ -33,7 +33,7 @@ H2Pack also provides experimental functions for constructing and operating with 
 * [Using H2Pack in Python](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
 * [Using H2Pack for HSS-related Computations]()
 
-## Advanced Usage for Better Efficiently
+## Advanced Usage for Better Efficiency
 
 * [Choosing the Running Mode (AOT/JIT)](https://github.com/huanghua1994/H2Pack/wiki/Choosing-the-Running-Mode)
 * [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)
