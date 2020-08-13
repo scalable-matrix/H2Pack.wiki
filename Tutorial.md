@@ -126,7 +126,7 @@ Array `h2pack->coord_idx` stores the mappings from `h2pack->coord` to the input 
 When doing ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications, the input and output vectors/matrices should be reordered accordingly using `h2pack->coord_idx`. 
 
 
-## Step 3: Prepare proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
+## Step 3: Select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
 H2Pack provides two methods to select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
