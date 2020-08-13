@@ -3,9 +3,9 @@ Presently, H2Pack supports kernel matrices of form ![](https://latex.codecogs.co
 
 The major functions provided are:
 
-* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix representation construction for a kernel matrix
+* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix representation construction for a kernel matrix using the proxy point method
 * ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-vector multiplication
-* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-dense matrix  multiplication (i.e., ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with multiple vectors)
+* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-dense matrix  multiplication
 
 H2Pack is written in C99, and provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the repo.
 
@@ -14,9 +14,10 @@ The algorithms used in H2Pack are discussed in the following papers:
 * [Interpolative Decomposition via Proxy Points For Kernel Matrices](https://www.cc.gatech.edu/~echow/pubs/xing-chow-simax-2019.pdf)
 * [H2Pack: High-Performance H2 Matrix Package for Kernel Matrices Using the Proxy Point Method]()
 
-H2Pack also provides additional, experimental functions for constructing and operating with HSS matrix representations: 
+**Additional Features:**
+H2Pack also provides experimental functions for constructing and operating with HSS matrix representations: 
  
-* HSS matrix representation construction for a kernel matrix
+* HSS matrix representation construction for a kernel matrix using the proxy point method 
 * HSS matrix-vector multiplication
 * General ULV decomposition of HSS matrix representation
 * ULV Cholesky decomposition of SPD HSS matrix representation
@@ -27,7 +28,7 @@ H2Pack also provides additional, experimental functions for constructing and ope
 
 * [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack)
 * [Using H2Pack in C/C++](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-C-CPP)
-*  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
+* [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
 * [Using H2Pack in Python](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
 * [Using H2Pack in MATLAB](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-MATLAB)
 
