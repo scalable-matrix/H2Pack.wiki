@@ -1,16 +1,26 @@
-H2Pack is a high-performance, shared-memory library for constructing and operating with ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representations for kernel matrices. In the current version, the operations available are:
+H2Pack is a high-performance, shared-memory library for constructing and operating with ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representations for kernel matrices. 
+Presently, H2Pack supports kernel matrices of form ![](https://latex.codecogs.com/svg.latex?K(X,X)) defined by a translationally-invariant, symmetric kernel function ![](https://latex.codecogs.com/svg.latex?K(x,y)) (e.g., Gaussian, Matern, Laplace, and Stokes kernels) and a point set ![](https://latex.codecogs.com/svg.latex?X) in low-dimensional space (e.g., 1D, 2D, and 3D).
 
-* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix representation construction of a kernel matrix
+The major functions provided are:
+
+* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix representation construction for a kernel matrix
 * ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-vector multiplication
-* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix - dense matrix (multiple vectors) multiplication
+* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-dense matrix  multiplication (i.e., ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with multiple vectors)
 
-H2Pack is written in C99 and provides a C/C++ interface. H2Pack also has experimental Python interface and MATLAB interface with restricted functionality. 
+H2Pack is written in C99, and provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the repo.
 
 The algorithms used in H2Pack are discussed in the following papers:
 
 * [Interpolative Decomposition via Proxy Points For Kernel Matrices](https://www.cc.gatech.edu/~echow/pubs/xing-chow-simax-2019.pdf)
 * [H2Pack: High-Performance H2 Matrix Package for Kernel Matrices Using the Proxy Point Method]()
 
+H2Pack also provides additional, experimental functions for constructing and operating with HSS matrix representations: 
+ 
+* HSS matrix representation construction for a kernel matrix
+* HSS matrix-vector multiplication
+* General ULV decomposition of HSS matrix representation
+* ULV Cholesky decomposition of SPD HSS matrix representation
+* Direct solve of HSS matrix representation based on the ULV decomposition
 
 
 ## Getting Started
