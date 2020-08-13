@@ -1,6 +1,6 @@
-Goal: demonstrate the H2 matrix-vector multiplication accuracy for different kernel functions and different relative error thresholds.
+**Goal:** demonstrate the H2 matrix-vector multiplication accuracy for different kernel functions and different relative error thresholds.
 
-Basic Idea: test on different kernels and different relative error thresholds, and list the H2 matrix-vector multiplication errors. 
+**Idea:** test on different kernels and different relative error thresholds, and list the H2 matrix-vector multiplication errors. 
 
 ## Test setting 
 Test settings
