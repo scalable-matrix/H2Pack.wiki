@@ -7,7 +7,7 @@ These two modes provide trade-offs between storage, computation, and communicati
 ### Some Mathematics
 In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation of kernel matrix ![img](https://latex.codecogs.com/svg.latex?K(X,X)), there are two components that simply kernel matrix blocks
 * inadmissible dense blocks ![](https://latex.codecogs.com/svg.latex?D_{ij}=K(X_i,X_j)) for adjacent or identical point clusters ![img](https://latex.codecogs.com/svg.latex?X_i,%20X_j) in the leaf level
-* intermediate blocks ![](https://latex.codecogs.com/svg.latex?B_{ij}=K(X_i^\text{id},X_j^\text{id})) for the low-rank approximation of admissible blocks ![](https://latex.codecogs.com/svg.latex?K(X_i,X_j)\approx%20U_iK(X_i^\text{id},X_j^\text{id})U_j^T)
+* intermediate blocks ![](https://latex.codecogs.com/svg.latex?B_{ij}=K(X_i^\text{id},X_j^\text{id})) for the low-rank approximation of admissible blocks ![](https://latex.codecogs.com/svg.latex?K(X_i,X_j)\approx%20U_iK(X_i^\text{id},X_j^\text{id})U_j^T)  
 
 where all these kernel blocks can be easily computed using the kernel function and the corresponding point. 
 
@@ -15,7 +15,7 @@ where all these kernel blocks can be easily computed using the kernel function a
 In AOT mode, these ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) and ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) are precomputed and stored in memory during ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix construction. 
 In JIT mode, these blocks are constructed temporarily in ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix-vector and  ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix-matrix multiplications, and are discarded after usage. 
 
-### Advantages of the two modes
+### Respective advantages of the two modes
 The AOT mode is designed to avoid redundant calculation when the kernel function evaluation is expensive. 
 For example, kernel functions with transcendental arithmetic, e.g., exponential and logarithmic functions, 
 have much higher evaluation cost than those without transcendental arithmetic. 
@@ -25,7 +25,7 @@ and thus takes significantly more communication cost than the JIT mode.
 
 The JIT mode is designed to reduce the storage cost of an ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix representation.
 The size of all ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) and ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) blocks usually can usually be 10 to 100 times larger than the remaining ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix components. By not storing ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) and  ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) blocks, H2Pack in the JIT mode can handle much larger kernel matrices. 
-Also, in some cases with sufficiently fast CPUs, the additional computation cost of these kernel blocks in the JIT mode can actually be less than the additional communication cost in the AOT mode, leading to a faster multiplication in the JIT mode. 
+In some cases with fast CPUs, the runtime for computing these kernel blocks in the JIT mode can actually be cheaper than the runtime for fethcing these blocks from memory in the AOT mode, leading to a faster multiplication in the JIT mode. 
 
 In general, the performance of ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix-vector and ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix-matrix multiplications in the AOT/JIT mode depend on: 
 
