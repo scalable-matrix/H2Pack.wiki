@@ -29,16 +29,16 @@ H2Pack also provides functions for constructing and applying HSS matrix represen
 ## Getting Started
 
 * [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack)
-* [Using H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack)
+* [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack)
 * [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
-* [Choosing Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack)
-* [Using H2Pack in Python](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
-* [Using H2Pack for HSS Computation](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-for-HSS-Computation)
+* [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack)
+* [HSS-Related Computations](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-for-HSS-Computation)
 
-## Advanced Usage for Better Efficiency
+## Advanced Configurations and Tools
 
-* [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)
-* [Using Vector Wrapper Functions in Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions)
+* [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)
+* [Vector Wrapper Functions in Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions)
+* [Python Interface](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
 
 
 ## Benchmarks
