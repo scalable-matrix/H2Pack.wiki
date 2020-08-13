@@ -37,7 +37,7 @@ H2Pack also provides functions for constructing and applying HSS matrix represen
 ## Advanced Configurations and Tools
 
 * [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)
-* [Vector Wrapper Functions in Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions)
+* [Vector Wrapper Functions for Kernel Evaluations](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions)
 * [Python Interface](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
 
 
