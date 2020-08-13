@@ -1,3 +1,28 @@
+# Outline of H2Pack
+## Input
+To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation of a kernel matrix ![](https://latex.codecogs.com/svg.latex?K(X,X)), users need to provide the following inputs: 
+
+* Point set ![](https://latex.codecogs.com/svg.latex?X)
+  * `pt_dim`: dimension of the space where the points are (presently only support 1D, 2D, and 3D)
+  * `n_point`: number of the points 
+  * `coord`: coordinates of the points, of dimension `pt_dim * n_point`
+* Kernel function ![](https://latex.codecogs.com/svg.latex?K(x,y))
+  * `krnl_eval`: a function handler that takes two sets of points ![](https://latex.codecogs.com/svg.latex?X_0,%20Y_0) and outputs kernel block ![](https://latex.codecogs.com/svg.latex?K(X_0,Y_0))
+  * `krnl_dim`: the dimension of kernel function, e.g., scalar kernel like Gaussian has `krnl_dim = 1` and tensor kernels like Stokes has `krnl_dim = 3`
+* Parameter for the low-rank approximation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction 
+  * `rel_tol` with compression mode `QR_REL_NRM`: a relative error threshold for involved low-rank approximation
+  * `abs_tol` with compression mode `QR_ABS_NRM`: an absolute error threshold for involved low-rank approximation
+  * `rank` with compression mode `QR_RANK`: a fixed rank for involved low-rank approximation
+  
+  **Note:** `rel_tol` with `QR_REL_NRM` is usually preferred and could provide ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with relative error around ![](https://latex.codecogs.com/svg.latex?O)(`rel_tol`)
+
+## Basic framework
+1. Initialize an H2Pack data structure 
+2. Hierarchical partitioning of the point set `coord`, which bisects each dimension and is associated with a 2-/4-/8-ary partition tree for 1D/2D/3D points
+3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
+4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
+5. 
+
 ## Using H2Pack in C/C++
 
 ### Step 0: Adding H2Pack Header File
