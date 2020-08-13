@@ -1,6 +1,6 @@
 # Outline of H2Pack
 ## Input
-To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation of a kernel matrix ![](https://latex.codecogs.com/svg.latex?K(X,X)), users need to provide the following inputs: 
+To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation of a kernel matrix ![](https://latex.codecogs.com/svg.latex?K(X,X)), the following inputs are needed: 
 
 * Point set ![](https://latex.codecogs.com/svg.latex?X)
   * `pt_dim`: dimension of the space where the points are (presently only support 1D, 2D, and 3D)
@@ -16,31 +16,49 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
   
   **Note:** `rel_tol` with `QR_REL_NRM` is usually preferred and could provide ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with relative error around ![](https://latex.codecogs.com/svg.latex?O)(`rel_tol`)
 
-## Basic framework
-1. Initialize an H2Pack data structure 
-2. Hierarchical partitioning of the point set `coord`, which bisects each dimension and is associated with a 2-/4-/8-ary partition tree for 1D/2D/3D points
-3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
-4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
-5. 
+## Framework
+The typical usage of H2Pack involves the following ordered steps: 
+1. Initialize an H2Pack data structure
+<br/>  **Involved function:** `H2P_init()`
+  
+2. Hierarchically partition the point set `coord`, which bisects each dimension and is associated with a 2-/4-/8-ary partition tree for 1D/2D/3D points
+<br/>  **Involved function:** `H2P_partition_points()`  
 
-## Using H2Pack in C/C++
+3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. Two different choices:  
+    3.1. `H2P_generate_proxy_point_surface()` selects proxy surface points. It works for kernels from potential theory such as 2D/3D Laplace kernels and takes negligible precomputation cost  
+    3.2. `H2P_generate_proxy_point_ID()` selects proxy points via a numerical method. It works for general kernels and takes expensive precomputation cost  
+
+4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
+<br/>  **Involved function:** `H2P_build()`
+
+5. Multiply the constructed ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by vectors 
+<br/>  **Involved function:** `H2P_matmul()` and `H2P_matvec()`
+
+6. Destroy the H2Pack data structure
+<br/>  **Involved function:** `H2Pack_destroy()`
+
+
+
+# Detailed usage of H2Pack 
 
 ### Step 0: Adding H2Pack Header File
 
-To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. You can also include `H2Pack_kernels.h` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
+To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. You can also add `#include "H2Pack_kernels.h"` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
 
-### Step 1: Initializing a H2Pack Data Structure
+### Step 1: Initialize an H2Pack data structure
 
 Define a pointer to a H2Pack data structure and call `H2P_init()` to initialize a H2Pack data structure. For example, use the following code to initialize a H2Pack data structure for a scalar kernel function (the output of ![](https://latex.codecogs.com/svg.latex?K(x,%20y)) is a scalar) for 3D points and set the relative error threshold to be ![](https://latex.codecogs.com/svg.latex?10^{-6}). 
 
 ```c
-H2Pack_t h2pack;
 int pt_dim = 3, krnl_dim = 1;
 DTYPE rel_tol = 1e-6;
+kernel_eval_fptr krnl_eval = Coulomb_3D;
+void *krnl_param = NULL
+H2Pack_t h2pack;
 H2P_init(&h2pack, pt_dim, krnl_dim, QR_REL_NRM, &rel_tol);
 ```
 
-Here, `DTYPE` is a macro defined in `src/include/H2Pack_config.h`. `DTYPE` controls the floating point data type used in H2Pack. By default, `DTYPE` is defined as `double`. 
+**Note:**`DTYPE` is a macro defined in `src/include/H2Pack_config.h`. `DTYPE` controls the floating point data type used in H2Pack, and by default is defined as `double`. 
 
 The definition of `H2P_init()` is:
 
@@ -49,30 +67,28 @@ The definition of `H2P_init()` is:
 //   pt_dim        : Dimension of point coordinate
 //   krnl_dim      : Dimension of kernel function output
 //   QR_stop_rank  : Partial QR stop criteria: QR_RANK, QR_REL_NRM, or QR_ABS_NRM
-//   QR_stop_param : Pointer to partial QR stop parameter
+//   QR_stop_param : Pointer to QR stop parameter
 // Output parameter:
-//   h2pack_ : Initialized H2Pack structure
+//   h2pack_ : Initialized H2Pack data structure
 void H2P_init(
     H2Pack_t *h2pack_, const int pt_dim, const int krnl_dim, 
     const int QR_stop_type, void *QR_stop_param
 );
 ```
 
-For the moment, H2Pack is designed for low-dimensional points and kernels. We tested 2D and 3D points with scalar & tensor kernels.
+### Step 2: Hierarchically partition the point set
 
-### Step 2: Partitioning the Points
-
-Call `H2P_partition_points()` to perform hierarchical partitioning for your points. The definition of `H2P_partition_points()` is:
+Call `H2P_partition_points()` to perform the hierarchical partitioning for your points. The definition of `H2P_partition_points()` is:
 
 ```c
 // Input parameters:
-//   n_point         : Number of points for the kernel matrix
+//   n_point         : Number of points
 //   coord           : Size pt_dim * n_point, each column is the coordinate of a point
 //   max_leaf_points : Maximum point in a leaf node's box. If <= 0, will use 200 for
-//                     2D points and 400 for other dimensions
-//   max_leaf_size   : Maximum size of a leaf node's box. If == 0, max_leaf_points
+//                     2D points and 400 for 3D
+//   max_leaf_size   : Maximum edge length of a leaf node's box. If == 0, max_leaf_points
 //                     will be the only restriction.
-//   h2pack          : H2Pack structure initialized using H2P_init()
+//   h2pack          : H2Pack data structure initialized using H2P_init()
 // Output parameter:
 //   h2pack : H2Pack structure with point partitioning info
 void H2P_partition_points(
@@ -80,10 +96,9 @@ void H2P_partition_points(
     int max_leaf_points, DTYPE max_leaf_size
 );
 ```
+Usually, you can use `max_leaf_points = 0` and `max_leaf_size = 0` for `H2P_partition_points()`. 
 
-Here is an example of storing the `coord` array. Assume that we have 10000 3D points and the i-th point has coordinate (i.1, i.2, i.3). The `coord ` array should be `[0.1, 1.1, 2.1, ..., 9999.1, 0.2, 1.2, 2.2, ..., 9999.2, 0.3, 1.3, 2.3, ..., 9999.3]`. 
-
-Usually, you can use `max_leaf_points = 0` and `max_leaf_size = 0` for `H2P_partition_points()`. A special case is using the RPY kernel. We need to ensure the size of each leaf box >= 2 * max(radii), so use the following code *before* calling `H2P_partition_points()`: 
+<!--A special case is using the RPY kernel. We need to ensure the size of each leaf box >= 2 * max(radii), so use the following code *before* calling `H2P_partition_points()`: 
 
 ```c
 DTYPE max_leaf_size = 0.0;
@@ -95,31 +110,33 @@ for (int i = 0; i < n_point; i++)
 max_leaf_size *= 4.0;
 H2P_partition_points(h2pack, n_point, coord, max_leaf_points, max_leaf_size);
 ```
-
 Here `coord` is a (pt_dim+1)-by-n_point matrix instead of a pt_dim-by-n_point matrix. The last row of `coord` contains particle radii. 
+NOTE_XIN: let's consider a specific section for PRY kernel after our paper is published or uploaded to Arxiv'
+-->
 
-Note, the point coordinates stored in `h2pack->coord` are reordered for performance. Array `h2pack->coord_idx` stores the mappings from `h2pack->coord` to the input points: the i-th point in `h2pack->coord` is the `h2pack->coord_idx[i]`-th point in the input `coord` array. The input and output vector/matrix of  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplication should also be adjusted according to  `h2pack->coord_idx`. 
+**Note:** After the hierarchical partitioning, a set of preordered point coordinates is stored in `h2pack->coord` for performance.
+Array `h2pack->coord_idx` stores the mappings from `h2pack->coord` to the input point set `coord`: the i-th point in `h2pack->coord` is the `h2pack->coord_idx[i]`-th point in `coord`.
+When doing ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications, the input and output vectors/matrices should be reordered accordingly using `h2pack->coord_idx`. 
 
-Once your point coordinates changed in your program, you must call `H2P_partition_points()` again.
 
-### Step 3: Preparing Proxy Points for H2 Construction
+### Step 3: Prepare proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
-H2Pack provides two methods for constructing proxy points for H2 construction: proxy point selection and surface proxy point. 
+H2Pack provides two methods to select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
-Proxy point selection is a generic method for constructing proxy points. An example code:
+The first is a numerical selection scheme that works for general kernel function. An example code:
 
 ```c
-H2P_dense_mat_t *pp;    // For storing proxy points on each level
-void *krnl_param = NULL;
-kernel_eval_fptr krnl_eval = Coulomb_3D_eval_intrin_d;
-DTYPE max_L = h2pack->enbox[h2pack->root_idx * 2 * pt_dim + pt_dim];
+// For storing proxy points on each level
+H2P_dense_mat_t *pp;    
+// The edge length of the root box enclosing all the points
+DTYPE max_L = h2pack->enbox[h2pack->root_idx * 2 * pt_dim + pt_dim];   
 H2P_generate_proxy_point_ID(
     pt_dim, krnl_dim, rel_tol, h2pack->max_level, 
     h2pack->min_adm_level, max_L, krnl_param, krnl_eval, &pp
 );
 ```
 
-For `krnl_param` and `krnl_eval`, please read [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions). `max_L` is the size of the enclosing box of all points. The definition of `H2P_generate_proxy_point_ID()` is:
+For `krnl_param` and `krnl_eval`, please read [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions). The definition of `H2P_generate_proxy_point_ID()` is:
 
 ```c
 // Input parameters:
