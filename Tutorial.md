@@ -11,7 +11,7 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
   * `krnl_param`: possible parameters for the kernel function
   * `krnl_dim`: the dimension of kernel function, e.g., scalar kernel like Gaussian has `krnl_dim = 1` and tensor kernels like Stokes has `krnl_dim = 3`
   
-  **Note:** For actual form of `krnl_param` and `krnl_eval`, please read [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions). 
+  **Note:** Please see [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) for how to apply and define `krnl_param` and `krnl_eval`. 
 * Parameter for the low-rank approximation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction 
   * `rel_tol` with compression mode `QR_REL_NRM`: a relative error threshold for involved low-rank approximation
   * `abs_tol` with compression mode `QR_ABS_NRM`: an absolute error threshold for involved low-rank approximation
