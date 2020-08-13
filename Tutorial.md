@@ -48,7 +48,7 @@ The typical usage of H2Pack involves the following ordered steps:
 
 # Detailed usage of H2Pack 
 
-## Step 0: Adding H2Pack Header File
+## Step 0: Add H2Pack header file and Compiling
 
 To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. You can also add `#include "H2Pack_kernels.h"` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
 
