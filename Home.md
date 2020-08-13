@@ -44,11 +44,11 @@ H2Pack also provides functions for constructing and applying HSS matrix represen
 ## Benchmarks
 
 * [Accuracy Tests on Various Kernels](https://github.com/huanghua1994/H2Pack/wiki/Accuracy-Benchmarks-on-Various-Kernels)
-* [Efficiency Tests On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop)
-* [Efficiency Tests On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server)
+* [Efficiency Tests](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop)
 * [Scalability Tests]()
-* [Comparative tests between ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul]()
-
+* [Comparative tests on ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul]()
+* [Comparative tests on KME, BKM, and VWF]()
+* (can consider split it) [Efficiency Tests On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server)
 ## Last But Not Least
 
 * [Can I ...](https://github.com/huanghua1994/H2Pack/wiki/Can-I)
