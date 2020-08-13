@@ -29,10 +29,14 @@ The typical usage of H2Pack involves the following ordered steps:
 
 3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
 <br/>  **Involved function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID()`
-<br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks into low-rank form in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two different methods for selecting these proxy points. `H2P_generate_proxy_point_surface()` works for kernels from potential theory such as 2D/3D Laplace kernels and takes negligible precomputation cost. `H2P_generate_proxy_point_ID()` works for general kernels and takes expensive precomputation cost  
+<br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks into low-rank form in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two different methods for selecting these proxy points. `H2P_generate_proxy_point_surface()` only works for kernels from potential theory such as 2D/3D Laplace kernels and takes negligible precomputation cost. `H2P_generate_proxy_point_ID()` works for general kernels but takes expensive precomputation cost  
 
 4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
 <br/>  **Involved function:** `H2P_build()`
+<br/>  **Remarks:** In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed when needed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode (See [Choosing the Running Mode (AOT/JIT)](https://github.com/huanghua1994/H2Pack/wiki/Choosing-the-Running-Mode))
+    * In AOT mode, H2Pack computes and stores all these kernel blocks during ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. 
+    * In JIT mode, H2Pack dynamically computes these blocks during ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and matrix-matrix multiplications.  
+
 
 5. Multiply the constructed ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by vectors 
 <br/>  **Involved function:** `H2P_matmul()` and `H2P_matvec()`
@@ -44,11 +48,11 @@ The typical usage of H2Pack involves the following ordered steps:
 
 # Detailed usage of H2Pack 
 
-### Step 0: Adding H2Pack Header File
+## Step 0: Adding H2Pack Header File
 
 To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. You can also add `#include "H2Pack_kernels.h"` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
 
-### Step 1: Initialize an H2Pack data structure
+## Step 1: Initialize an H2Pack data structure
 
 Define a pointer to a H2Pack data structure and call `H2P_init()` to initialize a H2Pack data structure. For example, use the following code to initialize a H2Pack data structure for a scalar kernel function (the output of ![](https://latex.codecogs.com/svg.latex?K(x,%20y)) is a scalar) for 3D points and set the relative error threshold to be ![](https://latex.codecogs.com/svg.latex?10^{-6}). 
 
@@ -79,7 +83,7 @@ void H2P_init(
 );
 ```
 
-### Step 2: Hierarchically partition the point set
+## Step 2: Hierarchically partition the point set
 
 Call `H2P_partition_points()` to perform the hierarchical partitioning for your points. The definition of `H2P_partition_points()` is:
 
@@ -122,7 +126,7 @@ Array `h2pack->coord_idx` stores the mappings from `h2pack->coord` to the input 
 When doing ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications, the input and output vectors/matrices should be reordered accordingly using `h2pack->coord_idx`. 
 
 
-### Step 3: Prepare proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
+## Step 3: Prepare proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
 H2Pack provides two methods to select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
@@ -209,7 +213,7 @@ for (int i = 0; i <= h2pack->max_level; i++)
     H2P_dense_mat_destroy(pp[i]);
 ```
 
-### Step 4: Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
+## Step 4: Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
 
 Call `H2P_build()` to construct the  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation. The definition of `H2P_build()` is:
 
@@ -235,7 +239,7 @@ If `BD_JIT = 0`, H2Pack computes and stores all components of the ![](https://la
 
 If your proxy points are generated by `H2P_generate_proxy_point_ID()`, you should use the same `krnl_param` and `krnl_eval` for `H2P_build`. `krnl_bimv` could be set as `NULL` if you don't know what/how to use and `krnl_bimv_flops` is only used for generating statistic information (for more information, please read [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)). 
 
-### Step 5: Multiply the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by vectors and matrices
+## Step 5: Multiply the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by vectors and matrices
 
 **Note:** Please double check whether you need to properly reorder the input and output vectors/matrices of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications using `h2pack->coord_idx`.
 
@@ -273,6 +277,6 @@ void H2P_matmul(
 
 For performance comparison between calling multiple `H2P_matvec` and calling a single `H2P_matmul`, please read [Benchmarks On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop) and [Benchmarks On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server). 
 
-### Step 6: Destroying a H2Pack structure
+## Step 6: Destroying a H2Pack structure
 
 Call `H2Pack_destroy(h2pack)` to destroy the H2Pack data structure pointed by `h2pack`. Before destroying it, you can call `H2P_print_statistic(h2pack)` to print statistic information of the H2Pack structure pointed by `h2pack`.
