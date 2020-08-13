@@ -31,7 +31,7 @@ cd H2Pack/src
 Then, modify the Makefile in `H2Pack/src` according to your compiler, BLAS library, and LAPACK library:
 
 * If you are using ICC + MKL, you don't need to modify anything, the default configuration is targeting ICC + MKL.
-* If you are using OpenBLAS + LAPACK, you need to change the following options in Makefile:
+* If you are using GCC + OPENBLAS, you need to change the following options in Makefile:
   * `USE_MKL = 0`, notice: no extra blank after 0;
   * `USE_OPENBLAS = 1`, notice: no extra blank after 1;
   * `OPENBLAS_INSTALL_DIR = <Path to your OpenBLAS install directory>` ;
