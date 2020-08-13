@@ -1,3 +1,10 @@
+<!-- Note_Xin: 
+     1. we can consider merge it into the desktop benchmark page and use the same set of tests 
+     2. accuracy tests, scalability tests, and matvec-matmul tests can be split into three set
+     3. maybe consider using the original KME/BKM/VWF results. 
+--> 
+
+
 ## Benchmarks on A Server
 
 Results listed in this page are obtained on a Skylake computing node:
