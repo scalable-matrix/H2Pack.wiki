@@ -21,9 +21,9 @@ H2Pack also provides functions for constructing and applying HSS matrix represen
  
 * HSS matrix representation construction for a kernel matrix using the proxy point method 
 * HSS matrix-vector multiplication
-* General ULV decomposition of HSS matrix representation
-* ULV Cholesky decomposition of SPD HSS matrix representation
-* Direct solve of HSS matrix representation based on the ULV decomposition
+* HSS matrix-matrix multiplication
+* ULV decomposition of HSS matrix representation
+* Direct solve of HSS matrix representation based on ULV decomposition
 
 
 ## Getting Started
