@@ -1,8 +1,14 @@
-## Writing Bi-Kernel Matvec (BKM) Functions
+## Bi-Kernel Matvec (BKM) Functions
 
-A BKM function could be used to further accelerate H2Pack ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec in JIT mode. For most ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) and ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) blocks, H2Pack needs to multiply it with a vector and multiply its transpose with another vector. If only a kernel matrix evaluation function is provided, H2Pack will generate this ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) or ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) block first, then immediately use it twice. In this case, the generated ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) or ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) block still need to be stored in a buffer (usually will remain in L2 cache) and transferred to the processor. A BKM function further eliminates this data movement for better performance. 
+An optional BKM function can be used to further accelerate ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) **matrix-vector** multiplication in **the JIT mode**.
 
-A BKM function MUST use the following definition:
+Since H2Pack currently focuses on symmetric kernel matrices, for most ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) and ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) kernel blocks,
+the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication needs to multiply one block by a vector and multiply its transposes by another vector. 
+If only a kernel matrix evaluation (KME) function is provided, H2Pack will compute this ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) or ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) block first, and immediately use the block twice for the two multiplications. 
+In this approach, the computed ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) or ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) block needs to be stored in a buffer (usually in L2 cache) and transferred to the processor. 
+A BKM function further eliminates this data movement for better performance. 
+
+A BKM function MUST be defined as follows:
 
 ```c
 // Input parameters:
