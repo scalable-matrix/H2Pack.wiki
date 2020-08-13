@@ -31,6 +31,7 @@ H2Pack also provides experimental functions for constructing and operating with 
 * [Tutorial](https://github.com/huanghua1994/H2Pack/wiki/Tutorial)
 * [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
 * [Using H2Pack in Python](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
+* [Using H2Pack for HSS-related Computations]()
 
 ## Advanced Usage for Better Efficiently
 
