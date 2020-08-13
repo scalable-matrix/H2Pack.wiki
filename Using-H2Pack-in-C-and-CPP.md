@@ -19,7 +19,7 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
   
   **Note:** `rel_tol` with `QR_REL_NRM` is usually preferred and could provide ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with relative error around ![](https://latex.codecogs.com/svg.latex?O)(`rel_tol`)
 
-## Framework
+## Basic Framework
 The typical usage of H2Pack involves the following ordered steps: 
 1. Initialize an H2Pack data structure
 <br/>  **Involved function:** `H2P_init()`
@@ -27,9 +27,9 @@ The typical usage of H2Pack involves the following ordered steps:
 2. Hierarchically partition the point set `coord`, which bisects each dimension and is associated with a 2-/4-/8-ary partition tree for 1D/2D/3D points
 <br/>  **Involved function:** `H2P_partition_points()`  
 
-3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. Two different choices:  
-    3.1. `H2P_generate_proxy_point_surface()` selects proxy surface points. It works for kernels from potential theory such as 2D/3D Laplace kernels and takes negligible precomputation cost  
-    3.2. `H2P_generate_proxy_point_ID()` selects proxy points via a numerical method. It works for general kernels and takes expensive precomputation cost  
+3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
+<br/>  **Involved function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID()`
+<br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks into low-rank form in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two different methods for selecting these proxy points. `H2P_generate_proxy_point_surface()` works for kernels from potential theory such as 2D/3D Laplace kernels and takes negligible precomputation cost. `H2P_generate_proxy_point_ID()` works for general kernels and takes expensive precomputation cost  
 
 4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
 <br/>  **Involved function:** `H2P_build()`
