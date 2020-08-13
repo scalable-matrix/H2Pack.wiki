@@ -9,7 +9,7 @@ The major functions provided are:
 
 H2Pack is written in C99, and provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the repo.
 
-The algorithms used in H2Pack are discussed in the following papers:
+Main references for H2Pack:
 
 * _X. Xing and E. Chow, Interpolative decomposition via proxy points for kernel matrices, SIAM Journal on Matrix Analysis and Applications, 41(1), 221–243 (2020)_
 * _H. Huang, X. Xing, and E. Chow, H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method, ACM Transactions on Mathematical Software, accepted (2020)_
