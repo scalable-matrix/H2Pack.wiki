@@ -77,6 +77,7 @@ There are three operations for the direct solve:
 * Solve ![](https://latex.codecogs.com/svg.latex?L_\text{ULV}x=b)
 * Solve ![](https://latex.codecogs.com/svg.latex?U_\text{ULV}x=b)
 * Solve ![](https://latex.codecogs.com/svg.latex?L_\text{ULV}U_\text{ULV}x=b)
+
 where the first two partial solves can be useful in preconditioning. 
 The definition of the two solve functions is 
 ```c
