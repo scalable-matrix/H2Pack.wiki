@@ -8,7 +8,10 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
   * `coord`: coordinates of the points, of dimension `pt_dim * n_point`
 * Kernel function ![](https://latex.codecogs.com/svg.latex?K(x,y))
   * `krnl_eval`: a function handler that takes two sets of points ![](https://latex.codecogs.com/svg.latex?X_0,%20Y_0) and outputs kernel block ![](https://latex.codecogs.com/svg.latex?K(X_0,Y_0))
+  * `krnl_param`: possible parameters for the kernel function
   * `krnl_dim`: the dimension of kernel function, e.g., scalar kernel like Gaussian has `krnl_dim = 1` and tensor kernels like Stokes has `krnl_dim = 3`
+  
+  **Note:** For actual form of `krnl_param` and `krnl_eval`, please read [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions). 
 * Parameter for the low-rank approximation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction 
   * `rel_tol` with compression mode `QR_REL_NRM`: a relative error threshold for involved low-rank approximation
   * `abs_tol` with compression mode `QR_ABS_NRM`: an absolute error threshold for involved low-rank approximation
@@ -123,7 +126,7 @@ When doing ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector
 
 H2Pack provides two methods to select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
-The first is a numerical selection scheme that works for general kernel function. An example code:
+**The first method** is a numerical selection scheme that works for general kernel function. An example code:
 
 ```c
 // For storing proxy points on each level
@@ -136,7 +139,7 @@ H2P_generate_proxy_point_ID(
 );
 ```
 
-For `krnl_param` and `krnl_eval`, please read [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions). The definition of `H2P_generate_proxy_point_ID()` is:
+The definition of `H2P_generate_proxy_point_ID()` is:
 
 ```c
 // Input parameters:
@@ -156,21 +159,24 @@ void H2P_generate_proxy_point_ID(
 );
 ```
 
-If `tol_norm`, `max_L`, `krnl_param`, or `krnl_eval` is changed, you should call `H2P_generate_proxy_point_ID()` to generate a new set of proxy points. Using the old set of proxy points will lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation construction. However, if only `max_L` is changed and the difference between the old and the new `max_L` is very small, it should be OK to reuse the proxy points. 
+If any of `tol_norm`, `max_L`, `krnl_param`, and `krnl_eval` changes, you should call `H2P_generate_proxy_point_ID()` to generate a new set of proxy points. Using the old proxy points could lead to inaccurate ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. However, when the changes in these parameters are negligible or small, it is OK to reuse the proxy points to save the precomputation cost. 
 
-For 2D Laplace, 3D Coulomb kernel, 3D Stokes kernel, and 3D RPY kernel, you can also use surface proxy points. An example code:
+**The second method** is to select proxy surface points which work for kernel functions from potential theory. such as 2D/3D Laplace kernel, 3D Stokes kernel, and 3D RPY kernel. An example code:
 
 ```c
-H2P_dense_mat_t *pp;
+// For storing proxy points on each level
+H2P_dense_mat_t *pp;    
+// The edge length of the root box enclosing all the points
 DTYPE max_L = h2pack->enbox[h2pack->root_idx * 2 * pt_dim + pt_dim];
-int xpt_dim = pt_dim;   // If you are using RPY kernel, xpt_dim = pt_dim + 1
-int num_pp, num_pp_dim = ceil(-log10(rel_tol)) - 1;
+// Parameters used to decide the number of proxy surface points
+// This is a heuristic method that works based on numerical tests
+int num_pp, num_pp_dim = ceil(-log10(rel_tol));
 if (num_pp_dim < 4 ) num_pp_dim = 4;
 if (num_pp_dim > 10) num_pp_dim = 10;
 if (pt_dim == 2) num_pp = 2 * pt_dim * num_pp_dim;
 if (pt_dim == 3) num_pp = 2 * pt_dim * num_pp_dim * num_pp_dim;
 H2P_generate_proxy_point_surface(
-    pt_dim, xpt_dim, num_pp, h2pack->max_level, 
+    pt_dim, pt_dim, num_pp, h2pack->max_level, 
     h2pack->min_adm_level, max_L, &pp
 );
 ```
@@ -181,7 +187,7 @@ The definition of `H2P_generate_proxy_point_surface()` is:
 // Input parameters:
 //   pt_dim      : Dimension of point coordinate
 //   xpt_dim     : Dimension of extended point coordinate 
-//                 (for RPY xpt_dim == pt_dim+1, otherwise xpt_dim == pt_dim)
+//                 (for points with radius info xpt_dim == pt_dim+1, otherwise xpt_dim == pt_dim)
 //   min_npts    : Minimum number of proxy points on the box surface
 //   max_level   : Maximum level (included) of a H2 tree, (root level == 0)
 //   start_level : Minimum level that needs proxy points
@@ -194,18 +200,18 @@ void H2P_generate_proxy_point_surface(
 );
 ```
 
-If `tol_norm` or `max_L` is changed, you should call `H2P_generate_proxy_point_surface()` to generate a new set of proxy points. Using the old set of proxy points will lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation construction. However, if only `max_L` is changed and the difference between the old and the new `max_L` is very small, it should be OK to reuse the proxy points. 
+If any of `tol_norm` and `max_L` changes, you should call `H2P_generate_proxy_point_surface()` to generate a new set of proxy points. Using the old proxy points could lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. 
 
-To delete a set of proxy points, use the following code:
+**Note:** To destroy a set of proxy points, use the following code:
 
 ```c
 for (int i = 0; i <= h2pack->max_level; i++)
     H2P_dense_mat_destroy(pp[i]);
 ```
 
-### Step 4: Constructing H2 representation
+### Step 4: Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
 
-Call `H2P_build()` to construct the  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation. The definition of `H2P_build()` is:
+Call `H2P_build()` to construct the  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation. The definition of `H2P_build()` is:
 
 ```c
 // Input parameters:
@@ -224,15 +230,16 @@ void H2P_build(
 );
 ```
 
-`BD_JIT` controls if H2Pack is running in ahead-of-time (AOT) construction mode or just-in-time (JIT) construction mode. If `BD_JIT = 0`, H2Pack will compute and store all  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation data but also consumes more memory. If `BD_JIT = 1`, H2Pack will skip the computation of some matrices in  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  representation, and compute these matrices when needed. For more information, please read [Choosing the Running Mode (AOT/JIT)](https://github.com/huanghua1994/H2Pack/wiki/Choosing-the-Running-Mode). 
+`BD_JIT` controls if H2Pack is running in ahead-of-time (AOT) multiplication mode or just-in-time (JIT) multiplication mode.
+If `BD_JIT = 0`, H2Pack computes and stores all components of the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation. If `BD_JIT = 1`, H2Pack skips the computation of kernel block components in  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation, and compute them dynamically when needed. For more information, please read [Choosing the Running Mode (AOT/JIT)](https://github.com/huanghua1994/H2Pack/wiki/Choosing-the-Running-Mode). 
 
-If your proxy points are generated by `H2P_generate_proxy_point_ID()`, you should use the same `krnl_param` and `krnl_eval` for `H2P_build`. `krnl_bimv` could be set as `NULL` if you don't know what to use and `krnl_bimv_flops` is only used for generating statistic information (for more information, please read [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)). 
+If your proxy points are generated by `H2P_generate_proxy_point_ID()`, you should use the same `krnl_param` and `krnl_eval` for `H2P_build`. `krnl_bimv` could be set as `NULL` if you don't know what/how to use and `krnl_bimv_flops` is only used for generating statistic information (for more information, please read [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)). 
 
-### Step 5: Multiplying the H2 Representation with Vector / Matrix
+### Step 5: Multiply the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by vectors and matrices
 
-Again, please check if you need to adjust the input and output vector/matrix of  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplication using `h2pack->coord_idx`.
+**Note:** Please double check whether you need to properly reorder the input and output vectors/matrices of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications using `h2pack->coord_idx`.
 
-To multiply the constructed  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation with a vector (![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec), call `H2P_matvec()`. The definition of `H2P_matvec()` is:
+Call `H2P_matvec()` to multiply the constructed  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by a vector. The definition of `H2P_matvec()` is:
 
 ```c
 // Input parameters:
@@ -243,7 +250,8 @@ To multiply the constructed  ![](https://latex.codecogs.com/svg.latex?\mathcal{H
 void H2P_matvec(H2Pack_t h2pack, const DTYPE *x, DTYPE *y);
 ```
 
-To multiply the constructed  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation with multiple vectors (a dense matrix, ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul), you can call `H2P_matvec` multiple times (if these vectors are stored in column-major format) or call `H2P_matmul()`. The definition of `H2P_matmul()` is:
+To multiply the constructed  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by multiple vectors (a dense matrix), you can call `H2P_matvec` multiple times (if these vectors are stored in column-major format) or call `H2P_matmul()`. 
+The definition of `H2P_matmul()` is:
 
 ```c
 // Input parameters:
@@ -267,4 +275,4 @@ For performance comparison between calling multiple `H2P_matvec` and calling a s
 
 ### Step 6: Destroying a H2Pack structure
 
-Call `H2Pack_destroy(h2pack)` to destroy the H2Pack structure pointed by `h2pack`. Before destroying it, you can call `H2P_print_statistic(h2pack)` to print statistic information of the H2Pack structure pointed by `h2pack`.
+Call `H2Pack_destroy(h2pack)` to destroy the H2Pack data structure pointed by `h2pack`. Before destroying it, you can call `H2P_print_statistic(h2pack)` to print statistic information of the H2Pack structure pointed by `h2pack`.
