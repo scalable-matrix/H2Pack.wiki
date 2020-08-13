@@ -55,7 +55,7 @@ The typical usage of H2Pack involves the following ordered steps:
 
 To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. You can also add `#include "H2Pack_kernels.h"` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
 
-## Step 1: Initialize an H2Pack data structure
+### Step 1: Initialize an H2Pack data structure
 
 Define a pointer to a H2Pack data structure and call `H2P_init()` to initialize a H2Pack data structure. For example, use the following code to initialize a H2Pack data structure for a scalar kernel function (the output of ![](https://latex.codecogs.com/svg.latex?K(x,%20y)) is a scalar) for 3D points and set the relative error threshold to be ![](https://latex.codecogs.com/svg.latex?10^{-6}). 
 
