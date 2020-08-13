@@ -13,7 +13,7 @@ where all these kernel blocks can be easily computed using the kernel function a
 
 ### How two modes work
 In AOT mode, these ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) and ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) are precomputed and stored in memory during ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix construction. 
-In JIT mode, these blocks are constructed temporarily in ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix-vector or matrix-matrix multiplications, and are discarded after usage. 
+In JIT mode, these blocks are constructed temporarily in ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix-vector and  ![img](https://latex.codecogs.com/svg.latex?%5Cmathcal%7BH%7D%5E2) matrix-matrix multiplications, and are discarded after usage. 
 
 ### Advantages of the two modes
 The AOT mode is designed to avoid redundant calculation when the kernel function evaluation is expensive. 
