@@ -277,6 +277,11 @@ void H2P_matmul(
 
 For performance comparison between calling multiple `H2P_matvec` and calling a single `H2P_matmul`, please read [Benchmarks On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop) and [Benchmarks On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server). 
 
-## Step 6: Destroying a H2Pack structure
+## Step 6: Destroy an H2Pack data structure
 
 Call `H2Pack_destroy(h2pack)` to destroy the H2Pack data structure pointed by `h2pack`. Before destroying it, you can call `H2P_print_statistic(h2pack)` to print statistic information of the H2Pack structure pointed by `h2pack`.
+
+# Examples 
+* [/tests/*.c]() 3D Laplace scalar kernel with the proxy surface points
+* [/tests/*.c]() 3D Gaussian scalar kernel with the numerical proxy point selection scheme
+* [/tests/*.c]() 3D Stokes scalar kernel with the proxy surface points
