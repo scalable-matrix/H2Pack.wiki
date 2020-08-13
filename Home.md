@@ -1,22 +1,23 @@
 H2Pack is a high-performance, shared-memory library for constructing and applying ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representations for kernel matrices. 
 Currently, H2Pack supports kernel matrices of form ![](https://latex.codecogs.com/svg.latex?K(X,X)) defined by a translationally-invariant, symmetric kernel function ![](https://latex.codecogs.com/svg.latex?K(x,y)) (e.g., Gaussian, Matern, Laplace, and Stokes kernels) and a point set ![](https://latex.codecogs.com/svg.latex?X) in low-dimensional space (e.g., 1D, 2D, and 3D).
 
-H2Pack is written in C99, and provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the repo.
+H2Pack, written in C99, provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the [repo]().
 
-The major functions provided are:
+**Main Functions:**
 
 * ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix representation construction for a kernel matrix using the proxy point method
 * ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-vector multiplication
 * ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-dense matrix  multiplication
 
 
-Main references for H2Pack:
+**References**:
 
 * _X. Xing and E. Chow, Interpolative decomposition via proxy points for kernel matrices, SIAM Journal on Matrix Analysis and Applications, 41(1), 221–243 (2020)_
 * _H. Huang, X. Xing, and E. Chow, H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method, ACM Transactions on Mathematical Software, accepted (2020)_
 
-**Additional Features:**
-H2Pack also provides experimental functions for constructing and operating with HSS matrix representations: 
+**Additional Features:** 
+
+H2Pack also provides functions for constructing and applying HSS matrix representations: 
  
 * HSS matrix representation construction for a kernel matrix using the proxy point method 
 * HSS matrix-vector multiplication
