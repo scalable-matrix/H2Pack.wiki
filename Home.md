@@ -31,18 +31,19 @@ H2Pack also provides experimental functions for constructing and operating with 
 * [Tutorial](https://github.com/huanghua1994/H2Pack/wiki/Tutorial)
 * [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
 * [Using H2Pack in Python](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
-<!-- * [Using H2Pack in MATLAB](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-MATLAB) -->
 
-## Using H2Pack Efficiently
+## Advanced Usage for Better Efficiently
 
 * [Choosing the Running Mode (AOT/JIT)](https://github.com/huanghua1994/H2Pack/wiki/Choosing-the-Running-Mode)
 * [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)
 * [Using Vector Wrapper Functions in Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions)
 
+
 ## Benchmarks
 
-* [Benchmarks On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop)
-* [Benchmarks On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server)
+* [Accuracy Benchmarks on Various Kernels]()
+* [Efficiency Benchmarks On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop)
+* [Efficiency Benchmarks On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server)
 
 ## Last But Not Least
 
