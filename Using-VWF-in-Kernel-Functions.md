@@ -1,31 +1,29 @@
-## Using Vector Wrapper Functions in Kernel Functions
+In the examples of KME function in [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) and BKM function in [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions), the compiler pragma `#pragma omp simd` is used to require the innermost loop to be automatically vectorized by compiler. 
+However, experienced developers who are familiar with x86 intrinsic functions may want to manually vectorize their KME and BKM functions for better performance. 
 
-In the example KME function in [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) and BKM function in [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions), we used a compiler pragma `#pragma omp simd` to require the innermost loop to be automatically vectorized by compiler. Not all compilers can automatically vectorize a loop efficiently. Experienced developers who are familiar with x86 intrinsic functions may want to manually vectorize their KME function and BKM function for better performance. 
-
-H2Pack provides a file `src/include/x86_intrin_wrapper.h` and a set of vector wrapper functions (VWF) to help you manually vectorize your KME function and BKM function.
-
+H2Pack provides a file `src/include/x86_intrin_wrapper.h` that contains a set of vector wrapper functions (VWF) to help you manually vectorize your KME functions and BKM functions.
  `x86_intrin_wrapper.h` will: 
 
 * Detect and select the newest AVX series instruction set on your machine;
-* Set two macros `SIMD_LEN_D` and `SIMD_LEN_S` to the numbers of double / float in a SIMD lane under the selected instruction set;
-* Map instruction set independent functions to intrinsic functions on the selected instruction set. 
+* Set two macros `SIMD_LEN_D` and `SIMD_LEN_S` to the numbers of doubles / floats in a SIMD lane under the selected instruction set;
+* Map instruction set independent functions to intrinsic functions on the selected instruction set.
 
-For example, to perform vectorized multiplication for a double precision vector, you need `_mm256_mul_pd()` on AVX & AVX2 and `_mm512_mul_pd()` on AVX-512. Using VWF, you only need `vec_mul_d()`.
+For example, to perform vectorized multiplication for a double-precision vector, you need `_mm256_mul_pd()` on AVX & AVX2 and `_mm512_mul_pd()` on AVX-512. Using VWF, you only need `vec_mul_d()`.
 
 The beginning part in `x86_intrin_wrapper.h` lists all supported functions and their usage, please read it carefully before using VWF. 
 
-For BKM functions, H2Pack guarantees that:
+Specifically for BKM functions, the provided VWFs can guarantee that:
 
 * `n{0,1}` are multiples of `SIMD_LEN_{S, D}`;
 * The lengths of `x_{in,out}_{0,1}` are multiples of (`SIMD_LEN_{S,D}` * `krnl_dim`);
 * The addresses of `coord{0,1}`, `x_{in,out}_{0,1}` are aligned to (`SIMD_LEN_{S,D}` * sizeof(DTYPE)).
 
-Therefore, you don't need to handle remainder loop in BKM function. 
+Therefore, you don't need to handle remainder loops in BKM function. 
 
-An example BKM function using VWF for 3D Gaussian kernel:
-
+### Examples
+A BKM function using VWFs for 3D Gaussian kernel:
 ```c
-void Gaussian_3D_krnl_bimv_std(
+void Gaussian_3D_bimv_intrin_d(
     const DTYPE *coord0, const int ld0, const int n0,
     const DTYPE *coord1, const int ld1, const int n1,
     const void *krnl_param, 
@@ -74,3 +72,55 @@ void Gaussian_3D_krnl_bimv_std(
 }
 ```
 
+A KME function using VWFs  for 3D Gaussian kernel:
+```c
+void Gaussian_3D_eval_intrin_d(
+    const DTYPE *coord0, const int ld0, const int n0, 
+    const DTYPE *coord1, const int ld1, const int n1, 
+    const void *param, DTYPE *restrict mat, const int ldm
+{
+    const DTYPE *x0 = coord0 + ld0 * 0, *x1 = coord1 + ld1 * 0;
+    const DTYPE *y0 = coord0 + ld0 * 1, *y1 = coord1 + ld1 * 1;
+    const DTYPE *z0 = coord0 + ld0 * 2, *z1 = coord1 + ld1 * 2;
+    const int n1_vec = (n1 / SIMD_LEN) * SIMD_LEN;
+    const DTYPE *param_ = (DTYPE*) param;
+    const DTYPE neg_l = -param_[0];
+    const vec_d neg_l_v = vec_set1_d(neg_l);
+    for (int i = 0; i < n0; i++)
+    {
+        DTYPE *mat_irow = mat + i * ldm;
+        
+        vec_d x0_iv = vec_bcast_d(x0 + i);
+        vec_d y0_iv = vec_bcast_d(y0 + i);
+        vec_d z0_iv = vec_bcast_d(z0 + i);
+        for (int j = 0; j < n1_vec; j += SIMD_LEN)
+        {
+            vec_d dx = vec_sub_d(x0_iv, vec_loadu_d(x1 + j));
+            vec_d dy = vec_sub_d(y0_iv, vec_loadu_d(y1 + j));
+            vec_d dz = vec_sub_d(z0_iv, vec_loadu_d(z1 + j));
+            
+            vec_d r2 = vec_mul_d(dx, dx);
+            r2 = vec_fmadd_d(dy, dy, r2);
+            r2 = vec_fmadd_d(dz, dz, r2);
+            
+            r2 = vec_exp_d(vec_mul_d(neg_l_v, r2));
+            
+            vec_storeu_d(mat_irow + j, r2);
+        }
+        
+        const DTYPE x0_i = x0[i];
+        const DTYPE y0_i = y0[i];
+        const DTYPE z0_i = z0[i];
+        for (int j = n1_vec; j < n1; j++)
+        {
+            DTYPE dx = x0_i - x1[j];
+            DTYPE dy = y0_i - y1[j];
+            DTYPE dz = z0_i - z1[j];
+            DTYPE r2 = dx * dx + dy * dy + dz * dz;
+            mat_irow[j] = exp(neg_l * r2);
+        }
+    }
+}
+
+
+```
