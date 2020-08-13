@@ -29,10 +29,10 @@ H2Pack also provides functions for constructing and applying HSS matrix represen
 ## Getting Started
 
 * [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack)
-* [Tutorial](https://github.com/huanghua1994/H2Pack/wiki/Tutorial)
+* [Using H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack)
 * [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
 * [Using H2Pack in Python](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
-* [Using H2Pack for HSS-related Computations]()
+* [Using H2Pack for HSS Computation](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-for-HSS-Computation)
 
 ## Advanced Usage for Better Efficiency
 
