@@ -1,4 +1,4 @@
-## Benchmarks on A Desktop
+## Efficiency Benchmarks on A Desktop
 
 Results listed in this page are obtained on a desktop:
 
@@ -8,10 +8,10 @@ Results listed in this page are obtained on a desktop:
 
 Test settings:
 
-* Point set: random distribution in a cube with the same volume density
-* Prescribed accuracy: 1e-6
+* Point set of size ![](https://latex.codecogs.com/svg.latex?N): uniformly and randomly distributed inside a cube of edge length ![](https://latex.codecogs.com/svg.latex?N^{1/3})
+* Relative error threshold: 1e-6
 * Timing unit: seconds
-* matmul: 8 vectors
+* ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications: 8 vectors
 
 
 
