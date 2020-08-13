@@ -1,6 +1,6 @@
 ## Benchmarks on A Server
 
-Results listed in this page are obtained on a Skylake computing node on the Stampede2 supercomputer:
+Results listed in this page are obtained on a Skylake computing node:
 
 * Intel Xeon Platinum 8160 * 2 (2 * 24 cores, 2 * 2 * 24 threads, AVX-512), 192 GB DDR4 memory
 * CentOS 7.6 x64, kernel 3.10.0-957
