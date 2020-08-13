@@ -47,7 +47,7 @@ H2Pack also provides functions for constructing and applying HSS matrix represen
 * [Efficiency Tests On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop)
 * [Efficiency Tests On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server)
 * [Scalability Tests]()
-* [Comparisons between ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul]()
+* [Comparative tests between ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul]()
 
 ## Last But Not Least
 
