@@ -1,22 +1,26 @@
 ## Getting Started
 
 * [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack)
-* [Using H2Pack in C/C++](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-C-CPP)
-*  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
-* [Using H2Pack in Python](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
-* [Using H2Pack in MATLAB](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-MATLAB)
+* [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage)
+* [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
+* [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack)
+* [HSS-Related Computations](https://github.com/huanghua1994/H2Pack/wiki/HSS-Related-Computations)
 
-## Using H2Pack Efficiently
+## Advanced Configurations and Tools
 
-* [Choosing the Running Mode (AOT/JIT)](https://github.com/huanghua1994/H2Pack/wiki/Choosing-the-Running-Mode)
-* [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)
-* [Using Vector Wrapper Functions in Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions)
+* [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Bi-Kernel-Matvec-Functions)
+* [Vector Wrapper Functions for Kernel Evaluations](https://github.com/huanghua1994/H2Pack/wiki/Vector-Wrapper-Functions-For-Kernel-Evaluations)
+* [Python Interface](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
 
-## Benchmarks
 
-* [Benchmarks On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop)
-* [Benchmarks On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server)
+## Numerical Tests
 
+* [Accuracy Tests on Various Kernels](https://github.com/huanghua1994/H2Pack/wiki/Accuracy-Tests-on-Various-Kernels)
+* [Linear Scaling Tests](https://github.com/huanghua1994/H2Pack/wiki/Linear-Scaling-Tests)
+* [Parallel Efficiency Tests](https://github.com/huanghua1994/H2Pack/wiki/Parallel-Efficiency-Tests)
+* [Comparative Tests on H2-matvec and H2-matmul](https://github.com/huanghua1994/H2Pack/wiki/Comparative-Tests-on-H2-matvec-and-H2-matmul)
+* [Comparative Tests on KME, BKM, and VWF](https://github.com/huanghua1994/H2Pack/wiki/Comparative-Tests-on-KME-BKM-and-VWF)
 ## Last But Not Least
 
 * [Can I ...](https://github.com/huanghua1994/H2Pack/wiki/Can-I)
+

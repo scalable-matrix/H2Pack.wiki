@@ -1,3 +1,0 @@
-## Using H2Pack in MATLAB
-
-Oops, nothing here yet...

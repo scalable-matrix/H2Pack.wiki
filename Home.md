@@ -19,7 +19,7 @@ H2Pack, written in C99, provides a C/C++ interface and an experimental Python in
 **Additional Features:** 
 
 H2Pack also provides functions for constructing and applying HSS matrix representations: 
- 
+
 * HSS matrix representation construction for a kernel matrix using the proxy point method 
 * HSS matrix-vector multiplication
 * HSS matrix-matrix multiplication
@@ -30,26 +30,26 @@ H2Pack also provides functions for constructing and applying HSS matrix represen
 ## Getting Started
 
 * [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack)
-* [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack)
+* [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage)
 * [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) 
 * [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack)
-* [HSS-Related Computations](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-for-HSS-Computation)
+* [HSS-Related Computations](https://github.com/huanghua1994/H2Pack/wiki/HSS-Related-Computations)
 
 ## Advanced Configurations and Tools
 
-* [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions)
-* [Vector Wrapper Functions for Kernel Evaluations](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions)
+* [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Bi-Kernel-Matvec-Functions)
+* [Vector Wrapper Functions for Kernel Evaluations](https://github.com/huanghua1994/H2Pack/wiki/Vector-Wrapper-Functions-For-Kernel-Evaluations)
 * [Python Interface](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack-in-Python)
 
 
-## Benchmarks
+## Numerical Tests
 
-* [Accuracy Tests on Various Kernels](https://github.com/huanghua1994/H2Pack/wiki/Accuracy-Benchmarks-on-Various-Kernels)
-* [Efficiency Tests](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop)
-* [Scalability Tests]()
-* [Comparative tests on ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul]()
-* [Comparative tests on KME, BKM, and VWF]()
-* (can consider split it) [Efficiency Tests On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server)
+* [Accuracy Tests on Various Kernels](https://github.com/huanghua1994/H2Pack/wiki/Accuracy-Tests-on-Various-Kernels)
+* [Linear Scaling Tests](https://github.com/huanghua1994/H2Pack/wiki/Linear-Scaling-Tests)
+* [Parallel Efficiency Tests](https://github.com/huanghua1994/H2Pack/wiki/Parallel-Efficiency-Tests)
+* [Comparative Tests on H2-matvec and H2-matmul](https://github.com/huanghua1994/H2Pack/wiki/Comparative-Tests-on-H2-matvec-and-H2-matmul)
+* [Comparative Tests on KME, BKM, and VWF](https://github.com/huanghua1994/H2Pack/wiki/Comparative-Tests-on-KME-BKM-and-VWF)
 ## Last But Not Least
 
 * [Can I ...](https://github.com/huanghua1994/H2Pack/wiki/Can-I)
+

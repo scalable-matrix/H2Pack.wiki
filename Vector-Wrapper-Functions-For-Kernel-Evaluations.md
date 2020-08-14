@@ -1,4 +1,4 @@
-In the examples of KME function in [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) and BKM function in [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions), the compiler pragma `#pragma omp simd` is used to require the innermost loop to be automatically vectorized by compiler. 
+In the examples of KME function in [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) and BKM function in [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Bi-Kernel-Matvec-Functions), the compiler pragma `#pragma omp simd` is used to require the innermost loop to be automatically vectorized by compiler. 
 However, experienced developers who are familiar with x86 intrinsic functions may want to manually vectorize their KME and BKM functions for better performance. 
 
 H2Pack provides a file `src/include/x86_intrin_wrapper.h` that contains a set of vector wrapper functions (VWF) to help you manually vectorize your KME functions and BKM functions.

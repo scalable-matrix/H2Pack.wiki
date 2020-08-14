@@ -34,5 +34,3 @@ In general, the performance of ![img](https://latex.codecogs.com/svg.latex?%5Cma
 * The code optimization ability of compiler
 * The performance of CPU and memory system
 
-Please read [Benchmarks On a Desktop](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Desktop) and [Benchmarks On a Server](https://github.com/huanghua1994/H2Pack/wiki/Benchmarks-on-A-Server) for more performance test results. 
-

@@ -79,9 +79,9 @@ We recommend users to use the macros provided in `H2Pack_config.h`.
 
 
 ## Advanced Kernel Functions for Better Efficiency:
-* For better ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec (JIT mode) and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul (JIT mode) performance, users can consider providing an additional kernel-related function called the Bi-Kernel Matvec (BKM) function. For more details, see [Writing Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Writing-BKM-Functions). 
+* For better ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec (JIT mode) and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul (JIT mode) performance, users can consider providing an additional kernel-related function called the Bi-Kernel Matvec (BKM) function. For more details, see [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Bi-Kernel-Matvec-Functions). 
 
-* For even better ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction, ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec (JIT mode), and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul (JIT mode) performance, users can consider using our vector wrapper functions for writing the KME and/or BKM functions. For more details, see [Using Vector Wrapper Functions in Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-VWF-in-Kernel-Functions). 
+* For even better ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction, ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec (JIT mode), and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul (JIT mode) performance, users can consider using our vector wrapper functions for writing the KME and/or BKM functions. For more details, see [Vector Wrapper Functions For Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Vector-Wrapper-Functions-For-Kernel-Evaluations). 
 
 **Note:** KME function is both sufficient and necessary for H2Pack to work properly. The above BKM function and vector wrapper functions are used as auxiliary tools to further improve the efficiency of H2Pack. 
 

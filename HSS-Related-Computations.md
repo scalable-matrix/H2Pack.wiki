@@ -1,4 +1,4 @@
-HSS provides experimental functions for HSS-related operation for kernel matrices. 
+H2Pack provides experimental functions for HSS-related operation for kernel matrices. 
 
 ## Basic Framework
 The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Using H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack)
@@ -95,4 +95,4 @@ void H2P_HSS_ULV_Cholesky_solve(H2Pack_t h2pack, const int op, const DTYPE *b, D
 ```
 
 ## Examples
-* [/tests/example_HSS.c]() 2D Gaussian kernel with the numerical proxy point selection scheme
+* [/tests/test_HSS_scalar.c](https://github.com/huanghua1994/H2Pack/blob/master/tests/test_HSS_scalar.c) 2D/3D scalar kernels with the numerical proxy point selection scheme
