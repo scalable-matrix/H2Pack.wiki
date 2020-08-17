@@ -10,10 +10,12 @@ Tests in this page were performed on a server with the following hardware and so
     * OMP_PLACES=cores 
     * OMP_PROC_BIND=close
 
-Test point sets: 1,000,000 uniformly and randomly distributed points in a 3D scaled cube
+Test point sets: 400,000 uniformly and randomly distributed points in a 3D scaled cube
 
 Prescribed QR relative error tolerance: 1e-6
 
 Report H2-matvec and H2-matmul timings (in seconds)
 
-Test kernel: Gaussian
+Test kernel: Gaussian, parameter ![](https://latex.codecogs.com/svg.latex?l=0.1)
+
+[[images/matmul_cmp.png]]

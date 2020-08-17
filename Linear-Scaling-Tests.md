@@ -14,10 +14,21 @@ Test point sets: uniformly and randomly distributed points in a 3D scaled cube w
 
 Prescribed QR relative error tolerance: 1e-6
 
-Report H2-build, H2-matvec, and H2-matmul (32 vectors) timings (in seconds)
+Running mode: JIT
+
+Report H2-construction and H2-matvec timings (in seconds), and H2 representation storage size (in MB)
 
 ## Coulomb Kernel
 
+[[images/linscale_Coulomb.png]]
+
 ## Gaussian Kernel with l=0.1
 
+[[images/linscale_Gaussian.png]]
+
 ## Stokes Kernel
+
+[[images/linscale_Stokes.png]]
+
+
+These test results show that H2Pack has linear scaling H2-construction time, H2-matvec time, and H2 representation storage size. 

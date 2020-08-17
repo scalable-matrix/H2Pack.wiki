@@ -10,10 +10,22 @@ Tests in this page were performed on a server with the following hardware and so
     * OMP_PLACES=cores 
     * OMP_PROC_BIND=close
 
-Test point sets: 1,000,000 uniformly and randomly distributed points in a 3D scaled cube 
+Test point sets: 800,000 uniformly and randomly distributed points in a 3D unit ball
 
 Prescribed QR relative error tolerance: 1e-6
 
 Report H2-build and H2-matvec timings 
 
 Test kernel: Coulomb
+
+[[images/para_scale.png]]
+
+| Components and Running modes               | Parallel Efficiency Using 12 Cores | Parallel Efficiency Using 24 Cores |
+| ------------------------------------------ | ---------------------------------: | ---------------------------------: |
+| H2-construction, AOT                       |                              65.0% |                              56.5% |
+| H2-matvec, AOT                             |                              68.8% |                              58.3% |
+| H2-construction, JIT                       |                              71.2% |                              56.9% |
+| H2-matvec, JIT                             |                              66.7% |                              54.8% |
+| H2-matvec, JIT, projected by CPU frequency |                              89.7% |                              73.7% |
+
+The parallel efficiency figure above looks different from the one in our paper. The reason this that here we used a much larger point set and the computing node has fewer processors. Nevertheless, the conclusions in the paper still hold. 
