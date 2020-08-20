@@ -1,4 +1,4 @@
-Tests in this page were performed on a server with the following hardware and software configurations:
+**Hardware and software configurations:**
 
 * 2 * Intel Xeon Gold 6226 CPU @ 2.7GHz (2 * 12 cores, 2 * 12 * 2 threads, hyperthreading disabled)
 * 6 * 32 GB DDR4 memory
@@ -10,12 +10,15 @@ Tests in this page were performed on a server with the following hardware and so
     * OMP_PLACES=cores 
     * OMP_PROC_BIND=close
 
-Test point sets: 400,000 uniformly and randomly distributed points in a 3D scaled cube
+**Test setting**
+* Point sets: uniformly and randomly distributed points in a 3D scaled cube with the fixed point density
 
-Prescribed QR relative error tolerance: 1e-6
+* Relative error threshold: 1e-6
 
-Report H2-matvec and H2-matmul timings (in seconds)
+* Running mode: JIT 
 
-Test kernel: Gaussian, parameter ![](https://latex.codecogs.com/svg.latex?l=0.1)
+* ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec timings in seconds,
+
+* Tested kernel: 3D Gaussian with the exponent parameter ![](https://latex.codecogs.com/svg.latex?l=0.1)
 
 [[images/matmul_cmp.png]]
