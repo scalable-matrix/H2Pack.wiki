@@ -1,3 +1,5 @@
+For kernel matrices for which ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix technique is effective, H2Pack has asymptotically linear costs in both computation and storage costs. Furthermore, H2Pack is extremely efficient in practical calculations, e.g., it can compute a matrix-vector multiplication for a ![](https://latex.codecogs.com/svg.latex?1600000\times1600000) kernel matrix within 2 seconds while using 3 GB of memory in the example below. 
+
 **Hardware and software configurations:**
 
 * 2 * Intel Xeon Gold 6226 CPU @ 2.7GHz (2 * 12 cores, 2 * 12 * 2 threads, hyperthreading disabled)
@@ -34,8 +36,6 @@
 [[images/linscale_Stokes.png]]
 
 **Note:** 
-
-* All these results have demonstrated linear scaling in computation and storage in H2Pack. 
 
 * Kernel matrices defined by the Stokes kernel is of dimension ![](https://latex.codecogs.com/svg.latex?3N\times3N) for ![](https://latex.codecogs.com/svg.latex?N) points. Thus the corresponding computation and storage costs are more expensive than the other scalar kernel functions. 
 
