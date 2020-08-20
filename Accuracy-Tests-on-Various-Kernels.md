@@ -1,3 +1,5 @@
+H2Pack works for any translationally-invariant, symmetric kernel functions in low-dimensional spaces. Here we demonstrate the accuracy of H2Pack in matrix-vector multiplications for many common kernel functions used in practice. 
+
 **Hardware and software configurations:**
 
 * 2 * Intel Xeon Gold 6226 CPU @ 2.7GHz (2 * 12 cores, 2 * 12 * 2 threads, hyperthreading disabled)
@@ -37,7 +39,7 @@
 
 ### 3D Gaussian kernel
 
-![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
+## ## ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 
 |        | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
 | -----: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
@@ -79,6 +81,5 @@
 **Note:**
 For certain kernel function and parameter combinations, e.g., 3D Guassian with l=1, the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec has relative error about one order of magnitude larger than the prescribed relative error threshold 1e-9.
 If needed, this accuracy degradation can be addressed by changing the parameters for the numerical proxy point selection scheme but with slightly slower proxy point selection. 
-The default parameters are chosen to balance the trade-off between accuracy robustness and performance.  
-These parameters are not discussed in this wiki, please contact us for more info. 
+The default parameters are chosen to balance the trade-off between accuracy robustness and performance. These parameters are not discussed in this wiki, please contact us for more info. 
  
