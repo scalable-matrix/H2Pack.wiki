@@ -1,7 +1,7 @@
 H2Pack provides experimental functions for HSS-related operation for kernel matrices. 
 
 ## Basic Framework
-The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Using H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Using-H2Pack)
+The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage)
 
 1. Initialize an H2Pack data structure and specify the HSS mode
 <br/>  **Involved function:** `H2P_init()` and `H2P_run_HSS()`
