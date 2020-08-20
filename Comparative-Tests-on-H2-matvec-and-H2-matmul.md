@@ -1,4 +1,5 @@
-In the following, we compare the efficiency of applying both ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec to multiply multiple vectors. 
+In practice, it is much more efficient by applying ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul to multiply multiple vectors in one call than applying ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec in multiple calls. 
+Below, we demonstrate the efficiency difference between ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec for multiplying various numbers of vectors. 
 
 **Hardware and software configurations:**
 
@@ -13,7 +14,7 @@ In the following, we compare the efficiency of applying both ![](https://latex.c
     * OMP_PROC_BIND=close
 
 **Test setting**
-* Point sets: uniformly and randomly distributed points in a 3D scaled cube with the fixed point density
+* Point sets: 400,000 uniformly and randomly distributed points in a 3D scaled cube
 
 * Relative error threshold: 1e-6
 
