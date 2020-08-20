@@ -1,3 +1,5 @@
+In the following, we compare the efficiency of applying both ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec to multiply multiple vectors. 
+
 **Hardware and software configurations:**
 
 * 2 * Intel Xeon Gold 6226 CPU @ 2.7GHz (2 * 12 cores, 2 * 12 * 2 threads, hyperthreading disabled)
@@ -15,10 +17,11 @@
 
 * Relative error threshold: 1e-6
 
-* Running mode: JIT 
+* Running mode: JIT and AOT
 
 * ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec timings in seconds,
 
-* Tested kernel: 3D Gaussian with the exponent parameter ![](https://latex.codecogs.com/svg.latex?l=0.1)
+* Tested kernel: 3D Gaussian ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)) with ![](https://latex.codecogs.com/svg.latex?l=0.1)
 
+## Numerical Results
 [[images/matmul_cmp.png]]
