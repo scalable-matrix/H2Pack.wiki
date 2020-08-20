@@ -76,7 +76,7 @@
 | a=-0.5, c=1e2  |    1.03e-3 |    1.41e-6 |    2.54e-9 |      1.75e-3 |      1.18e-6 |     2.10e-10 |
 | a=-0.5, c=1e4  |    6.06e-4 |    2.40e-6 |    2.58e-9 |      3.43e-4 |      1.85e-7 |     3.22e-10 |
 
-**Note**
+**Note:**
 For certain kernel function and parameter combinations, e.g., 3D Guassian with l=1, the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec has relative error about one order of magnitude larger than the prescribed relative error threshold 1e-9.
 If needed, this accuracy degradation can be addressed by changing the parameters for the numerical proxy point selection scheme but with slightly slower proxy point selection. 
 The default parameters are chosen to balance the trade-off between accuracy robustness and performance.  
