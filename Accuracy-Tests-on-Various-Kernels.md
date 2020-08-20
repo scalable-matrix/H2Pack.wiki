@@ -1,4 +1,4 @@
-Tests in this page were performed on a server with the following hardware and software configurations:
+**Hardware and software configurations:**
 
 * 2 * Intel Xeon Gold 6226 CPU @ 2.7GHz (2 * 12 cores, 2 * 12 * 2 threads, hyperthreading disabled)
 * 6 * 32 GB DDR4 memory
@@ -10,18 +10,25 @@ Tests in this page were performed on a server with the following hardware and so
     * OMP_PLACES=cores 
     * OMP_PROC_BIND=close
 
-Test point sets: 
+**Test setting**
 
-* **ball**: 400,000 uniformly and randomly distributed points in a 3D unit ball (radius = 1)
-* **sphere**: 400,000 uniformly and randomly distributed points on a 3D unit ball sphere (radius = 1)
+* Point sets: 
 
-Prescribed QR relative error tolerance: 1e-3, 1e-6, and 1e-9
+  * **ball**: 400,000 uniformly and randomly distributed points in a 3D unit ball (radius = 1)
+  * **sphere**: 400,000 uniformly and randomly distributed points on a 3D unit ball sphere (radius = 1)
 
-Running mode: JIT
+* Relative error threshold: 1e-3, 1e-6, and 1e-9
 
-Report H2-matvec relative error. All the multiplicand vectors have entries randomly and uniformly generated between [-1, 1]. 
+* Running mode: JIT
 
-## Coulomb Kernel and Stokes Kernel
+* Multiplicand vectors have entries randomly generated between [-1, 1]. 
+
+* The reported relative error of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec is estimated by comparing 20000 entries of the multiplication result with the direct product
+
+
+## Numerical Results
+
+### 3D Coulomb and Stokes Kernels
 
 |         | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
 | ------: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
