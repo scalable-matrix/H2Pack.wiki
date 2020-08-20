@@ -33,7 +33,9 @@
 
 [[images/linscale_Stokes.png]]
 
-**Note:** Kernel matrices defined by the Stokes kernel is of dimension ![](https://latex.codecogs.com/svg.latex?3N\times3N) for ![](https://latex.codecogs.com/svg.latex?N) points. Thus the corresponding computation and storage costs are more expensive than the other scalar kernel functions. 
+**Note:** 
 
+* All these results have demonstrated linear scaling in computation and storage in H2Pack. 
 
-These test results show that H2Pack has linear scaling H2-construction time, H2-matvec time, and H2 representation storage size. 
+* Kernel matrices defined by the Stokes kernel is of dimension ![](https://latex.codecogs.com/svg.latex?3N\times3N) for ![](https://latex.codecogs.com/svg.latex?N) points. Thus the corresponding computation and storage costs are more expensive than the other scalar kernel functions. 
+
