@@ -28,16 +28,16 @@
 
 ## Numerical Results
 
-### 3D Coulomb and Stokes Kernels
+### 3D Coulomb and Stokes kernels
 
 |         | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
 | ------: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
 | Coulomb |    1.78e-4 |    2.79e-7 |    1.37e-9 |      1.42e-4 |      1.43e-7 |     1.91e-10 |
 |  Stokes |    7.93e-4 |    9.04e-7 |    2.98e-9 |      2.36e-4 |      1.70e-7 |     1.16e-10 |
 
-## Gaussian Kernel
+### 3D Gaussian kernel
 
-Kernel: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
+![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 
 |        | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
 | -----: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
@@ -47,9 +47,9 @@ Kernel: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2))
 |   l=10 |    1.57e-3 |    3.17e-6 |  *5.26e-9* |      7.04e-4 |    *5.53e-6* |    *9.03e-9* |
 |  l=100 |    6.14e-4 |    6.81e-7 |    1.81e-9 |      6.46e-4 |      9.41e-7 |      1.20e-9 |
 
-## 3/2 Matern Kernel
+###  3D Matern-3/2 kernel
 
-Kernel: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20%20=%20(1%20+%20\sqrt{3}%20l%20%20r)%20\exp(-%20\sqrt{3}%20l%20%20r)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
+![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20%20=%20(1%20+%20\sqrt{3}%20l%20%20r)%20\exp%20(-%20\sqrt{3}%20l%20%20r)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 
 |        | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
 | -----: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
@@ -59,9 +59,9 @@ Kernel: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20%20=%20(1%20+%20\sq
 |   l=10 |    1.17e-3 |    1.24e-6 |   9.75e-10 |      1.30e-3 |      8.01e-7 |     7.62e-10 |
 |  l=100 |    2.67e-7 |   1.25e-10 |   2.14e-14 |      8.13e-6 |      7.71e-9 |     5.47e-12 |
 
-## Multiquadric Kernel
+### 3D Multiquadric kernel
 
-Kernel: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20(1%20+%20cr^2)^a), ![](https://latex.codecogs.com/svg.latex?c,%20a) are two scalar parameters
+![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20(1%20+%20cr^2)^a), ![](https://latex.codecogs.com/svg.latex?c) and ![](https://latex.codecogs.com/svg.latex?a) are two scalar parameters
 
 |                | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
 | :------------: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
@@ -76,4 +76,9 @@ Kernel: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20(1%20+%20cr^2)^
 | a=-0.5, c=1e2  |    1.03e-3 |    1.41e-6 |    2.54e-9 |      1.75e-3 |      1.18e-6 |     2.10e-10 |
 | a=-0.5, c=1e4  |    6.06e-4 |    2.40e-6 |    2.58e-9 |      3.43e-4 |      1.85e-7 |     3.22e-10 |
 
-The H2 matvec relative errors of a few kernel and parameter combinations are about one order of magnitude larger than the 1e-9 prescribed QR relative error tolerance (values showed in *italic* fonts in tables). Using other proxy point selection parameters at runtime can solve this problem, with slightly slower proxy point selection and H2 construction. The default parameters are chosen to balance between accuracy robustness and performance.  
+**Note**
+For certain kernel function and parameter combinations, e.g., 3D Guassian with l=1, the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec has relative error about one order of magnitude larger than the prescribed relative error threshold 1e-9.
+If needed, this accuracy degradation can be addressed by changing the parameters for the numerical proxy point selection scheme but with slightly slower proxy point selection. 
+The default parameters are chosen to balance the trade-off between accuracy robustness and performance.  
+These parameters are not discussed in this wiki, please contact us for more info. 
+ 
