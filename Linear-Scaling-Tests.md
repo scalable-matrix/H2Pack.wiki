@@ -25,7 +25,7 @@
 
 [[images/linscale_Coulomb.png]]
 
-### 3D Gaussian Kernel with l=0.1
+### 3D Gaussian Kernel with exponent parameter ![](https://latex.codecogs.com/svg.latex?l=0.1)
 
 [[images/linscale_Gaussian.png]]
 
