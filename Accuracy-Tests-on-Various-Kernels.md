@@ -39,7 +39,7 @@ H2Pack works for any translationally-invariant, symmetric kernel functions in lo
 
 ### 3D Gaussian kernel
 
-## ## ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
+![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 
 |        | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
 | -----: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
@@ -72,6 +72,9 @@ H2Pack works for any translationally-invariant, symmetric kernel functions in lo
 |  a=0.5, c=1e0  |    7.81e-3 |    2.13e-6 |  *8.31e-9* |      9.17e-4 |      2.94e-6 |    *6.64e-9* |
 |  a=0.5, c=1e2  |    1.60e-3 |    1.39e-6 |    1.74e-9 |      1.40e-3 |      7.16e-7 |     4.23e-10 |
 |  a=0.5, c=1e4  |    6.13e-4 |    1.92e-6 |  *3.82e-8* |      7.74e-4 |      5.33e-7 |    *2.57e-8* |
+
+|                | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
+| :------------: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
 | a=-0.5, c=1e-4 |    9.94e-6 |    2.46e-6 |   3.66e-10 |      5.54e-6 |      1.82e-6 |     3.89e-10 |
 | a=-0.5, c=1e-2 |    9.69e-4 |    2.48e-7 |   7.60e-10 |      1.13e-3 |      9.87e-7 |      2.96e-9 |
 | a=-0.5, c=1e0  |    8.27e-4 |    2.45e-6 |  *1.17e-8* |      1.30e-3 |      1.42e-6 |    *9.03e-9* |
