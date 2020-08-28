@@ -77,7 +77,7 @@ The definition of `H2P_init()` is:
 // Input parameters:
 //   pt_dim        : Dimension of point coordinate
 //   krnl_dim      : Dimension of kernel function output
-//   QR_stop_rank  : Partial QR stop criteria: QR_RANK, QR_REL_NRM, or QR_ABS_NRM
+//   QR_stop_type  : Partial QR stop criteria: QR_RANK, QR_REL_NRM, or QR_ABS_NRM
 //   QR_stop_param : Pointer to QR stop parameter
 // Output parameter:
 //   h2pack_ : Initialized H2Pack data structure
