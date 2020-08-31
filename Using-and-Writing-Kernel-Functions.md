@@ -94,6 +94,7 @@ H2Pack provides the following optimized kernels (notation: ![equation](https://l
 * 2D & 3D Gaussian: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 * 2D & 3D Exponential: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 * 2D & 3D Matern 3/2: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20%20=%20(1%20+%20\sqrt{3}%20l%20%20r)%20\exp(-%20\sqrt{3}%20l%20%20r)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
+* 2D & 3D Matern 5/2: ![](https://latex.codecogs.com/svg.latex?(1%20+%20\sqrt{5}%20l%20r%20+%20\frac{5}{3}l^2r^2)%20\exp(-\sqrt{5}lr)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 * 2D & 3D Quadratic: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20(1%20+%20cr^2)^a), ![](https://latex.codecogs.com/svg.latex?c,%20a) are two scalar parameters
 * 3D Stokes: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20%20=%20\frac{1}{r}%20I%20+%20\frac{(x-y)(x-y)^T}{r^3})
 <!-- * 3D RPY, each particle may have different radii, with a scalar parameter ![](https://latex.codecogs.com/svg.latex?\eta) -->
@@ -113,6 +114,7 @@ Kernel naming prefixes:
 | 2D & 3D Gaussian   | Gaussian_{2, 3}D  |
 | 2D & 3D Exponential| Expon_{2, 3}D  |
 | 2D & 3D Matern 3/2 | Matern32_{2, 3}D  |
+| 2D & 3D Matern 5/2 | Matern52_{2, 3}D  |
 | 2D & 3D Quadratic  | Quadratic_{2, 3}D |
 | 3D Stokes          | Stokes            |
 <!--| 3D RPY             | RPY               |-->
@@ -120,6 +122,13 @@ Kernel naming prefixes:
 An example code for using 3D Gaussian kernel:
 
 ```c
+// Partitioning points
+int max_leaf_points = 0;
+DTYPE max_leaf_size = 0.0;
+char *pp_fname = "./PP_3DCoulomb_1e-6.dat";
+H2P_calc_enclosing_box(pt_dim, n_point, coord, pp_fname, &h2pack->root_enbox);
+H2P_partition_points(h2pack, n_point, coord, max_leaf_points, max_leaf_size);
+
 // Kernel configuration
 DTYPE krnl_param[1] = {2.0}; 
 kernel_eval_fptr krnl_eval = Gaussian_3D_eval_intrin_d;
@@ -127,12 +136,8 @@ kernel_bimv_fptr krnl_bimv = Gaussian_3D_krnl_bimv_intrin_d;
 int krnl_bimv_flop = Gaussian_3D_krnl_bimv_flop;
 
 // Constructing proxy points
-H2P_dense_mat_t *pp;
-DTYPE max_L = h2pack->enbox[h2pack->root_idx * 2 * pt_dim + pt_dim];
-H2P_generate_proxy_point_ID(
-    pt_dim, krnl_dim, rel_tol, h2pack->max_level, 
-    h2pack->min_adm_level, max_L, krnl_param, krnl_eval, &pp
-);
+H2P_dense_mat_p *pp;
+H2P_generate_proxy_point_ID_file(h2pack, krnl_param, krnl_eval, pp_fname, &pp);
 
 // Constructing H2 representation
 int BD_JIT = 1;

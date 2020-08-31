@@ -10,7 +10,7 @@ The typical usage of these HSS-related functions is very similar to that of ![](
 <br/>  **Involved function:** `H2P_partition_points()`  
 
 3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
-<br/>  **Involved function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID()`
+<br/>  **Involved function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID_file()`
 <br/>  **Remarks:** These are the same set of proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
 4. Construct an HSS matrix representation
@@ -50,7 +50,7 @@ int pt_dim = 3, krnl_dim = 1;
 DTYPE rel_tol = 1e-6;
 kernel_eval_fptr krnl_eval = Coulomb_3D;
 void *krnl_param = NULL
-H2Pack_t h2pack;
+H2Pack_p h2pack;
 H2P_init(&h2pack, pt_dim, krnl_dim, QR_REL_NRM, &rel_tol);
 H2P_run_HSS(h2pack);
 ```
@@ -66,14 +66,15 @@ The definition of the two functions is
 //   shift  : Possible diagonal shift parameter k and ULV decomposition of (A + k * I) is constructed
 // Output parameter:
 //   h2pack : H2Pack structure with ULV LU factorization
-void H2P_HSS_ULV_LU_factorize(H2Pack_t h2pack, const DTYPE shift);
-void H2P_HSS_ULV_Cholesky_factorize(H2Pack_t h2pack, const DTYPE shift);
+void H2P_HSS_ULV_LU_factorize(H2Pack_p h2pack, const DTYPE shift);
+void H2P_HSS_ULV_Cholesky_factorize(H2Pack_p h2pack, const DTYPE shift);
 ```
 
 ### Step 7: Apply the ULV decomposition for direct solve of the HSS matrix representation
 Call either `H2P_HSS_ULV_Cholesky_solve()` and `H2P_HSS_ULV_LU_solve()` to solve a given right-hand-side vector.
-First formally write LU-based and Cholesky-based ULV decomposition as ![](https://latex.codecogs.com/svg.latex?A_\text{HSS}=L_{ULV}U_{ULV}) where ![](https://latex.codecogs.com/svg.latex?U_\text{ULV}=L_\text{ULV}^T) in the Cholesky-based ULV decompoisition. 
+First formally write LU-based and Cholesky-based ULV decomposition as ![](https://latex.codecogs.com/svg.latex?A_\text{HSS}=L_{ULV}U_{ULV}) where ![](https://latex.codecogs.com/svg.latex?U_\text{ULV}=L_\text{ULV}^T) in the Cholesky-based ULV decomposition. 
 There are three operations for the direct solve: 
+
 * Solve ![](https://latex.codecogs.com/svg.latex?L_\text{ULV}x=b)
 * Solve ![](https://latex.codecogs.com/svg.latex?U_\text{ULV}x=b)
 * Solve ![](https://latex.codecogs.com/svg.latex?L_\text{ULV}U_\text{ULV}x=b)
@@ -90,9 +91,9 @@ The definition of the two solve functions is
 //       If op == 1, x satisfies L_{ULV} * x = b.
 //       If op == 2, x satisfies U_{ULV} * x = b.
 //       If op == 3, x satisfies A_{HSS} * x = b.
-void H2P_HSS_ULV_LU_solve(H2Pack_t h2pack, const int op, const DTYPE *b, DTYPE *x);
-void H2P_HSS_ULV_Cholesky_solve(H2Pack_t h2pack, const int op, const DTYPE *b, DTYPE *x);
+void H2P_HSS_ULV_LU_solve(H2Pack_p h2pack, const int op, const DTYPE *b, DTYPE *x);
+void H2P_HSS_ULV_Cholesky_solve(H2Pack_p h2pack, const int op, const DTYPE *b, DTYPE *x);
 ```
 
 ## Examples
-* [/tests/test_HSS_scalar.c](https://github.com/huanghua1994/H2Pack/blob/master/tests/test_HSS_scalar.c) 2D/3D scalar kernels with the numerical proxy point selection scheme
+TODO: update example file names and descriptions

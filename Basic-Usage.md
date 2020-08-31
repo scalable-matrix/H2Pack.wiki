@@ -28,14 +28,15 @@ The typical usage of H2Pack involves the following ordered steps:
 <br/>  **Involved function:** `H2P_partition_points()`  
 
 3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
-<br/>  **Involved function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID()`
-<br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. 
-    * `H2P_generate_proxy_point_surface()` only works for kernels from potential theory such as 2D/3D Laplace kernels and takes negligible precomputation cost. 
-    * `H2P_generate_proxy_point_ID()` works for general kernels but takes expensive precomputation cost  
+    <br/>  **Involved function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID_file()`
+    <br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. 
+
+   * `H2P_generate_proxy_point_surface()` only works for kernels from potential theory such as 2D/3D Laplace kernels and takes negligible precomputation cost. 
+   * `H2P_generate_proxy_point_ID_file()` works for general kernels but takes expensive precomputation cost  
 
 4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
-  <br/>  **Involved function:** `H2P_build()`
-  <br/>  **Remarks:** In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed when needed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode
+    <br/>  **Involved function:** `H2P_build()`
+    <br/>  **Remarks:** In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed when needed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode
 
    * In AOT mode, H2Pack computes and stores all these kernel blocks during ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. 
    * In JIT mode, H2Pack computes these blocks dynamically during ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and matrix-matrix multiplications.  
@@ -46,7 +47,7 @@ The typical usage of H2Pack involves the following ordered steps:
 <br/>  **Involved function:** `H2P_matmul()` and `H2P_matvec()`
 
 6. Destroy the H2Pack data structure
-<br/>  **Involved function:** `H2Pack_destroy()`
+<br/>  **Involved function:** `H2P_destroy()`
 
 
 
@@ -65,7 +66,7 @@ int pt_dim = 3, krnl_dim = 1;
 DTYPE rel_tol = 1e-6;
 kernel_eval_fptr krnl_eval = Coulomb_3D;
 void *krnl_param = NULL
-H2Pack_t h2pack;
+H2Pack_p h2pack;
 H2P_init(&h2pack, pt_dim, krnl_dim, QR_REL_NRM, &rel_tol);
 ```
 
@@ -82,7 +83,7 @@ The definition of `H2P_init()` is:
 // Output parameter:
 //   h2pack_ : Initialized H2Pack data structure
 void H2P_init(
-    H2Pack_t *h2pack_, const int pt_dim, const int krnl_dim, 
+    H2Pack_p *h2pack_, const int pt_dim, const int krnl_dim, 
     const int QR_stop_type, void *QR_stop_param
 );
 ```
@@ -103,11 +104,42 @@ Call `H2P_partition_points()` to perform the hierarchical partitioning for your 
 // Output parameter:
 //   h2pack : H2Pack structure with point partitioning info
 void H2P_partition_points(
-    H2Pack_t h2pack, const int n_point, const DTYPE *coord, 
+    H2Pack_p h2pack, const int n_point, const DTYPE *coord, 
     int max_leaf_points, DTYPE max_leaf_size
 );
 ```
-Usually, you can use `max_leaf_points = 0` and `max_leaf_size = 0` for `H2P_partition_points()`. 
+Usually, you can use `max_leaf_points = 0` and `max_leaf_size = 0` for `H2P_partition_points()`. If you need to use the numerical proxy point selection scheme (the first method in Step 3), you should call `H2P_calc_enclosing_box()` before calling `H2P_partition_points()`. The definition of `H2P_calc_enclosing_box()` is:
+
+```c
+// Input parameters:
+//   pt_dim  : Point dimension
+//   n_point : Number of points
+//   coord   : Size pt_dim-by-npt, each column is the coordinate of a point
+//   fname   : Proxy point file name, can be NULL
+// Output parameter:
+//   enbox_ : Box that encloses all points in this node.
+//            enbox[0 : pt_dim-1] are the corner with the smallest
+//            x/y/z/... coordinates. enbox[pt_dim : 2*pt_dim-1] are 
+//            the sizes of this box.
+void H2P_calc_enclosing_box(const int pt_dim, const int n_point, const DTYPE *coord, const char *fname, DTYPE **enbox_);
+```
+
+`H2P_calc_enclosing_box` calculates the enclosing box of a given set of points and adjust it if the proxy point file is provided so you can reuse the proxy points in the proxy point file later. Here is an example code:
+
+```c
+// The next two lines use the default values in H2Pack for maximum number
+// of points in the leaf node and maximum edge length of leaf box. You can 
+// change these values. 
+int max_leaf_points = 0;
+DTYPE max_leaf_size = 0.0;
+char *pp_fname = "./PP_3DCoulomb_1e-6.dat";
+// The last paramate of H2P_calc_enclosing_box MUST BE &h2pack->root_enbox 
+// for reusing proxy points in the file
+H2P_calc_enclosing_box(pt_dim, n_point, coord, pp_fname, &h2pack->root_enbox);
+H2P_partition_points(h2pack, n_point, coord, max_leaf_points, max_leaf_size);
+```
+
+
 
 <!--A special case is using the RPY kernel. We need to ensure the size of each leaf box >= 2 * max(radii), so use the following code *before* calling `H2P_partition_points()`: 
 
@@ -125,6 +157,8 @@ Here `coord` is a (pt_dim+1)-by-n_point matrix instead of a pt_dim-by-n_point ma
 NOTE_XIN: let's consider a specific section for PRY kernel after our paper is published or uploaded to Arxiv'
 -->
 
+
+
 **Note:** After the hierarchical partitioning, a set of preordered point coordinates is stored in `h2pack->coord` for performance.
 Array `h2pack->coord_idx` stores the mappings from `h2pack->coord` to the input point set `coord`: the i-th point in `h2pack->coord` is the `h2pack->coord_idx[i]`-th point in `coord`.
 When doing ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications, the input and output vectors/matrices should be reordered accordingly using `h2pack->coord_idx`. 
@@ -138,44 +172,36 @@ H2Pack provides two methods to select proxy points for ![](https://latex.codecog
 
 ```c
 // For storing proxy points on each level
-H2P_dense_mat_t *pp;    
-// The edge length of the root box enclosing all the points
-DTYPE max_L = h2pack->enbox[h2pack->root_idx * 2 * pt_dim + pt_dim];   
-H2P_generate_proxy_point_ID(
-    pt_dim, krnl_dim, rel_tol, h2pack->max_level, 
-    h2pack->min_adm_level, max_L, krnl_param, krnl_eval, &pp
-);
+H2P_dense_mat_p *pp;
+char *pp_fname = "./PP_3DCoulomb_1e-6.dat";  // You can choose any file name you like
+H2P_generate_proxy_point_ID_file(h2pack, krnl_param, krnl_eval, pp_fname, &pp);
 ```
 
-The definition of `H2P_generate_proxy_point_ID()` is:
+The definition of `H2P_generate_proxy_point_ID_file()` is:
 
 ```c
 // Input parameters:
-//   pt_dim      : Dimension of point coordinate
-//   krnl_dim    : Dimension of tensor kernel's return
-//   max_level   : Maximum level (included) of a H2 tree, (root level == 0)
-//   start_level : Minimum level that needs proxy points
-//   max_L       : The size of the root node's enclosing box
-//   krnl_eval   : Pointer to kernel matrix evaluation function
-//   krnl_param  : Pointer to kernel function parameter array
+//   h2pack     : Initialized H2Pack structure
+//   krnl_param : Pointer to kernel function parameter array
+//   krnl_eval  : Pointer to kernel matrix evaluation function
+//   fname      : Proxy point file name, if == NULL or cannot find that file, compute all proxy points
 // Output parameter:
 //   pp_  : Array of proxy points for each level
-void H2P_generate_proxy_point_ID(
-    const int pt_dim, const int krnl_dim, const DTYPE tol_norm, const int max_level, 
-    const int start_level, DTYPE max_L, const void *krnl_param, 
-    kernel_eval_fptr krnl_eval, H2P_dense_mat_t **pp_
+void H2P_generate_proxy_point_ID_file(
+    H2Pack_p h2pack, const void *krnl_param, kernel_eval_fptr krnl_eval, 
+    const char *fname, H2P_dense_mat_p **pp_
 );
 ```
 
-If any of `tol_norm`, `max_L`, `krnl_param`, and `krnl_eval` changes, you should call `H2P_generate_proxy_point_ID()` to generate a new set of proxy points. Using the old proxy points could lead to inaccurate ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. However, when the changes in these parameters are negligible or small, it is OK to reuse the proxy points to save the precomputation cost. 
+This function will try to load the proxy points from a file and reuse as much proxy points as possible. After all proxy points are generated, it will update the same file with newly generated proxy points. If `krnl_dim` or `krnl_eval` changes, you should call this function again to generate a new set of proxy points. Using the old proxy points could lead to inaccurate ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. For the same kernel ( `krnl_dim` and `krnl_eval` remain unchanged), it is also suggested that you use different sets of proxy points for different relative accuracy to achieve best performance. 
 
 **The second method** is to select proxy surface points which work for kernel functions from potential theory. such as 2D/3D Laplace kernel, 3D Stokes kernel, and 3D RPY kernel. An example code:
 
 ```c
 // For storing proxy points on each level
-H2P_dense_mat_t *pp;    
+H2P_dense_mat_p *pp;    
 // The edge length of the root box enclosing all the points
-DTYPE max_L = h2pack->enbox[h2pack->root_idx * 2 * pt_dim + pt_dim];
+DTYPE max_L = h2pack->root_enbox[pt_dim];
 // Parameters used to decide the number of proxy surface points
 // This is a heuristic method that works based on numerical tests
 int num_pp, num_pp_dim = ceil(-log10(rel_tol));
@@ -204,7 +230,7 @@ The definition of `H2P_generate_proxy_point_surface()` is:
 //   pp_  : Array of proxy points for each level
 void H2P_generate_proxy_point_surface(
     const int pt_dim, const int xpt_dim, const int min_npts, const int max_level, 
-    const int start_level, DTYPE max_L, H2P_dense_mat_t **pp_
+    const int start_level, DTYPE max_L, H2P_dense_mat_p **pp_
 );
 ```
 
@@ -214,7 +240,7 @@ If any of `tol_norm` and `max_L` changes, you should call `H2P_generate_proxy_po
 
 ```c
 for (int i = 0; i <= h2pack->max_level; i++)
-    H2P_dense_mat_destroy(pp[i]);
+    H2P_dense_mat_destroy(&pp[i]);
 ```
 
 ### Step 4: Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
@@ -233,7 +259,7 @@ Call `H2P_build()` to construct the  ![](https://latex.codecogs.com/svg.latex?\m
 // Output parameter:
 //   h2pack : H2Pack structure with H2 representation matrices
 void H2P_build(
-    H2Pack_t h2pack, H2P_dense_mat_t *pp, const int BD_JIT, void *krnl_param, 
+    H2Pack_p h2pack, H2P_dense_mat_p *pp, const int BD_JIT, void *krnl_param, 
     kernel_eval_fptr krnl_eval, kernel_bimv_fptr krnl_bimv, const int krnl_bimv_flops
 );
 ```
@@ -255,7 +281,7 @@ Call `H2P_matvec()` to multiply the constructed  ![](https://latex.codecogs.com/
 //   x      : Size h2pack->krnl_mat_size, input dense vector
 // Output parameter:
 //   y      : Size h2pack->krnl_mat_size, output dense vector
-void H2P_matvec(H2Pack_t h2pack, const DTYPE *x, DTYPE *y);
+void H2P_matvec(H2Pack_p h2pack, const DTYPE *x, DTYPE *y);
 ```
 
 To multiply the constructed  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by multiple vectors (a dense matrix), you can call `H2P_matvec` multiple times (if these vectors are stored in column-major format) or call `H2P_matmul()`. 
@@ -274,7 +300,7 @@ The definition of `H2P_matmul()` is:
 // Output parameter:
 //   mat_y  : Size is the same as mat_x, output dense matrix, mat_y := A_{H2} * mat_x
 void H2P_matmul(
-    H2Pack_t h2pack, const CBLAS_LAYOUT layout, const int n_vec, 
+    H2Pack_p h2pack, const CBLAS_LAYOUT layout, const int n_vec, 
     const DTYPE *mat_x, const int ldx, DTYPE *mat_y, const int ldy
 );
 ```
@@ -283,8 +309,16 @@ For performance comparison between calling multiple `H2P_matvec` and calling a s
 
 ### Step 6: Destroy an H2Pack data structure
 
-Call `H2Pack_destroy(h2pack)` to destroy the H2Pack data structure pointed by `h2pack`. Before destroying it, you can call `H2P_print_statistic(h2pack)` to print statistic information of the H2Pack structure pointed by `h2pack`.
+Call `H2Pack_destroy(h2pack)` to destroy the H2Pack data structure pointed by `h2pack`. Before destroying it, you can call `H2P_print_statistic(h2pack)` to print statistic information of the H2Pack structure pointed by `h2pack`. Here is the example code:
+
+```c
+for (int i = 2; i <= h2pack->max_level; i++)
+    H2P_dense_mat_destroy(&pp[i]);
+H2P_destroy(&h2pack);  // Call it after destroying all proxy points
+```
+
+
 
 ## Examples 
-* [/tests/test_H2_scalar.c](https://github.com/huanghua1994/H2Pack/blob/master/tests/test_H2_scalar.c) 2D/3D scalar kernels with the numerical proxy point selection scheme
-* [/tests/test_H2_tensor.c](https://github.com/huanghua1994/H2Pack/blob/master/tests/test_H2_tensor.c) 3D Stokes and RPY tensor kernels with the proxy surface points
+
+TODO: update example file names and descriptions
