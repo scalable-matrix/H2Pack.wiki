@@ -161,7 +161,7 @@ NOTE_XIN: let's consider a specific section for PRY kernel after our paper is pu
 
 **Note:** After the hierarchical partitioning, a set of preordered point coordinates is stored in `h2pack->coord` for performance.
 Array `h2pack->coord_idx` stores the mappings from `h2pack->coord` to the input point set `coord`: the i-th point in `h2pack->coord` is the `h2pack->coord_idx[i]`-th point in `coord`.
-When doing ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications, the input and output vectors/matrices should be reordered accordingly using `h2pack->coord_idx`. 
+When doing ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications, the input and output vectors/matrices are automatically reordered accordingly using `h2pack->coord_idx`. External programs do not need to worry about reordering. 
 
 
 ### Step 3: Select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
