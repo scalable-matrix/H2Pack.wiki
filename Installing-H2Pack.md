@@ -1,5 +1,3 @@
-## Installing H2Pack
-
 To compile H2Pack, you need:
 
 * A x86-64 processor with AVX instruction set or later (most x86 CPUs after 2010)
