@@ -17,7 +17,7 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
   * `abs_tol` with compression mode `QR_ABS_NRM`: an absolute error threshold for involved low-rank approximation
   * `rank` with compression mode `QR_RANK`: a fixed rank for involved low-rank approximation
   
-  **Note:** `rel_tol` with `QR_REL_NRM` is preferred and could provide ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with relative error around ![](https://latex.codecogs.com/svg.latex?O)(`rel_tol`)
+  **Note:** `rel_tol` with `QR_REL_NRM` is preferred and could provide ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with relative error around `rel_tol`
 
 ### Basic Framework
 The typical usage of H2Pack involves the following ordered steps: 
