@@ -28,8 +28,6 @@ void name_of_your_kernel(
 );
 ```
 
-<!--It looks a little scary, but don't be scared! Let me explain it to you. -->
-
 A KME function takes two sets of point coordinates and a parameter array as input and returns a kernel matrix. Two sets of point coordinates: `coord0` is a `pt_dim`-by-`ld0` row-major matrix, its first `n0` columns are point coordinates, and `n0` <= `ld0`. `coord1` is a `pt_dim`-by-`ld1` row-major matrix, its first `n1` columns are point coordinates, and `n1` <= `ld1`. The parameter array `krnl_param` contains the parameters used by the kernel. The returning matrix is a row-major matrix of size `n0`-by-`ldm`, its first `n0`-by-`n1` block stores the kernel matrix. 
 
 An example of a 3D Gaussian kernel:
@@ -99,7 +97,7 @@ H2Pack provides the following optimized kernels (notation: ![equation](https://l
 * 3D Stokes: ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20%20=%20\frac{1}{r}%20I%20+%20\frac{(x-y)(x-y)^T}{r^3})
 <!-- * 3D RPY, each particle may have different radii, with a scalar parameter ![](https://latex.codecogs.com/svg.latex?\eta) -->
 
-To use these optimized kernels, add `#include "H2Pack_kernels.h"` to your C/C++ file. Both KME and BKM functions are provided:
+To use these optimized kernels, add `#include "H2Pack_2D_kernels.h"` and `#include "H2Pack_3D_kernels.h"`to your C/C++ file. Both KME and BKM functions are provided:
 
 * For KME function pointer `kernel_eval_fptr`, the optimized scalar kernels (i.e. except Stokes) are named as `<kernel_prefix>_eval_intrin_d`, the suffix `_intrin_d` means the function is manually vectorized for double precision. For 3D Stokes kernel, the function is `Stokes_eval_std` without manual vectorization. 
 * For BKM function pointer `kernel_bimv_fptr`, the optimized kernels are named as `<kernel_prefix>_krnl_bimv_intrin_d`, the suffix `_intrin_d` means the function is manually vectorized for double precision.
