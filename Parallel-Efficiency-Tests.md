@@ -28,4 +28,4 @@ Test kernel: Coulomb
 | H2-matvec, JIT                             |                              66.7% |                              54.8% |
 | H2-matvec, JIT, projected by CPU frequency |                              89.7% |                              73.7% |
 
-The parallel efficiency figure above looks different from the one in our paper. The reason this that here we used a much larger point set and the computing node has fewer processors. Nevertheless, the conclusions in the paper still hold. 
+The parallel efficiency figure above looks different from the one in our paper. The reason for this is that here we used a much larger point set and the computing node has fewer processors. Nevertheless, the conclusions in the paper still hold. 
