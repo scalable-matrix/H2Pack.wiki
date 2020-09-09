@@ -27,7 +27,7 @@ For kernel matrices for which ![](https://latex.codecogs.com/svg.latex?\mathcal{
 
 [[images/linscale_Coulomb.png]]
 
-### 3D Gaussian Kernel with exponent parameter ![](https://latex.codecogs.com/svg.latex?l=0.1)
+### 3D Gaussian Kernel with exponent parameter 0.1
 
 [[images/linscale_Gaussian.png]]
 
