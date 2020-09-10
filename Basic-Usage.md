@@ -28,19 +28,13 @@ The typical usage of H2Pack involves the following ordered steps:
 
 3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
     <br/>  **Involved function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID_file()`
-    <br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. 
+    <br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. Please read [Proxy Points and their Reuse](https://github.com/huanghua1994/H2Pack/wiki/Proxy-Points-and-their-Reuse) for more details.
 
-   * `H2P_generate_proxy_point_surface()` only works for kernels from potential theory such as 2D/3D Laplace kernels and takes negligible precomputation cost. 
-   * `H2P_generate_proxy_point_ID_file()` works for general kernels but takes expensive precomputation cost  
+
 
 4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
     <br/>  **Involved function:** `H2P_build()`
-    <br/>  **Remarks:** In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed when needed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode
-
-   * In AOT mode, H2Pack computes and stores all these kernel blocks during ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. 
-   * In JIT mode, H2Pack computes these blocks dynamically during ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and matrix-matrix multiplications.  
-
-   For performance difference between the two modes, see [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack))
+    <br/>  **Remarks:** In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode. Please read [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack)) for more details.
 
 5. Multiply the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by matrices or vectors 
 <br/>  **Involved function:** `H2P_matmul()` and `H2P_matvec()`
@@ -54,7 +48,7 @@ The typical usage of H2Pack involves the following ordered steps:
 
 ### Step 0: Add H2Pack header file and Compiling
 
-To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. You can also add `#include "H2Pack_kernels.h"` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
+To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. Users can consider modify and reuse the Makefiles in the `./example/` folder. You can also add `#include "H2Pack_2D/3D_kernels.h"` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
 
 ### Step 1: Initialize an H2Pack data structure
 
@@ -189,7 +183,12 @@ void H2P_generate_proxy_point_ID_file(
 );
 ```
 
-This function will try to load the proxy points from a file and reuse as many proxy points as possible. After all proxy points are generated, it will update the same file with newly generated proxy points. If `krnl_dim` or `krnl_eval` changes, you should call this function again to generate a new set of proxy points. Using the old proxy points could lead to inaccurate ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. For the same kernel ( `krnl_dim` and `krnl_eval` remain unchanged), it is also suggested that you use different sets of proxy points for different relative accuracy to achieve best performance. 
+This function will try to load the proxy points from a file and reuse as many proxy points as possible. 
+If not available, this function will numerically compute the proxy points and also write them into the same file. 
+For more details, please read [Proxy Points and their Reuse](https://github.com/huanghua1994/H2Pack/wiki/Proxy-Points-and-their-Reuse)).
+
+**Note:** For different kernel functions or different relative error threshold, reusing the old proxy points could lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. 
+
 
 **The second method** is to select proxy surface points which work for kernel functions from potential theory, such as 2D/3D Laplace kernel, 3D Stokes kernel, and 3D RPY kernel. An example code:
 
@@ -230,7 +229,8 @@ void H2P_generate_proxy_point_surface(
 );
 ```
 
-If any of `tol_norm` and `max_L` changes, you should call `H2P_generate_proxy_point_surface()` to generate a new set of proxy points. Using the old proxy points could lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. 
+
+**Note:** If any of `tol_norm` and `max_L` changes, you should call `H2P_generate_proxy_point_surface()` to generate a new set of proxy points. Using the old proxy points could lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. 
 
 **Note:** To destroy a set of proxy points, use the following code:
 
