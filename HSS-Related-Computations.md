@@ -97,7 +97,7 @@ void H2P_HSS_ULV_Cholesky_solve(H2Pack_p h2pack, const int op, const DTYPE *b, D
 
 ## Notes
 * If an HSS matrix representation is extremely ill-conditioned, its ULV decomposition can have low accuracy as well. 
-* In comparison with H2 matrix construction, HSS construction can be much more expensive, especially for 3D problems. 
+* In comparison with H2 matrix construction, HSS construction can be much more expensive, especially for 3D problems.  
 
 ## Examples
 * [./example/example_HSS.c](https://github.com/huanghua1994/H2Pack/blob/master/example/example_HSS.c)
