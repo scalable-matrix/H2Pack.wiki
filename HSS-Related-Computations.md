@@ -1,5 +1,8 @@
 H2Pack provides experimental functions for HSS-related operation for kernel matrices. 
 
+The HSS construction is also based on the proxy point method and resembles a method called the Recursive Skeletonization (RS). 
+In comparison with RS, the HSS construction works for more general kernel matrices but requires an additional relatively cheap ULV decomposition step. 
+
 ## Basic Framework
 The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage)
 
