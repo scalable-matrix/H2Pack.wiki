@@ -96,4 +96,4 @@ void H2P_HSS_ULV_Cholesky_solve(H2Pack_p h2pack, const int op, const DTYPE *b, D
 ```
 
 ## Examples
-TODO: update example file names and descriptions
+* [./example/example_HSS.c](https://github.com/huanghua1994/H2Pack/blob/master/example/example_HSS.c)
