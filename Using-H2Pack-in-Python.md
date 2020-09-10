@@ -5,7 +5,7 @@ First make sure that H2Pack is installed (See [Installing H2Pack](https://github
 
 In `H2Pack/pyh2pack`, 
 
-* If you are using ICC+MKL
+* If you are using ICC+MKL, UNDONE
 
 * If you are using GCC + OpenBLAS, you need to modify `OPENBLAS_INSTALL_DIR  = <path to your OpenBLAS install directory>` in `setup.py`
 
