@@ -1,14 +1,14 @@
-We provide a simple preliminary python interface for H2Pack called "PyH2Pack". 
+We provide a simple preliminary python interface for H2Pack called "PyH2Pack" (only support python3). 
 
 ## Installation
 First make sure that H2Pack is installed (See [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack) and `libH2Pack.a` is presented in `./src/`. 
 
 In `H2Pack/pyh2pack`, 
 
-* If you are using ICC+MKL, UNDONE
+* Using ICC+MKL: Run `LDSHARED="icc -shared" CC=icc python3 setup_icc.py install`.
+If MKL is not installed for python (e.g., via pip or conda), before starting python3, you need to preload the MKL library by `export LD_PRELOAD=$MKLROOT/lib/intel64/libmkl_rt.so` where `$MKLROOT` is the path to the installed MKL.
 
-* If you are using GCC + OpenBLAS, you need to modify `OPENBLAS_INSTALL_DIR  = <path to your OpenBLAS install directory>` in `setup.py`
-
+* Using GCC+OpenBLAS: you need to modify `OPENBLAS_INSTALL_DIR  = <path to your OpenBLAS install directory>` in `setup.py`
 Run `CC=gcc python3 setup.py install` or `CC=icc python3 setup_mkl.py install` to finish the installation. 
 
 ## Usage
