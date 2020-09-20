@@ -2,7 +2,7 @@ To compile H2Pack, you need:
 
 * A x86-64 processor with AVX instruction set or later (most x86 CPUs after 2010)
 * A C compiler that supports GNU C99 standard and OpenMP 3.0 (most C compilers after 2015)
-* A BLAS library and A LAPACK library (most HPC systems provides them)
+* A BLAS library and A LAPACK library (most HPC systems provide them)
 
 We have tested the following combinations:
 
@@ -16,9 +16,9 @@ We have tested the following combinations:
 | Intel Core i5-7300U (AVX2)         | macOS 10.15.4        | GCC 9.2.0  | OpenBLAS 0.3.10 | LAPACK 3.9.0   |
 | AMD Threadripper 2950X (AVX2)      | Ubuntu 18.04.4 LTS   | GCC 7.5.0  | OpenBLAS 0.3.10 | LAPACK 3.9.0   |
 
-Using Intel Parallel Studio (ICC and MKL) usually gives you the best performance. If you don't have or do not wish to use MKL, we recommend you to compiler OpenBLAS, and OpenBLAS can automatically compile the latest version of LAPACK for you. Once you get your compiler, BLAS library, and LAPACK library ready, we can start compiling H2Pack. 
+Intel Parallel Studio (ICC and MKL) usually gives the best performance. If you do not have or do not wish to use MKL, we recommend you to compile OpenBLAS, which will automatically compile the latest version of LAPACK for you. Once you get your compiler, BLAS library, and LAPACK library ready, we can start compiling H2Pack. 
 
-Assume that your working directory is `$WORKDIR`. First, clone H2Pack to your computer:
+Here we assume that your working directory is `$WORKDIR`. First, clone H2Pack to your computer:
 
 ```shell
 cd $WORKDIR
