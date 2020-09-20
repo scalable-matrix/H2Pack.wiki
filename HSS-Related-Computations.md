@@ -1,10 +1,10 @@
 H2Pack provides experimental functions for HSS-related operation for kernel matrices. 
 
-The HSS construction is also based on the proxy point method and resembles a method called the Recursive Skeletonization (RS). 
+HSS construction is also based on the proxy point method and resembles a method called Recursive Skeletonization (RS). 
 In comparison with RS, the HSS construction works for more general kernel matrices but requires an additional relatively cheap ULV decomposition step. 
 
 ## Basic Framework
-The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage)
+The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage).
 
 1. Initialize an H2Pack data structure and specify the HSS mode
 <br/>  **Involved function:** `H2P_init()` and `H2P_run_HSS()`
@@ -47,7 +47,7 @@ All the functions above except in Steps 1, 6, and 7 are exactly the same one use
 
 Define a pointer to a H2Pack data structure and call `H2P_init()` to initialize a H2Pack data structure. 
 Then set the initialized data structure in HSS mode by calling `H2P_run_HSS()`. 
-An example is as follows
+An example follows.
 ```c
 int pt_dim = 3, krnl_dim = 1;
 DTYPE rel_tol = 1e-6;
@@ -60,7 +60,7 @@ H2P_run_HSS(h2pack);
 
 ### Step 6: Construct the ULV decomposition of the HSS matrix representation
 
-Call either `H2P_HSS_ULV_Cholesky_factorize()` and `H2P_HSS_ULV_LU_factorize()` to construct the corresponding ULV decompositions. 
+Call either `H2P_HSS_ULV_Cholesky_factorize()` or `H2P_HSS_ULV_LU_factorize()` to construct the corresponding ULV decompositions. 
 The decomposition will be stored inside the H2Pack data structure (`h2pack` defined earlier`)
 The definition of the two functions is
 ```c
@@ -74,16 +74,16 @@ void H2P_HSS_ULV_Cholesky_factorize(H2Pack_p h2pack, const DTYPE shift);
 ```
 
 ### Step 7: Apply the ULV decomposition for direct solve of the HSS matrix representation
-Call either `H2P_HSS_ULV_Cholesky_solve()` and `H2P_HSS_ULV_LU_solve()` to solve a given right-hand-side vector.
-First formally write LU-based and Cholesky-based ULV decomposition as ![](https://latex.codecogs.com/svg.latex?A_\text{HSS}=L_{ULV}U_{ULV}) where ![](https://latex.codecogs.com/svg.latex?U_\text{ULV}=L_\text{ULV}^T) in the Cholesky-based ULV decomposition. 
-There are three operations for the direct solve: 
+Call either `H2P_HSS_ULV_Cholesky_solve()` or `H2P_HSS_ULV_LU_solve()` to solve with a given right-hand side vector.
+Let's write the LU-based and Cholesky-based ULV decomposition as ![](https://latex.codecogs.com/svg.latex?A_\text{HSS}=L_{ULV}U_{ULV}) where ![](https://latex.codecogs.com/svg.latex?U_\text{ULV}=L_\text{ULV}^T) in the Cholesky-based ULV decomposition. 
+Each function can perform three different operations (chosen by the operation type): 
 
 * Solve ![](https://latex.codecogs.com/svg.latex?L_\text{ULV}x=b)
 * Solve ![](https://latex.codecogs.com/svg.latex?U_\text{ULV}x=b)
 * Solve ![](https://latex.codecogs.com/svg.latex?L_\text{ULV}U_\text{ULV}x=b)
 
 where the first two partial solves can be useful in preconditioning. 
-The definition of the two solve functions is 
+The declarations of the two solve functions are 
 ```c
 // Input parameters:
 //   h2pack : H2Pack structure with ULV LU/Cholesky factorization
@@ -99,7 +99,7 @@ void H2P_HSS_ULV_Cholesky_solve(H2Pack_p h2pack, const int op, const DTYPE *b, D
 ```
 
 ## Notes
-* If an HSS matrix representation is extremely ill-conditioned, its ULV decomposition can have low accuracy as well. 
+* If an HSS matrix representation is very ill-conditioned, its ULV decomposition can have low accuracy. 
 * In comparison with H2 matrix construction, HSS construction can be much more expensive, especially for 3D problems.  
 
 ## Examples
