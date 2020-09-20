@@ -1,7 +1,7 @@
-We provide a simple preliminary python interface for H2Pack called "PyH2Pack" (only support python3). 
+We provide a simple preliminary python interface for H2Pack called "PyH2Pack" (python3 only). 
 
 ## Installation
-First make sure that H2Pack is installed (See [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack) and `libH2Pack.a` is presented in `./src/`. 
+First, make sure that H2Pack is installed (See [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack) and verify you have `libH2Pack.a` in `./src/`. 
 
 In `H2Pack/pyh2pack`, 
 
