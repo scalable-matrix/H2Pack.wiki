@@ -17,7 +17,7 @@ We have tested the following combinations:
 | AMD Threadripper 2950X (AVX2)      | Ubuntu 18.04.4 LTS   | GCC 7.5.0  | OpenBLAS 0.3.10 | LAPACK 3.9.0   |
 | Intel Xeon W-2104 (AVX-512)        | Ubuntu 20.04.1 LTS   | GCC 9.3.0  | OpenBLAS 0.3.10 | LAPACK 3.9.0   |
 
-Intel Parallel Studio (ICC and MKL) usually gives the best performance. If you do not have or do not wish to use MKL, we recommend you to compile OpenBLAS, which will automatically compile the latest version of LAPACK for you. (If you are using OpenBLAS, it should be compiled with the USE_OPENMP=1 option.) Once you have your compiler, BLAS library, and LAPACK library ready, we can start compiling H2Pack. 
+Intel Parallel Studio (ICC and MKL) usually gives the best performance. If you do not have or do not wish to use MKL, we recommend you to compile OpenBLAS, which will automatically compile the latest version of LAPACK for you. (If you are using OpenBLAS, it should be compiled with the USE_OPENMP=1 option.) Once you have your compiler and libraries ready, we can download and compile H2Pack. 
 
 Here we assume that your working directory is `$WORKDIR`. First, clone H2Pack to your computer:
 
@@ -36,4 +36,4 @@ In `H2Pack/src`, two example makefiles are provided: `ICC-MKL.make` and `GCC-Ope
 
 * If you are using other compilers and/or BLAS library and/or LAPACK library, we assume that you are an experienced *nix user and know how to customize the makefile. 
 
-Finally, just run `make -f <name of your makefile>` to compile H2Pack. A static linking library file `libH2Pack.a` and a dynamic linking library file `libH2Pack.so` are now available. 
+Finally, just run `make -f <name of your makefile>` to compile H2Pack. If everything went well, a static linking library file `libH2Pack.a` and a dynamic linking library file `libH2Pack.so` should have been created. 
