@@ -263,13 +263,14 @@ void H2P_build(
 );
 ```
 
-`BD_JIT` controls if H2Pack is running in ahead-of-time (AOT) mode or just-in-time (JIT) mode.
-If `BD_JIT = 0`, H2Pack computes and stores all kernel block components in the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation. If `BD_JIT = 1`, H2Pack skips the computation of these blocks and compute them dynamically when needed in the multiplication. 
+`BD_JIT` controls whether H2Pack uses ahead-of-time (AOT) mode or just-in-time (JIT) mode.
+If `BD_JIT = 0`, H2Pack computes and stores all kernel block components in the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation. If `BD_JIT = 1`, H2Pack skips the computation of these blocks when constructing
+the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation and computes these blocks dynamically when needed in the multiplication. 
 
 See [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Bi-Kernel-Matvec-Functions)
 for information on how to set
-`Krnl_bimv` and `krnl_bimv_flops` for using the bi-kernel matvec optimization.
-If you wish to avoid using this optimization, you can set `Krnl_bimv = NULL`
+`krnl_bimv` and `krnl_bimv_flops` for using the bi-kernel matvec optimization.
+If you wish to avoid using this optimization, you can set `krnl_bimv = NULL`
 and `krnl_bimv_flops = 0`.
 
 

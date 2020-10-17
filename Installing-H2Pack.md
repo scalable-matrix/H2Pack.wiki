@@ -19,10 +19,9 @@ We have tested the following combinations:
 
 Intel Parallel Studio (ICC and MKL) usually gives the best performance. If you do not have or do not wish to use MKL, we recommend you to compile OpenBLAS, which will automatically compile the latest version of LAPACK for you. (If you are using OpenBLAS, it should be compiled with the USE_OPENMP=1 option.) Once you have your compiler and libraries ready, we can download and compile H2Pack. 
 
-Here we assume that your working directory is `$WORKDIR`. First, clone H2Pack to your computer:
+First, clone H2Pack to your computer:
 
 ```shell
-cd $WORKDIR
 git clone https://github.com/scalable-matrix/H2Pack.git
 cd H2Pack/src
 ```
@@ -36,4 +35,6 @@ In `H2Pack/src`, two example makefiles are provided: `ICC-MKL.make` and `GCC-Ope
 
 * If you are using other compilers and/or BLAS library and/or LAPACK library, we assume that you are an experienced *nix user and know how to customize the makefile. 
 
-Finally, just run `make -f <name of your makefile>` to compile H2Pack. If everything went well, a static linking library file `libH2Pack.a` and a dynamic linking library file `libH2Pack.so` should have been created. 
+Now, just run `make -f <name of your makefile>` to compile H2Pack. If everything went well, a static linking library file `libH2Pack.a` and a dynamic linking library file `libH2Pack.so` should have been created. 
+
+At this point, you may want to compile and run the examples in the `example` directory. You may need to change the makefile in that directory in the same way you changed the makefile in the `src` directory.
