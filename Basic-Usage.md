@@ -1,12 +1,12 @@
 ## Input
-To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation of a kernel matrix ![](https://latex.codecogs.com/svg.latex?K(X,X)), the following inputs are needed: 
+To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation of a kernel matrix _K(X,X)_, the following inputs are needed: 
 
-* Point set ![](https://latex.codecogs.com/svg.latex?X)
+* Point set _X_
   * `pt_dim`: dimension of the space where the points are (presently only support 1D, 2D, and 3D)
   * `n_point`: number of the points 
   * `coord`: coordinates of the points, of dimension `pt_dim * n_point`
-* Kernel function ![](https://latex.codecogs.com/svg.latex?K(x,y))
-  * `krnl_eval`: a function handler that takes two sets of points ![](https://latex.codecogs.com/svg.latex?X_0,%20Y_0) and outputs kernel block ![](https://latex.codecogs.com/svg.latex?K(X_0,Y_0))
+* Kernel function _K(x,y)_
+  * `krnl_eval`: a function handler that takes two sets of points _X<sub>0</sub>_, _Y<sub>0</sub>_ and outputs kernel block _K(X<sub>0</sub>,Y<sub>0</sub>)_
   * `krnl_param`: possible parameters for the kernel function
   * `krnl_dim`: the dimension of kernel function, e.g., scalar kernel like Gaussian has `krnl_dim = 1` and tensor kernels like Stokes has `krnl_dim = 3`
   
