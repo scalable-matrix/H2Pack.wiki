@@ -85,8 +85,8 @@ void H2P_init(
 
 ### Step 2: Hierarchically partition the point set
 
-First call `H2P_calc_enclosing_box()` to decide the root box that encloses all the points. 
-If a file of precomputed proxy points is provided, `H2P_calc_enclosing_box` will properly adjusts the root box in order to directly use the stored proxy points. (See UNDONE proxy point section.)
+First call `H2P_calc_enclosing_box()` to compute the root box that encloses all the points. 
+If a file of precomputed proxy points is provided, `H2P_calc_enclosing_box` will adjust the root box in order to use the precomputed proxy points.
 ```c
 // Input parameters:
 //   pt_dim  : Point dimension
@@ -152,14 +152,14 @@ NOTE_XIN: let's consider a specific section for PRY kernel after our paper is pu
 
 
 
-**Note:** After the hierarchical partitioning, a set of reordered point coordinates is stored in `h2pack->coord` for better performance.
+After the hierarchical partitioning, a set of reordered point coordinates is stored in `h2pack->coord`.
 Array `h2pack->coord_idx` stores the mappings from `h2pack->coord` to the input point set `coord`: the i-th point in `h2pack->coord` is the `h2pack->coord_idx[i]`-th point in `coord`.
-In ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications, the input and output vectors/matrices are automatically reordered accordingly using `h2pack->coord_idx`. External programs only need to stick to the ordering of the original coordinates `coord`. 
+In ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-matrix multiplications, the input and output vectors and matrices are automatically reordered using `h2pack->coord_idx`. External programs only need to use the ordering of the original coordinates `coord`. 
 
 
 ### Step 3: Select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
-H2Pack provides two methods to select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
+H2Pack provides two methods to select proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
 
 **The first method** is a numerical selection scheme that works for general kernel function. An example code:
 
