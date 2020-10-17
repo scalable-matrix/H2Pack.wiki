@@ -48,13 +48,13 @@ The typical usage of H2Pack involves the following ordered steps:
 
 ## Detailed usage of H2Pack 
 
-### Step 0: Add H2Pack header file and Compiling
+### Step 0: Add H2Pack header file and compile
 
-To use H2Pack in a C/C++ file, you need add  `#include "H2Pack.h"` in the C/C++ file and add  `-I<H2Pack path>/src/include` to the compiling flag. Users can consider modify and reuse the Makefiles in the `./example/` folder. You can also add `#include "H2Pack_2D/3D_kernels.h"` to use some optimized kernels H2Pack provides (please read  [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
+To use H2Pack in a C/C++ program, add  `#include "H2Pack.h"` to your source files and add  `-I<H2Pack path>/src/include` to the compiler flags (see the `examples` directory for examples).  You can also add `#include "H2Pack_2D/3D_kernels.h"` to use the optimized kernels provided by H2Pack (see  [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
 
 ### Step 1: Initialize an H2Pack data structure
 
-Define a pointer to a H2Pack data structure and call `H2P_init()` to initialize a H2Pack data structure. For example, use the following code to initialize a H2Pack data structure for a scalar kernel function for 3D points and set the relative error threshold to be ![](https://latex.codecogs.com/svg.latex?10^{-6}). 
+Define a pointer to a H2Pack data structure and call `H2P_init()` to initialize the H2Pack data structure. For example, use the following code to initialize a H2Pack data structure for a scalar kernel function for 3D points and set the relative error threshold to be ![](https://latex.codecogs.com/svg.latex?10^{-6}). 
 
 ```c
 int pt_dim = 3, krnl_dim = 1;
@@ -98,7 +98,8 @@ If a file of precomputed proxy points is provided, `H2P_calc_enclosing_box` will
 //            enbox[0 : pt_dim-1] are the corner with the smallest
 //            x/y/z/... coordinates. enbox[pt_dim : 2*pt_dim-1] are 
 //            the sizes of this box.
-void H2P_calc_enclosing_box(const int pt_dim, const int n_point, const DTYPE *coord, const char *fname, DTYPE **enbox_);
+void H2P_calc_enclosing_box(const int pt_dim, const int n_point, const DTYPE *coord,
+    const char *fname, DTYPE **enbox_);
 ``` 
 Then call `H2P_partition_points()` to construct a hierarchical partitioning of the points. 
 
