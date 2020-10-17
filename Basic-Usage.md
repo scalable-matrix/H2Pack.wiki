@@ -21,26 +21,26 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
 ## Basic Framework
 The typical usage of H2Pack involves the following ordered steps: 
 1. Initialize an H2Pack data structure
-<br/>  **Involved function:** `H2P_init()`
+<br/>  **Function:** `H2P_init()`
   
 2. Hierarchically partition the point set `coord`, which bisects each dimension and is associated with a 2-/4-/8-ary partition tree for 1D/2D/3D points
-<br/>  **Involved function:** `H2P_partition_points()`  
+<br/>  **Function:** `H2P_partition_points()`  
 
 3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
-    <br/>  **Involved function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID_file()`
+    <br/>  **Function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID_file()`
     <br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. Please read [Proxy Points and their Reuse](https://github.com/huanghua1994/H2Pack/wiki/Proxy-Points-and-their-Reuse) for more details.
 
 
 
 4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
-    <br/>  **Involved function:** `H2P_build()`
+    <br/>  **Function:** `H2P_build()`
     <br/>  **Remarks:** In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode. Please read [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack)) for more details.
 
 5. Multiply the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by matrices or vectors 
-<br/>  **Involved function:** `H2P_matmul()` and `H2P_matvec()`
+<br/>  **Function:** `H2P_matmul()` and `H2P_matvec()`
 
 6. Destroy the H2Pack data structure
-<br/>  **Involved function:** `H2P_destroy()`
+<br/>  **Function:** `H2P_destroy()`
 
 
 
