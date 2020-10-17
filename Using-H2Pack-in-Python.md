@@ -1,15 +1,15 @@
-We provide a simple preliminary python interface for H2Pack called "PyH2Pack" (python3 only). 
+We provide a simple python interface for H2Pack called "PyH2Pack" (python3 only). 
 
 ## Installation
-First, make sure that H2Pack is installed (See [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack) and verify you have `libH2Pack.a` in `./src/`. 
+First, make sure that H2Pack is installed (See [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack)) and verify you have `libH2Pack.a` in the `src` directory. 
 
-In `H2Pack/pyh2pack`, 
+In the `H2Pack/pyh2pack` directory, 
 
-* Using ICC+MKL: Run `LDSHARED="icc -shared" CC=icc python3 setup_icc.py install`.
+* If you are using ICC+MKL: Run `LDSHARED="icc -shared" CC=icc python3 setup_icc.py install`.
 If MKL is not installed for python (e.g., via pip or conda), before starting python3, you need to preload the MKL library by `export LD_PRELOAD=$MKLROOT/lib/intel64/libmkl_rt.so` where `$MKLROOT` is the path to the installed MKL.
 
-* Using GCC+OpenBLAS: you need to modify `OPENBLAS_INSTALL_DIR  = <path to your OpenBLAS install directory>` in `setup.py`
-Run `CC=gcc python3 setup.py install` or `CC=icc python3 setup_mkl.py install` to finish the installation. 
+* If you are using GCC+OpenBLAS: you need to modify `OPENBLAS_INSTALL_DIR  = <path to your OpenBLAS install directory>` in `setup.py`.
+Run `CC=gcc python3 setup.py install` to perform the installation. 
 
 ## Usage
 Here is a basic test code: 
@@ -52,17 +52,17 @@ Most of the above functions are straightforward to understand. The detailed inpu
 * `kernel`        : string, kernel name (see below for supported kernel functions); 
 * `krnl_dim`      : integer, dimension of the kernel function's output;
 * `pt_coord`      : 2d numpy array, point coordinates. Each row or column stores the coordinate of one point;
-* `pt_dim`       : integer, dimension of the space points lying in (support 1D,2D,and 3D);
+* `pt_dim`        : integer, dimensions of the points (1, 2, or 3);
 * `rel_tol`       : float, accuracy threshold for the H2 matrix representation;
 * (optional) `JIT_mode`       : 1 or 0, flag for running matvec in JIT mode (JIT mode reduces storage cost but has slower matvec);
 * (optional) `krnl_param`     : 1d numpy array, parameters of the kernel function;
 * (optional) `max_leaf_points`: integer, the maximum number of points in each leaf node.;
 * (optional) `max_leaf_size`  : double, the maximum edge length of each leaf box.;
-* (optional) `pp_filename`    : string, path to a file that either contains precomputed proxy points or will be written to in the setup        process;             
+* (optional) `pp_filename`    : string, path to a file that either contains precomputed proxy points or will be written to in the setup process;             
 
 ## Supported kernel functions and their description
-To list all the available kernel functions provided, run `pyh2pack.print_kernels()`. The list contains the name, parameter description, default parameter values, and other informations about each supported kernel. 
-Below are the presently supported kernels:
+To list all the available kernel functions provided, run `pyh2pack.print_kernels()`. The list contains the name, parameter description, default parameter values, and other information about each supported kernel. 
+Below are the currently supported kernels:
 ```                                                                                                                  
 ==================== Supported kernel functions ====================
  * KERNEL 0: Gaussian_3D

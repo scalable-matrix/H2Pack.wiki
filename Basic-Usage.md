@@ -170,7 +170,7 @@ char *pp_fname = "./PP_3DCoulomb_1e-6.dat";  // You can choose any file name you
 H2P_generate_proxy_point_ID_file(h2pack, krnl_param, krnl_eval, pp_fname, &pp);
 ```
 
-The definition of `H2P_generate_proxy_point_ID_file()` is:
+The declaration of `H2P_generate_proxy_point_ID_file()` is:
 
 ```c
 // Input parameters:
