@@ -11,14 +11,14 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
   * `krnl_param`: optional parameters for the kernel function
   * `krnl_dim`: the dimension of kernel function, i.e., scalar kernels like the Gaussian have `krnl_dim = 1` and 3D tensor kernels like Stokes have `krnl_dim = 3`
   
-  **Note:** See [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) for how to define and use `krnl_eval` and `krnl_param`.
+  See [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) for how to define and use `krnl_eval` and `krnl_param`.
 
 * Parameters for the low-rank approximation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction 
   * `rel_tol` with compression mode `QR_REL_NRM`: relative error threshold for the low-rank approximations
   * `abs_tol` with compression mode `QR_ABS_NRM`: absolute error threshold for the low-rank approximations
   * `rank` with compression mode `QR_RANK`: a fixed rank for the low-rank approximations
   
-  **Note:** `rel_tol` with `QR_REL_NRM` is preferred and generally provides ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with a relative error of approximately `rel_tol`.
+  It is recommended to use `rel_tol` with `QR_REL_NRM` which generally gives ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with a relative error of approximately `rel_tol`.
 
 ## Basic Framework
 The typical usage of H2Pack involves the following ordered steps: 
