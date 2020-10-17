@@ -5,16 +5,18 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
   * `pt_dim`: dimension of the space that the points lie in (i.e., 1D, 2D, or 3D)
   * `n_point`: number of points 
   * `coord`: coordinates of the points; an array of dimensions `pt_dim * n_point`
+
 * Kernel function _K(x,y)_
   * `krnl_eval`: a function that takes two sets of points _X<sub>0</sub>_, _Y<sub>0</sub>_ and outputs kernel block _K(X<sub>0</sub>,Y<sub>0</sub>)_
   * `krnl_param`: optional parameters for the kernel function
   * `krnl_dim`: the dimension of kernel function, i.e., scalar kernels like the Gaussian have `krnl_dim = 1` and 3D tensor kernels like Stokes have `krnl_dim = 3`
   
-  **Note:** See [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) for how to define and use `krnl_eval` and `krnl_param`. 
-* Parameter for the low-rank approximation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction 
-  * `rel_tol` with compression mode `QR_REL_NRM`: relative error threshold for low-rank approximation
-  * `abs_tol` with compression mode `QR_ABS_NRM`: absolute error threshold for low-rank approximation
-  * `rank` with compression mode `QR_RANK`: a fixed rank for involved low-rank approximation
+  **Note:** See [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) for how to define and use `krnl_eval` and `krnl_param`.
+
+* Parameters for the low-rank approximation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction 
+  * `rel_tol` with compression mode `QR_REL_NRM`: relative error threshold for the low-rank approximations
+  * `abs_tol` with compression mode `QR_ABS_NRM`: absolute error threshold for the low-rank approximations
+  * `rank` with compression mode `QR_RANK`: a fixed rank for the low-rank approximations
   
   **Note:** `rel_tol` with `QR_REL_NRM` is preferred and generally provides ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication with a relative error of approximately `rel_tol`.
 
