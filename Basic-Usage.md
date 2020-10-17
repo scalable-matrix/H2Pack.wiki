@@ -2,13 +2,13 @@
 To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation of a kernel matrix _K(X,X)_, the following inputs are needed: 
 
 * Point set _X_
-  * `pt_dim`: dimension of the space where the points are (presently only support 1D, 2D, and 3D)
-  * `n_point`: number of the points 
-  * `coord`: coordinates of the points, of dimension `pt_dim * n_point`
+  * `pt_dim`: dimension of the space that the points lie in (i.e., 1D, 2D, or 3D)
+  * `n_point`: number of points 
+  * `coord`: coordinates of the points; an array of dimensions `pt_dim * n_point`
 * Kernel function _K(x,y)_
-  * `krnl_eval`: a function handler that takes two sets of points _X<sub>0</sub>_, _Y<sub>0</sub>_ and outputs kernel block _K(X<sub>0</sub>,Y<sub>0</sub>)_
-  * `krnl_param`: possible parameters for the kernel function
-  * `krnl_dim`: the dimension of kernel function, e.g., scalar kernel like Gaussian has `krnl_dim = 1` and tensor kernels like Stokes has `krnl_dim = 3`
+  * `krnl_eval`: a function that takes two sets of points _X<sub>0</sub>_, _Y<sub>0</sub>_ and outputs kernel block _K(X<sub>0</sub>,Y<sub>0</sub>)_
+  * `krnl_param`: optional parameters for the kernel function
+  * `krnl_dim`: the dimension of kernel function, e.g., scalar kernels like the Gaussian have `krnl_dim = 1` and 3D tensor kernels like Stokes have `krnl_dim = 3`
   
   **Note:** Please read [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) for how to apply and define `krnl_param` and `krnl_eval`. 
 * Parameter for the low-rank approximation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction 
@@ -28,13 +28,13 @@ The typical usage of H2Pack involves the following ordered steps:
 
 3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
     <br/>  **Function:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID_file()`
-    <br/>  **Remarks:** The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. Please read [Proxy Points and their Reuse](https://github.com/huanghua1994/H2Pack/wiki/Proxy-Points-and-their-Reuse) for more details.
+    <br/>  The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. Please read [Proxy Points and their Reuse](https://github.com/huanghua1994/H2Pack/wiki/Proxy-Points-and-their-Reuse) for more details.
 
 
 
 4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
     <br/>  **Function:** `H2P_build()`
-    <br/>  **Remarks:** In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode. Please read [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack)) for more details.
+    <br/>  In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode. Please read [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack)) for more details.
 
 5. Multiply the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by matrices or vectors 
 <br/>  **Function:** `H2P_matmul()` and `H2P_matvec()`
