@@ -1,13 +1,24 @@
-In H2Pack, the supported kernel functions ![](https://latex.codecogs.com/svg.latex?K(x,y)) should be translationally-invariant ![](https://latex.codecogs.com/svg.latex?K(x,y)=K(x-y)) and symmetric ![](https://latex.codecogs.com/svg.latex?K(x,y)=K(y,x)).
-The performance of H2Pack heavily relies on the performance of evaluating the kernel function.
+In H2Pack, the supported kernel functions 
+_K(x,y)_
+should be translationally-invariant 
+(i.e., _K(x,y)=K(x-y)_)
+and symmetric
+(i.e., _K(x,y)=K(y,x)_).
+You can either write your own kernel function or use one that is built into H2Pack.
 
 <!--For highly-oscillatory kernels, H2Pack still works but would have reduced efficiency due to the fact that ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix format is not effective in representing such kernel matrices. -->
 
 
-# Writing Your Kernel
+# Writing Your Own Kernel Function
 
-To use your own kernel in H2Pack, you need to write a Kernel Matrix Evaluation (KME) function which takes two point sets ![](https://latex.codecogs.com/svg.latex?X_0,%20Y_0) and outputs the kernel block ![](https://latex.codecogs.com/svg.latex?K(X_0,Y_0)). 
-A KME function MUST be defined as follows: 
+To use your own kernel in H2Pack, you need to write a Kernel
+Matrix Evaluation (KME) function which takes two point sets
+_X<sub>0</sub>_, _Y<sub>0</sub>_, 
+and outputs the
+kernel block 
+_K(X<sub>0</sub>, Y<sub>0</sub>)_.
+Note that the performance of H2Pack depends heavily on the performance of evaluating the kernel function.
+Your KME function must be defined as follows: 
 
 ```c
 // Input parameters:
@@ -69,7 +80,7 @@ Instead of evaluating the kernel function at one pair of points, the above KME f
 **Note 1:** 
 In the function, we use `DEXP()` instead of `exp()`. 
 `DEXP` is a macro defined in `src/include/H2Pack_config.h`, and by default `DEXP` is defined as `exp`. 
-Using `DEXP()` instead of `exp()` allows H2Pack and your kernel to be [used in single precision mode](https://github.com/huanghua1994/H2Pack/wiki/Using-Single-Precision-Mode) without extra work.
+Using `DEXP()` instead of `exp()` allows H2Pack and your kernel to be [used in single precision mode](https://github.com/scalable-matrix/H2Pack/wiki/Using-Single-Precision-Mode) without extra work.
 We recommend users to use the macros provided in `H2Pack_config.h`.
 <!-- UNDONE: Do we need to compare the performance difference between single-precision and double precision-->
 
@@ -77,11 +88,11 @@ We recommend users to use the macros provided in `H2Pack_config.h`.
 
 
 ## Advanced Kernel Functions for Better Efficiency:
-* For better ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec (JIT mode) and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul (JIT mode) performance, users can consider providing an additional kernel-related function called the Bi-Kernel Matvec (BKM) function. For more details, see [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Bi-Kernel-Matvec-Functions). 
+* For better ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul performance in JIT mode, users can provide an additional kernel-related function called the Bi-Kernel Matvec (BKM) function. For more details, see [Bi-Kernel Matvec (BKM) Functions](https://github.com/scalable-matrix/H2Pack/wiki/Bi-Kernel-Matvec-Functions). 
 
-* For even better ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction, ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec (JIT mode), and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul (JIT mode) performance, users can consider using our vector wrapper functions for writing the KME and/or BKM functions. For more details, see [Vector Wrapper Functions For Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Vector-Wrapper-Functions-For-Kernel-Evaluations). 
+* For even better performance of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction, ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec (JIT mode), and  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul (JIT mode) performance, vector wrapper functions can be used for writing the KME and/or BKM functions. For more details, see [Vector Wrapper Functions For Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Vector-Wrapper-Functions-For-Kernel-Evaluations). 
 
-**Note:** KME function is both sufficient and necessary for H2Pack to work properly. The above BKM function and vector wrapper functions are used as auxiliary tools to further improve the efficiency of H2Pack. 
+**Note:** Providing a KME function is both sufficient and necessary for H2Pack to work properly. The above BKM function and vector wrapper functions are used as auxiliary tools to further improve the efficiency of H2Pack. 
 
 # Using Optimized Kernels in H2Pack
 
@@ -101,7 +112,7 @@ To use these optimized kernels, add `#include "H2Pack_2D_kernels.h"` and `#inclu
 
 * For KME function pointer `kernel_eval_fptr`, the optimized scalar kernels (i.e. except Stokes) are named as `<kernel_prefix>_eval_intrin_d`, the suffix `_intrin_d` means the function is manually vectorized for double precision. For 3D Stokes kernel, the function is `Stokes_eval_std` without manual vectorization. 
 * For BKM function pointer `kernel_bimv_fptr`, the optimized kernels are named as `<kernel_prefix>_krnl_bimv_intrin_d`, the suffix `_intrin_d` means the function is manually vectorized for double precision.
-* For BKM flop numbers `krnl_bimv_flop`, the value are named as `<kernel_prefix>_krnl_bimv_flop`. 
+* For BKM flop numbers `krnl_bimv_flop`, the values are named as `<kernel_prefix>_krnl_bimv_flop`. 
 
 Kernel naming prefixes: 
 
