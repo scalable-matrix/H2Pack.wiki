@@ -9,39 +9,42 @@ Compared to RS, HSS construction in H2Pack works for more general kernel matrice
 ## Basic Framework
 The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage).
 
-1. Initialize an H2Pack data structure and specify the HSS mode
+1. Initialize an H2Pack data structure and specify that HSS mode is desired
 <br/>  **Functions:** `H2P_init()` and `H2P_run_HSS()`
   
-2. Hierarchically partition the point set `coord`, which bisects each dimension and is associated with a 2-/4-/8-ary partition tree for 1D/2D/3D points
+2. Hierarchically partition the point set `coord`, by bisecting each dimension. The partitioning is associated with a 2-/4-/8-ary partition tree for 1D/2D/3D points
 <br/>  **Function:** `H2P_partition_points()`  
 
-3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
+3. Compute the proxy points.
+The proxy points are generated the same way as for
+![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 <br/>  **Functions:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID_file()`
-<br/>  **Remarks:** These are the same set of proxy points for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction
 
 4. Construct an HSS matrix representation
 <br/>  **Function:** `H2P_build()`
 
-5. Multiply the HSS matrix representation by vectors and vectors
+5. Multiply the HSS matrix representation by matrices or vectors
 <br/>  **Functions:** `H2P_matmul()` and `H2P_matvec()`
 
 6. Construct the ULV decomposition of the HSS matrix representation
 <br/>  **Functions:** `H2P_HSS_ULV_Cholesky_factorize()` and `H2P_HSS_ULV_LU_factorize()`
 <br/>  **Remarks** There are two different ULV decompositions: 
-    * LU-based ULV decomposition, works for any HSS matrix representations
-    * Cholesky-based ULV decomposition, only works for symmetric positive definite HSS matrix representations.
+    * LU-based ULV decomposition, works for any HSS matrix representation
+    * Cholesky-based ULV decomposition, works only for H22 matrix representations of
+symmetric positive definite matrices
 
    For more details, see the reference: 
-   * Xia, J., Chandrasekaran, S., Gu, M., & Li, X. S. (2010). Fast algorithms for hierarchically semiseparable matrices. _Numerical Linear 
+   * Xia, J., Chandrasekaran, S., Gu, M., and Li, X. S. (2010). Fast algorithms for hierarchically semiseparable matrices. _Numerical Linear 
    Algebra with Applications_, 17(6), 953-976
 
-7. Apply the ULV decomposition for direct solve of the HSS matrix representation
+7. Compute the ULV decomposition and solve with this decomposition
 <br/>  **Functions:** `H2P_HSS_ULV_Cholesky_solve()` and `H2P_HSS_ULV_LU_solve()`
 
 8. Destroy the H2Pack data structure
 <br/>  **Function:** `H2Pack_destroy()`
 
-All the functions above except those in Steps 1, 6, and 7 are exactly the same as those used for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related computations. 
+All the functions above except those in Steps 1, 6, and 7 are exactly the same as those used for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related computations
+(see [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage). 
 We thus only show steps 1, 6, and 7 below.
 
 

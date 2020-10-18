@@ -50,7 +50,7 @@ The typical usage of H2Pack involves the following ordered steps:
 
 ### Step 0: Add H2Pack header file and compile
 
-To use H2Pack in a C/C++ program, add  `#include "H2Pack.h"` to your source files and add  `-I<H2Pack path>/src/include` to the compiler flags (see the `example` directory for examples).  You can also add `#include "H2Pack_2D/3D_kernels.h"` to use the optimized kernels provided by H2Pack (see  [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
+To use H2Pack in a C/C++ program, add  `#include "H2Pack.h"` to your source files and add  `-I<H2Pack path>/src/include` to the compiler flags (see the `example` directory for examples).  You can also include `H2Pack_2D_kernels.h` or `H2Pack_3D_kernels.h` to use the optimized kernels provided by H2Pack (see  [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
 
 ### Step 1: Initialize an H2Pack data structure
 
