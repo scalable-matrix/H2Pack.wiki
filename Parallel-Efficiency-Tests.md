@@ -1,8 +1,8 @@
-Tests in this page were performed on a server with the following hardware and software configurations:
+Tests in this page were performed on a server with the following hardware and software configuration:
 
 * 2 * Intel Xeon Gold 6226 CPU @ 2.7GHz (2 * 12 cores, 2 * 12 * 2 threads, hyperthreading disabled)
 * 6 * 32 GB DDR4 memory
-* Red Had Enterprise Linux 7.6 (kernel 3.10.0-957.12.1.el7)
+* Red Hat Enterprise Linux 7.6 (kernel 3.10.0-957.12.1.el7)
 * Intel Parallel Studio Cluster version 2019.5
 * ICC optimization flags: -O3 -xHost
 * OpenMP environment variables 

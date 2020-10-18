@@ -18,19 +18,18 @@ different techniques could affect the performance of
     * OMP_PLACES=cores 
     * OMP_PROC_BIND=close
 
-**Test setting**
+**Test settings**
 
 * Point sets: uniformly and randomly distributed points in a 3D unit ball
 * Running mode: JIT
 * Relative error threshold: 1e-6
-* Timings in seconds of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction and ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec
 * Kernel: 3D Gaussian ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)) with ![](https://latex.codecogs.com/svg.latex?l=0.1)
 * Comparison of kernel implementations:
   * no vectorization ("no-vec")
   * ICC automatic vectorization ("auto-vec")
   * manual vectorization by VWF ("wrap-vec")
 
-## Numerical Results
+## Numerical Results (timings in seconds)
 
 |           | Number of Points | 100,000 | 400,000 | 1,600,000 |
 | --------- | ---------------- | ------: | ------: | --------: |
@@ -44,6 +43,6 @@ different techniques could affect the performance of
 |           | BKM auto-vec     |   0.031 |   0.091 |     0.265 |
 |           | BKM wrap-vec     |   0.020 |   0.056 |     0.156 |
 
-**Note:**  
+**Notes:**  
 * Computation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction is dominated by the column-pivoted QR. It only gains minor performance improvement from vectorization of KME functions.
 * Both automatic and manual vectorization of KME and BKM functions can lead to 300% - 400% speedup in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec, while manual vectorization is 20% - 50% faster than automatic vectorization.

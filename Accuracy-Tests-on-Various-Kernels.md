@@ -1,10 +1,10 @@
 H2Pack works for any translationally-invariant, symmetric kernel functions in low-dimensional spaces. Here we demonstrate the accuracy of H2Pack in matrix-vector multiplications for many common kernel functions used in practice. 
 
-**Hardware and software configurations:**
+**Hardware and software configuration**
 
 * 2 * Intel Xeon Gold 6226 CPU @ 2.7GHz (2 * 12 cores, 2 * 12 * 2 threads, hyperthreading disabled)
 * 6 * 32 GB DDR4 memory
-* Red Had Enterprise Linux 7.6 (kernel 3.10.0-957.12.1.el7)
+* Red Hat Enterprise Linux 7.6 (kernel 3.10.0-957.12.1.el7)
 * Intel Parallel Studio Cluster version 2019.5
 * ICC optimization flags: -O3 -xHost
 * OpenMP environment variables 
@@ -12,19 +12,14 @@ H2Pack works for any translationally-invariant, symmetric kernel functions in lo
     * OMP_PLACES=cores 
     * OMP_PROC_BIND=close
 
-**Test setting**
+**Test settings**
 
 * Point sets: 
-
   * **ball**: 400,000 uniformly and randomly distributed points in a 3D unit ball (radius = 1)
   * **sphere**: 400,000 uniformly and randomly distributed points on a 3D unit ball sphere (radius = 1)
-
 * Relative error threshold: 1e-3, 1e-6, and 1e-9
-
 * Running mode: JIT
-
-* Multiplicand vectors have entries randomly generated between [-1, 1]. 
-
+* Multiplicand vectors have entries randomly generated between [-1, 1]
 * The reported relative error of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec is estimated by comparing 20000 entries of the multiplication result with the direct product
 
 
@@ -33,7 +28,7 @@ H2Pack works for any translationally-invariant, symmetric kernel functions in lo
 ### 3D Coulomb and Stokes kernels
 
 |         | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
-| ------: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
+| :------ | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
 | Coulomb |    1.78e-4 |    2.79e-7 |    1.37e-9 |      1.42e-4 |      1.43e-7 |     1.91e-10 |
 |  Stokes |    7.93e-4 |    9.04e-7 |    2.98e-9 |      2.36e-4 |      1.70e-7 |     1.16e-10 |
 
@@ -42,7 +37,7 @@ H2Pack works for any translationally-invariant, symmetric kernel functions in lo
 ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20=%20\exp(-l%20r^2)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 
 |        | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
-| -----: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
+| :----  | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
 | l=0.01 |    9.82e-4 |    3.69e-7 |   4.47e-10 |      8.43e-4 |      4.68e-6 |      3.81e-9 |
 |  l=0.1 |    2.88e-4 |    2.54e-6 |    3.40e-9 |      1.54e-3 |      1.24e-6 |    *7.95e-9* |
 |    l=1 |    9.10e-4 |    3.16e-6 |  *1.56e-8* |      8.73e-4 |      1.22e-6 |    *6.94e-9* |
@@ -54,7 +49,7 @@ H2Pack works for any translationally-invariant, symmetric kernel functions in lo
 ![](https://latex.codecogs.com/svg.latex?K(x,%20y)%20%20=%20(1%20+%20\sqrt{3}%20l%20%20r)%20\exp%20(-%20\sqrt{3}%20l%20%20r)), ![](https://latex.codecogs.com/svg.latex?l) is a scalar parameter
 
 |        | ball, 1e-3 | ball, 1e-6 | ball, 1e-9 | sphere, 1e-3 | sphere, 1e-6 | sphere, 1e-9 |
-| -----: | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
+| :----- | ---------: | ---------: | ---------: | -----------: | -----------: | -----------: |
 | l=0.01 |    6.05e-5 |    1.27e-7 |   7.86e-10 |      7.27e-5 |      1.99e-6 |     4.24e-10 |
 |  l=0.1 |    3.07e-4 |    1.85e-6 |    1.32e-9 |      5.94e-4 |      5.76e-7 |      2.03e-9 |
 |    l=1 |    1.04e-3 |    2.12e-6 |    1.52e-9 |      3.02e-3 |      1.40e-6 |     8.01e-10 |
