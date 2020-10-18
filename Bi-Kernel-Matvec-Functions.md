@@ -1,14 +1,14 @@
 ## Bi-Kernel Matvec (BKM) Functions
 
-An optional BKM function can be used to further accelerate ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) **matrix-vector** multiplication in **the JIT mode**.
+An optional BKM function can be used to further accelerate ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) **matrix-vector** multiplication in **JIT mode**.
 
-Since H2Pack currently focuses on symmetric kernel matrices, for most ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) and ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) kernel blocks,
+Since H2Pack currently focuses on symmetric kernel matrices, for most _B<sub>i,j</sub>_ and _D<sub>i,j</sub>_ kernel blocks,
 the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix-vector multiplication needs to multiply one block by a vector and multiply its transposes by another vector. 
-If only a kernel matrix evaluation (KME) function is provided, H2Pack will compute this ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) or ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) block first, and immediately use the block twice for the two multiplications. 
-In this approach, the computed ![](https://latex.codecogs.com/svg.latex?B_{i,%20j}) or ![](https://latex.codecogs.com/svg.latex?D_{i,%20j}) block needs to be stored in a buffer (usually in L2 cache) and transferred to the processor. 
+If only a kernel matrix evaluation (KME) function is provided, H2Pack will compute this _B<sub>i,j</sub>_ or _D<sub>i,j</sub>_ block first, and immediately use the block twice for the two multiplications. 
+In this approach, the computed _B<sub>i,j</sub>_ or _D<sub>i,j</sub>_ block needs to be stored in a buffer (usually in L2 cache) and transferred to the processor. 
 A BKM function further eliminates this data movement for better performance. 
 
-A BKM function MUST be defined as follows:
+A BKM function must be defined as follows:
 
 ```c
 // Input parameters:
@@ -72,6 +72,6 @@ void Gaussian_3D_krnl_bimv_std(
 }
 ```
 
-This BKM function is very similar to the 3D Gaussian kernel KME function in [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions), the only difference is that the calculated kernel matrix element `kval` is consumed and discarded immediately in the BKM function but stored to `kmat` in the KME function. 
+This BKM function is very similar to the 3D Gaussian kernel KME function in [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions). The only difference is that the calculated kernel matrix element `kval` is consumed and discarded immediately in the BKM function but stored to `kmat` in the KME function. 
 
 For tensor kernels, H2Pack has other requirements for their BKM functions. If you need to write a BKM function for your tensor kernel, please email [Hua Huang](mailto:huangh223@gatech.edu) for further assistance. 

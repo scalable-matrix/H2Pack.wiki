@@ -44,7 +44,7 @@ symmetric positive definite matrices
 <br/>  **Function:** `H2Pack_destroy()`
 
 All the functions above except those in Steps 1, 6, and 7 are exactly the same as those used for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related computations
-(see [Basic Usage](https://github.com/scalable-matrix/H2Pack/wiki/Basic-Usage). 
+(see [Basic Usage](https://github.com/scalable-matrix/H2Pack/wiki/Basic-Usage)). 
 We thus only show steps 1, 6, and 7 below.
 
 

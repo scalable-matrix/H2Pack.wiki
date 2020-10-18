@@ -1,24 +1,24 @@
-In the examples of KME function in [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions) and BKM function in [Bi-Kernel Matvec (BKM) Functions](https://github.com/scalable-matrix/H2Pack/wiki/Bi-Kernel-Matvec-Functions), the compiler pragma `#pragma omp simd` is used to require the innermost loop to be automatically vectorized by compiler. 
+In the examples of using the KME function in [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions) and using the BKM function in [Bi-Kernel Matvec (BKM) Functions](https://github.com/scalable-matrix/H2Pack/wiki/Bi-Kernel-Matvec-Functions), the compiler pragma `#pragma omp simd` is used to have the compiler automatically vectorize the innermost loop.
 However, experienced developers who are familiar with x86 intrinsic functions may want to manually vectorize their KME and BKM functions for better performance. 
 
-H2Pack provides a file `src/include/x86_intrin_wrapper.h` that contains a set of vector wrapper functions (VWF) to help you manually vectorize your KME functions and BKM functions.
+H2Pack provides the file `src/include/x86_intrin_wrapper.h` containing a set of vector wrapper functions (VWF) to help you manually vectorize your KME functions and BKM functions.
  `x86_intrin_wrapper.h` will: 
 
 * Detect and select the newest AVX series instruction set on your machine;
 * Set two macros `SIMD_LEN_D` and `SIMD_LEN_S` to the numbers of doubles / floats in a SIMD lane under the selected instruction set;
 * Map instruction set independent functions to intrinsic functions on the selected instruction set.
 
-For example, to perform vectorized multiplication for a double-precision vector, you need `_mm256_mul_pd()` on AVX & AVX2 and `_mm512_mul_pd()` on AVX-512. Using VWF, you only need `vec_mul_d()`.
+For example, to perform vectorized multiplication for a double-precision vector, you need `_mm256_mul_pd()` on AVX and AVX2, and `_mm512_mul_pd()` on AVX-512. Using VWF, you only need `vec_mul_d()`.
 
-The beginning part in `x86_intrin_wrapper.h` lists all supported functions and their usage, please read it carefully before using VWF. 
+The beginning of `x86_intrin_wrapper.h` lists all supported functions and their usage; please read this before using VWF. 
 
 Specifically for BKM functions, the provided VWFs can guarantee that:
 
 * `n{0,1}` are multiples of `SIMD_LEN_{S, D}`;
 * The lengths of `x_{in,out}_{0,1}` are multiples of (`SIMD_LEN_{S,D}` * `krnl_dim`);
-* The addresses of `coord{0,1}`, `x_{in,out}_{0,1}` are aligned to (`SIMD_LEN_{S,D}` * sizeof(DTYPE)).
+* The addresses of `coord{0,1}` and `x_{in,out}_{0,1}` are aligned to (`SIMD_LEN_{S,D}` * sizeof(DTYPE)).
 
-Therefore, you don't need to handle remainder loops in BKM function. 
+Therefore, you don't need to handle remainder loops in BKM functions.
 
 ### Examples
 A BKM function using VWFs for 3D Gaussian kernel:

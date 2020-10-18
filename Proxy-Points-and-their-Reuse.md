@@ -1,17 +1,17 @@
-Constructing an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation involves the low-rank approximation of many kernel blocks of form ![](https://latex.codecogs.com/svg.latex?K(X_0,Y_0)) where ![](https://latex.codecogs.com/svg.latex?X_0) is inside a box and ![](https://latex.codecogs.com/svg.latex?Y_0) is well separated from the box.
-The proxy point method efficiently compresses such ![](https://latex.codecogs.com/svg.latex?K(X_0,Y_0)) via compressing a small intermediate block ![](https://latex.codecogs.com/svg.latex?K(X_0,Y_p)) defined by artificial _proxy points_ ![](https://latex.codecogs.com/svg.latex?Y_p). 
+Constructing an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation involves the low-rank approximation of many kernel blocks of form _K(X<sub>0</sub>,Y<sub>0</sub>)_ where _X<sub>0</sub>_ is inside a box and _Y<sub>0</sub>_ is well separated from the box.
+The proxy point method efficiently compresses such _K(X<sub>0</sub>,Y<sub>0</sub>)_ via compressing a small intermediate block _K(X<sub>0</sub>,Y<sub>p</sub>)_ defined by artificial _proxy points_ _Y<sub>p</sub>_). 
 
 There are two schemes provided for selecting these proxy points:
 
-* **Numerical proxy points**: ![](https://latex.codecogs.com/svg.latex?Y_p) is selected numerically from a large number of points in the domain well-separated from ![](https://latex.codecogs.com/svg.latex?X_0). This selection works for any given kernel but requires relatively expensive computation. 
+* **Numerical proxy points**: _Y<sub>p</sub>_ is selected numerically from a large number of points in the domain well-separated from _X<sub>0</sub>_. This selection works for any given kernel but requires relatively expensive computation. 
 
-* **Proxy surface points**: ![](https://latex.codecogs.com/svg.latex?Y_p) lies uniformly on a proxy surface that separates ![](https://latex.codecogs.com/svg.latex?X_0) and ![](https://latex.codecogs.com/svg.latex?Y_0). This selection works for kernels from potential theory where Green's theorem holds. Experimentally, for a relative error threshold ![](https://latex.codecogs.com/svg.latex?10^{-k}), selecting ![](https://latex.codecogs.com/svg.latex?k/k\times%20k) uniform grid points on each face of the proxy surface in 2D/3D are sufficient.
+* **Proxy surface points**: _Y<sub>p</sub>_ lies uniformly on a proxy surface that separates _X<sub>0</sub>_ and _Y<sub>0</sub>_. This selection works for kernels from potential theory where Green's theorem holds. Experimentally, for a relative error threshold 10<sup>-k</sup>), selecting _k/k*k_ uniform grid points on each face of the proxy surface in 2D/3D are sufficient.
 
 Please see the reference papers in the main page for some examples of proxy points.
 
 ## Reuse of numerical proxy points
 
-A set of numerical proxy points depends on three factors: kernel function, relative error threshold, and the box where ![](https://latex.codecogs.com/svg.latex?X_0) lies. 
+A set of numerical proxy points depends on three factors: kernel function, relative error threshold, and the box where _X<sub>0</sub>_ lies. 
 ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) construction uses several sets of proxy points for different-sized boxes.
 If ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representations are repeatedly constructed for different point sets but with fixed kernel and relative error threshold, the numerical proxy points can be precomputed and stored for reuse, which helps reduce the precomputation cost.
 
