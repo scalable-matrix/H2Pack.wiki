@@ -1,13 +1,13 @@
-Constructing an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation involves the low-rank approximation of many kernel blocks of form _K(X<sub>0</sub>,Y<sub>0</sub>)_ where _X<sub>0</sub>_ is inside a box and _Y<sub>0</sub>_ is well separated from the box.
-The proxy point method efficiently compresses such _K(X<sub>0</sub>,Y<sub>0</sub>)_ via compressing a small intermediate block _K(X<sub>0</sub>,Y<sub>p</sub>)_ defined by artificial _proxy points_ _Y<sub>p</sub>_). 
+Constructing an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation involves the low-rank approximation of many kernel blocks of the form _K(X<sub>0</sub>,Y<sub>0</sub>)_, where _X<sub>0</sub>_ is inside a box and _Y<sub>0</sub>_ is well separated from the box.
+The proxy point method efficiently compresses such _K(X<sub>0</sub>,Y<sub>0</sub>)_ via compressing a small intermediate block _K(X<sub>0</sub>,Y<sub>p</sub>)_ defined by artificial _proxy points_ _Y<sub>p</sub>_. 
 
 There are two schemes provided for selecting these proxy points:
 
-* **Numerical proxy points**: _Y<sub>p</sub>_ is selected numerically from a large number of points in the domain well-separated from _X<sub>0</sub>_. This selection works for any given kernel but requires relatively expensive computation. 
+* **Numerical proxy points**: _Y<sub>p</sub>_ is selected numerically from a large number of points in the domain that is well-separated from _X<sub>0</sub>_. This selection works for any given kernel but requires relatively expensive computation. 
 
-* **Proxy surface points**: _Y<sub>p</sub>_ lies uniformly on a proxy surface that separates _X<sub>0</sub>_ and _Y<sub>0</sub>_. This selection works for kernels from potential theory where Green's theorem holds. Experimentally, for a relative error threshold 10<sup>-k</sup>), selecting _k/k*k_ uniform grid points on each face of the proxy surface in 2D/3D are sufficient.
+* **Proxy surface points**: _Y<sub>p</sub>_ lies uniformly on a proxy surface that separates _X<sub>0</sub>_ and _Y<sub>0</sub>_. This selection works for kernels from potential theory where Green's theorem holds. Experimentally, for a relative error threshold 10<sup>-k</sup>, selecting _k_ (or _k<sup>2</sup>_) uniform grid points on each face of the proxy surface in 2D (or 3D) are sufficient.
 
-Please see the reference papers in the main page for some examples of proxy points.
+Please see the reference papers on the [main page](https://github.com/scalable-matrix/H2Pack.wiki/Home) for some examples of proxy points.
 
 ## Reuse of numerical proxy points
 
