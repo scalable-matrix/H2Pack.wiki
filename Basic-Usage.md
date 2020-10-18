@@ -11,7 +11,7 @@ To construct and apply an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2
   * `krnl_param`: optional parameters for the kernel function
   * `krnl_dim`: the dimension of kernel function, i.e., scalar kernels like the Gaussian have `krnl_dim = 1` and 3D tensor kernels like Stokes have `krnl_dim = 3`
   
-  See [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions) for how to define and use `krnl_eval` and `krnl_param`.
+  See [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions) for how to define and use `krnl_eval` and `krnl_param`.
 
 * Parameters for the low-rank approximation in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction 
   * `rel_tol` with compression mode `QR_REL_NRM`: relative error threshold for the low-rank approximations
@@ -30,13 +30,13 @@ The typical usage of H2Pack involves the following ordered steps:
 
 3. Construct the proxy points that are used for low-rank interpolative decomposition (ID) in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction.
     <br/>  **Functions:** `H2P_generate_proxy_point_surface()` and `H2P_generate_proxy_point_ID_file()`
-    <br/>  The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. Please read [Proxy Points and their Reuse](https://github.com/huanghua1994/H2Pack/wiki/Proxy-Points-and-their-Reuse) for more details.
+    <br/>  The proxy points are used for efficiently compressing matrix blocks in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. H2Pack provides two proxy point selection schemes. Please read [Proxy Points and their Reuse](https://github.com/scalable-matrix/H2Pack/wiki/Proxy-Points-and-their-Reuse) for more details.
 
 
 
 4. Construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation
     <br/>  **Function:** `H2P_build()`
-    <br/>  In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode. Please read [Two Running Modes for H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Two-Running-Modes-for-H2Pack) for more details.
+    <br/>  In an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) representation, there are many kernel blocks that can be either precomputed and stored or dynamically computed. This corresponds to two different modes in H2Pack: ahead-of-time (AOT) mode or just-in-time (JIT) mode. Please read [Two Running Modes for H2Pack](https://github.com/scalable-matrix/H2Pack/wiki/Two-Running-Modes-for-H2Pack) for more details.
 
 5. Multiply the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation by matrices or vectors 
 <br/>  **Functions:** `H2P_matmul()` and `H2P_matvec()`
@@ -188,7 +188,7 @@ void H2P_generate_proxy_point_ID_file(
 
 This function will first try to load the proxy points from a file. 
 If a file name is given but the file does not exist, then this function will compute the proxy points and write them into the file. 
-For more details, please read [Proxy Points and their Reuse](https://github.com/huanghua1994/H2Pack/wiki/Proxy-Points-and-their-Reuse)).
+For more details, please read [Proxy Points and their Reuse](https://github.com/scalable-matrix/H2Pack/wiki/Proxy-Points-and-their-Reuse)).
 
 **Note:** Using saved proxy points that were generated for a different kernel function or for a different relative error threshold could lead to inaccurate  ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction. 
 
@@ -267,7 +267,7 @@ void H2P_build(
 If `BD_JIT = 0`, H2Pack computes and stores all kernel block components in the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation. If `BD_JIT = 1`, H2Pack skips the computation of these blocks when constructing
 the ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation and computes these blocks dynamically when needed in the multiplication. 
 
-See [Bi-Kernel Matvec (BKM) Functions](https://github.com/huanghua1994/H2Pack/wiki/Bi-Kernel-Matvec-Functions)
+See [Bi-Kernel Matvec (BKM) Functions](https://github.com/scalable-matrix/H2Pack/wiki/Bi-Kernel-Matvec-Functions)
 for information on how to set
 `krnl_bimv` and `krnl_bimv_flops` for using the bi-kernel matvec optimization.
 If you wish to avoid using this optimization, you can set `krnl_bimv = NULL`
@@ -309,7 +309,7 @@ void H2P_matmul(
 );
 ```
 
-For a performance comparison between calling `H2P_matvec` multiple times and calling `H2P_matmul` a single time, see [Comparative tests on H2-matvec and H2-matmul](https://github.com/huanghua1994/H2Pack/wiki/Comparative-Tests-on-H2-matvec-and-H2-matmul).
+For a performance comparison between calling `H2P_matvec` multiple times and calling `H2P_matmul` a single time, see [Comparative tests on H2-matvec and H2-matmul](https://github.com/scalable-matrix/H2Pack/wiki/Comparative-Tests-on-H2-matvec-and-H2-matmul).
 
 ### Step 6: Destroy an H2Pack data structure
 

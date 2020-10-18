@@ -7,7 +7,7 @@ and resembles a method called Recursive Skeletonization (RS).
 Compared to RS, HSS construction in H2Pack works for more general kernel matrices but requires an additional but relatively cheap ULV decomposition step. 
 
 ## Basic Framework
-The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage).
+The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Basic Usage](https://github.com/scalable-matrix/H2Pack/wiki/Basic-Usage).
 
 1. Initialize an H2Pack data structure and specify that HSS mode is desired
 <br/>  **Functions:** `H2P_init()` and `H2P_run_HSS()`
@@ -44,7 +44,7 @@ symmetric positive definite matrices
 <br/>  **Function:** `H2Pack_destroy()`
 
 All the functions above except those in Steps 1, 6, and 7 are exactly the same as those used for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related computations
-(see [Basic Usage](https://github.com/huanghua1994/H2Pack/wiki/Basic-Usage). 
+(see [Basic Usage](https://github.com/scalable-matrix/H2Pack/wiki/Basic-Usage). 
 We thus only show steps 1, 6, and 7 below.
 
 
@@ -110,4 +110,4 @@ void H2P_HSS_ULV_Cholesky_solve(H2Pack_p h2pack, const int op, const DTYPE *b, D
 * In comparison with ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction, HSS construction can be much more expensive, especially for 3D problems.  
 
 ## Examples
-* [./example/example_HSS.c](https://github.com/huanghua1994/H2Pack/blob/master/example/example_HSS.c)
+* [./example/example_HSS.c](https://github.com/scalable-matrix/H2Pack/blob/master/example/example_HSS.c)

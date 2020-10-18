@@ -1,7 +1,7 @@
 We provide a simple python interface for H2Pack called "PyH2Pack" (python3 only). 
 
 ## Installation
-First, make sure that H2Pack is installed (See [Installing H2Pack](https://github.com/huanghua1994/H2Pack/wiki/Installing-H2Pack)) and verify you have `libH2Pack.a` in the `src` directory. 
+First, make sure that H2Pack is installed (See [Installing H2Pack](https://github.com/scalable-matrix/H2Pack/wiki/Installing-H2Pack)) and verify you have `libH2Pack.a` in the `src` directory. 
 
 In the `H2Pack/pyh2pack` directory, 
 
@@ -166,4 +166,4 @@ Below are the currently supported kernels:
 ```
 
 ## Examples
-* [./pyh2pack/example.py](https://github.com/huanghua1994/H2Pack/blob/master/pyh2pack/example.py)
+* [./pyh2pack/example.py](https://github.com/scalable-matrix/H2Pack/blob/master/pyh2pack/example.py)

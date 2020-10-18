@@ -72,6 +72,6 @@ void Gaussian_3D_krnl_bimv_std(
 }
 ```
 
-This BKM function is very similar to the 3D Gaussian kernel KME function in [Using and Writing Kernel Functions](https://github.com/huanghua1994/H2Pack/wiki/Using-and-Writing-Kernel-Functions), the only difference is that the calculated kernel matrix element `kval` is consumed and discarded immediately in the BKM function but stored to `kmat` in the KME function. 
+This BKM function is very similar to the 3D Gaussian kernel KME function in [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions), the only difference is that the calculated kernel matrix element `kval` is consumed and discarded immediately in the BKM function but stored to `kmat` in the KME function. 
 
 For tensor kernels, H2Pack has other requirements for their BKM functions. If you need to write a BKM function for your tensor kernel, please email [Hua Huang](mailto:huangh223@gatech.edu) for further assistance. 
