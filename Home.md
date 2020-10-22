@@ -10,11 +10,12 @@ Kernel matrices appear in many scientific computing and machine learning problem
 
 Non-compact kernels are common in practice and lead to dense kernel matrices.
 The quadratic or larger complexities of matrix storage and arithmetics are the main bottleneck that restricts computations related to these kernel matrices to only moderate-sized problems.
-For a large class of kernel matrices, H2Pack can effectively represent them in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) format which has linear matrix storage and matrix-vector multiplication costs at the sacrifice of an adjustable approximation error.
-As a result, the application of H2Pack could help scale many computations involving such dense matrices to much larger problems.
+
+For a large class of kernel matrices, H2Pack can efficiently and effectively represent them in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) format that has linear storage and matrix-vector multiplication costs at the sacrifice of an adjustable approximation error.
+As a result, H2Pack could help scale many computations involving such dense matrices to much larger problems.
 
 
-There are two major types of fast algorithms developed for kernel matrix operations: 
+In practice, there are two major types of fast algorithms developed for kernel matrix operations: 
 
 * Analytic methods, such as the fast multipole method (FMM), exploit analytic expansions of a kernel to accelerate the matrix-vector multiplication. These methods do not require much precomputation but only work for special kernel functions.
 
