@@ -1,6 +1,4 @@
-H2Pack is a high-performance, shared-memory library for **linear-scaling matrix-vector multiplication of kernel matrices** based on their ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representations. 
-The key feature of H2Pack is the efficient ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction for kernel matrices using a hybrid compression method called the proxy point method. 
-
+H2Pack is a high-performance, shared-memory library for **linear-scaling matrix-vector multiplication of kernel matrices** based on their ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representations.
 
 **Introduction**
 
@@ -11,7 +9,11 @@ Kernel matrices appear in many scientific computing and machine learning problem
 * Long-range interactions between particles can usually be formulated as the product by a dense kernel matrix.
 
 Non-compact kernels are common in practice and lead to dense kernel matrices.
-The quadratic or larger complexities of matrix storage and arithmetics are the main bottleneck that restricts computations related to these kernel matrices to only moderate-sized problems. 
+The quadratic or larger complexities of matrix storage and arithmetics are the main bottleneck that restricts computations related to these kernel matrices to only moderate-sized problems.
+For a large class of kernel matrices, H2Pack can effectively represent them in ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) format which has linear matrix storage and matrix-vector multiplication costs at the sacrifice of an adjustable approximation error.
+As a result, the application of H2Pack could help scale many computations involving such dense matrices to much larger problems.
+
+
 There are two major types of fast algorithms developed for kernel matrix operations: 
 
 * Analytic methods, such as the fast multipole method (FMM), exploit analytic expansions of a kernel to accelerate the matrix-vector multiplication. These methods do not require much precomputation but only work for special kernel functions.
@@ -21,11 +23,12 @@ These methods work for general kernel matrices but usually require expensive pre
 
 H2Pack balances these two types of methods. 
 It can construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation more efficiently than typical algebraic methods, while working for a more general class of kernel matrices than analytic methods. 
-As a result, H2Pack could be used in a broad class of applications (e.g., the three examples above) and help scale the computations to much larger problems. 
 
 **Package Information**
 
 H2Pack supports kernel matrices of form ![](https://latex.codecogs.com/svg.latex?K(X,%20X)) defined by a translationally-invariant, symmetric kernel function ![](https://latex.codecogs.com/svg.latex?K(x,%20y)) (e.g., Gaussian, Matern, Laplace, and Stokes kernels) and a point set ![](https://latex.codecogs.com/svg.latex?X) in low-dimensional space (i.e., 1D, 2D, and 3D).
+The key feature of H2Pack is the efficient ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction for kernel matrices using a hybrid compression method called the proxy point method. 
+
 
 H2Pack, written in C99, provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the [repo]().
 
