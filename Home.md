@@ -31,7 +31,7 @@ H2Pack supports kernel matrices of form ![](https://latex.codecogs.com/svg.latex
 The key feature of H2Pack is the efficient ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction for kernel matrices using a hybrid compression method called the proxy point method. 
 
 
-H2Pack, written in C99, provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the [repo]().
+H2Pack, written in C99, provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the [repo](https://github.com/xinxing02/H2Pack-Matlab).
 
 **Main Functions:**
 
