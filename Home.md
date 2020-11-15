@@ -25,37 +25,6 @@ These methods work for general kernel matrices but usually require expensive pre
 H2Pack balances these two types of methods. 
 It can construct an ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix representation more efficiently than typical algebraic methods, while working for a more general class of kernel matrices than analytic methods. 
 
-**Package Information**
-
-H2Pack supports kernel matrices of form ![](https://latex.codecogs.com/svg.latex?K(X,%20X)) defined by a translationally-invariant, symmetric kernel function ![](https://latex.codecogs.com/svg.latex?K(x,%20y)) (e.g., Gaussian, Matern, Laplace, and Stokes kernels) and a point set ![](https://latex.codecogs.com/svg.latex?X) in low-dimensional space (i.e., 1D, 2D, and 3D).
-The key feature of H2Pack is the efficient ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) matrix construction for kernel matrices using a hybrid compression method called the proxy point method. 
-
-
-H2Pack, written in C99, provides a C/C++ interface and an experimental Python interface. The Matlab prototype of H2Pack can be found in the [repo](https://github.com/xinxing02/H2Pack-Matlab).
-
-**Main Functions:**
-
-* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix representation construction for a kernel matrix (![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-construction)
-* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-vector multiplication (![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matvec)
-* ![](https://latex.codecogs.com/svg.latex?O(N)) complexity ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)  matrix-matrix  multiplication (![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-matmul)
-
-
-**References**:
-
-* _X. Xing and E. Chow, Interpolative decomposition via proxy points for kernel matrices, SIAM Journal on Matrix Analysis and Applications, 41(1), 221–243 (2020)_
-* _H. Huang, X. Xing, and E. Chow, H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method, ACM Transactions on Mathematical Software, accepted (2020)_
-
-**Additional Features:** 
-
-H2Pack also provides functions for constructing and applying HSS matrix representations: 
-
-* HSS matrix representation construction for a kernel matrix using the proxy point method 
-* HSS matrix-vector multiplication
-* HSS matrix-matrix multiplication
-* ULV decomposition of HSS matrix representation
-* Direct solve of HSS matrix representation based on ULV decomposition
-
-
 ## Getting Started
 
 * [Installing H2Pack](https://github.com/scalable-matrix/H2Pack/wiki/Installing-H2Pack)
