@@ -1,3 +1,7 @@
+## Navigation
+
+* [Return to the top H2Pack github page](https://github.com/scalable-matrix/H2Pack) (leave this wiki)
+
 ## Getting Started
 
 * [Installing H2Pack](https://github.com/scalable-matrix/H2Pack/wiki/Installing-H2Pack)
