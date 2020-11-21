@@ -1,10 +1,20 @@
 H2Pack also provides functions for HSS representations of kernel matrices. 
 
 
-HSS construction is based on the proxy point method 
+HSS construction in H2Pack is based on the proxy point method 
 (like ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) construction)
 and resembles a method called Recursive Skeletonization (RS). 
-Compared to RS, HSS construction in H2Pack works for more general kernel matrices but requires an additional but relatively cheap ULV decomposition step. 
+Compared to RS, HSS construction in H2Pack works for more general kernel matrices but requires an additional but relatively cheap ULV decomposition step if solves are required (as they usually are if HSS is being used).
+
+Main functionality:
+* HSS matrix representation construction for a kernel matrix
+* HSS matrix-vector multiplication
+* HSS matrix-matrix multiplication
+* ULV decomposition of HSS matrix representation
+* Direct solves involving the HSS matrix representation using its ULV decomposition
+
+Note that the parallel implementation of HSS functionality in H2Pack is not as carefully load balanced as
+for ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2) functionality.
 
 ## Basic Framework
 The typical usage of these HSS-related functions is very similar to that of ![](https://latex.codecogs.com/svg.latex?\mathcal{H}^2)-related functions in [Basic Usage](https://github.com/scalable-matrix/H2Pack/wiki/Basic-Usage).
