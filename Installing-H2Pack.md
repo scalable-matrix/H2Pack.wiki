@@ -29,12 +29,46 @@ cd H2Pack/src
 In `H2Pack/src`, two example makefiles are provided: `ICC-MKL.make` and `GCC-OpenBLAS.make`. 
 
 * If you are using ICC + MKL, you can use `ICC-MKL.make`  directly. 
-* If you are using GCC + OpenBLAS, you need to modify  `GCC-OpenBLAS.make` according to your system configuration:
+* If you are using GCC + OpenBLAS, you need to modify  `common.make` according to your system configuration:
     * `CC = gcc`  (change it to something like `CC = gcc-9` if you are not using the default GCC)
-    * `OPENBLAS_INSTALL_DIR = <path to your OpenBLAS install directory>` 
-
+    * `OPENBLAS_INSTALL_DIR = <path to your OpenBLAS install directory>`
 * If you are using other compilers and/or BLAS library and/or LAPACK library, we assume that you are an experienced *nix user and know how to customize the makefile. 
 
-Now, just run `make -f <name of your makefile>` to compile H2Pack. If everything went well, a static linking library file `libH2Pack.a` and a dynamic linking library file `libH2Pack.so` should have been created. 
+Now, just run `make -f <name of your makefile>` to compile H2Pack. If everything went well, two directories should have been created:
+* `H2Pack/include`: contains all header files needed by an application that uses H2Pack
+* `H2Pack/lib`: contains a static linking library file `libH2Pack.a` and a dynamic linking library file `libH2Pack.so`
 
 At this point, you may want to compile and run the examples in the `example` directory. You may need to change the makefile in that directory in the same way you changed the makefile in the `src` directory.
+
+Notes for using OpenBLAS:
+* It should be compiled with the `USE_OPENMP=1` option
+* It should be compiled with the netlib LAPACK library by default (you need to have a Fortran compiler, otherwise OpenBLAS will not be compiled the netlib LAPACK library)
+* The installation directory should look like the following (`libopenblas_<arch>_<version>.{so, a}` depend on your processor and OpenBLAS version):
+```shell
+$ tree
+.
+├── bin
+├── include
+│   ├── cblas.h
+│   ├── f77blas.h
+│   ├── lapack.h
+│   ├── lapacke.h
+│   ├── lapacke_config.h
+│   ├── lapacke_mangling.h
+│   ├── lapacke_utils.h
+│   └── openblas_config.h
+└── lib
+    ├── cmake
+    │   └── openblas
+    │       ├── OpenBLASConfig.cmake
+    │       └── OpenBLASConfigVersion.cmake
+    ├── libopenblas.a -> libopenblas_zenp-r0.3.12.dev.a
+    ├── libopenblas.so -> libopenblas_zenp-r0.3.12.dev.so
+    ├── libopenblas.so.0 -> libopenblas_zenp-r0.3.12.dev.so
+    ├── libopenblas_zenp-r0.3.12.dev.a
+    ├── libopenblas_zenp-r0.3.12.dev.so
+    └── pkgconfig
+        └── openblas.pc
+
+6 directories, 16 files
+```
