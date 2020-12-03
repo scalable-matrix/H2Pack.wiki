@@ -6,5 +6,6 @@ For the moment, no. In the future, probably yes. Write us an email and let us kn
 
 > Can I use H2Pack on an IBM Power machine / an ARM machine?
 
-Yes, but it would need some extra work. You need to replace `x86_intrin_wrapper.h` with `power_intrin_wrapper.h` or `arm_intrin_wrapper.h`. If your `power_intrin_wrapper.h` or `arm_intrin_wrapper.h` works well, we are happy to merge it into H2Pack!
+We have tested using H2Pack on ARMv8 machines. However, the performance is relatively poor since we have not implemented vector wrapper functions
+ARM / Power machines. If your `power_intrin_wrapper.h` or `arm_intrin_wrapper.h` works well, we are happy to merge it into H2Pack!
 
