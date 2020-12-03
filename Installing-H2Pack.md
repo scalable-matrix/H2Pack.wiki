@@ -1,7 +1,7 @@
 To compile H2Pack, you will need the following:
 
-* x86-64 processor with the AVX instruction set or later (most x86 CPUs after 2010)
-* C compiler that supports the GNU C99 standard and OpenMP 3.0 (most C compilers after 2015)
+* 64-bit processor 
+* C compiler that supports the GNU C11 standard and OpenMP 3.0 (most C compilers after 2015)
 * BLAS and LAPACK libraries (most HPC systems provide them)
 
 We have tested the following combinations:
@@ -16,8 +16,10 @@ We have tested the following combinations:
 | Intel Core i5-7300U (AVX2)         | macOS 10.15.4        | GCC 9.2.0  | OpenBLAS 0.3.10 | LAPACK 3.9.0   |
 | AMD Threadripper 2950X (AVX2)      | WSL Ubuntu 20.04 LTS | GCC 9.3.0  | OpenBLAS 0.3.12 | LAPACK 3.9.0   |
 | Intel Xeon W-2104 (AVX-512)        | Ubuntu 20.04.1 LTS   | GCC 9.3.0  | OpenBLAS 0.3.10 | LAPACK 3.9.0   |
+| Huawei Kunpeng 920 （ARMv8)        | Debian 10 (ECS VM)   | GCC 8.3.0  | OpenBLAS 0.3.12 | LAPACK 3.9.0   |
+| Apple M1 （ARMv8)                  | Debian 10 (QEMU VM)  | GCC 8.3.0  | OpenBLAS 0.3.12 | LAPACK 3.9.0   |
 
-Intel Parallel Studio (ICC and MKL) usually gives the best performance. If you do not have or do not wish to use MKL, we recommend you to compile OpenBLAS, which will automatically compile the latest version of LAPACK for you. (If you are using OpenBLAS, it should be compiled with the USE_OPENMP=1 option.) Once you have your compiler and libraries ready, we can download and compile H2Pack. 
+On x85 processors, Intel Parallel Studio (ICC and MKL) usually gives the best performance. If you do not have or do not wish to use MKL, we recommend you to compile OpenBLAS, which will automatically compile the latest version of LAPACK for you. (If you are using OpenBLAS, it should be compiled with the USE_OPENMP=1 option.) Once you have your compiler and libraries ready, we can download and compile H2Pack. On ARM processors, the performance is not tuned yet.
 
 First, clone H2Pack to your computer:
 
