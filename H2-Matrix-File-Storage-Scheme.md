@@ -1,9 +1,9 @@
-H2Pack can read an H2 matrix from a pair of files, and similarly write a
+H2Pack can read an H2 matrix from a pair of files, and similarly write an
 H2 matrix to a pair of files.  This functionality can be used to exchange
 H2 matrices between different H2 matrix packages. Below, the file storage
 format is described.  *This is a proposed format and is subject to change.*
 
-See the examples directory for examples of 
+See the examples directory for examples of XXXX
 
 ### Overview
 
@@ -13,7 +13,7 @@ components are stored in a binary file. The JSON file describes the
 structure of the H2 matrix and is text-based and human-readable, while the
 binary file stores the floating point values of the H2 matrix components.
 
-Some H2 matrix packages may have special functionality. A third file
+Some H2 matrix packages may have special functionality and a third file
 could be used to support this functionality. For example, a third file
 could be used to store the coordinates of the points associated with a
 kernel matrix.
@@ -22,13 +22,13 @@ The format described below is for general, nonsymmetric H2 matrices.
 Some simplifications, also described below, can be used for symmetric
 H2 matrices.
 
-#### Data types
+### Data types
 
 In both the JSON file and the binary file:
 
 * Indices are 0-based;
-* 4-byte signed integer is used for integer data items;
-* 8-byte floating point is used for floating point data items.
+* 4-byte signed integer is used for integer data;
+* 8-byte floating point is used for floating point data.
 
 ### Notation
 
@@ -39,13 +39,13 @@ An H2 matrix is composed of the following.
 
 2. Basis matrices for matrix rows, i.e., ![](https://latex.codecogs.com/svg.latex?U_i) for each leaf node ![](https://latex.codecogs.com/svg.latex?i) and ![](https://latex.codecogs.com/svg.latex?R_i) for each nonleaf node ![](https://latex.codecogs.com/svg.latex?i). The nested basis matrices ![](https://latex.codecogs.com/svg.latex?U_i) for a nonleaf node ![](https://latex.codecogs.com/svg.latex?i) with children ![](https://latex.codecogs.com/svg.latex?i_1,%20i_2,%20...,%20i_s) are not explicitly formed and are defined as 
 
-![](https://latex.codecogs.com/svg.latex?U_i%20=%20diag(U_{i_1},%20U_{i_2},%20...,%20U_{i_s})%20R_i.)
+   ![](https://latex.codecogs.com/svg.latex?U_i%20=%20diag(U_{i_1},%20U_{i_2},%20...,%20U_{i_s})%20R_i.)
 
-3. Basis matrices for matrix columns, i.e., ![](https://latex.codecogs.com/svg.latex?V_j) for each leaf node ![](https://latex.codecogs.com/svg.latex?j) and ![](https://latex.codecogs.com/svg.latex?S_j) for each nonleaf node  ![](https://latex.codecogs.com/svg.latex?j). The nested basis matrices ![](https://latex.codecogs.com/svg.latex?V_j) for a nonleaf node  ![](https://latex.codecogs.com/svg.latex?j) with children ![](https://latex.codecogs.com/svg.latex?j_1,%20j_2,%20...,%20j_s)  (not explicitly formed) is defined as 
+3. Basis matrices for matrix columns, i.e., ![](https://latex.codecogs.com/svg.latex?V_j) for each leaf node ![](https://latex.codecogs.com/svg.latex?j) and ![](https://latex.codecogs.com/svg.latex?S_j) for each nonleaf node  ![](https://latex.codecogs.com/svg.latex?j). The nested basis matrices ![](https://latex.codecogs.com/svg.latex?V_j) for a nonleaf node  ![](https://latex.codecogs.com/svg.latex?j) with children ![](https://latex.codecogs.com/svg.latex?j_1,%20j_2,%20...,%20j_s) are not explicitly formed and are defined as 
 
-![](https://latex.codecogs.com/svg.latex?V_j%20=%20diag(V_{j_1},%20V_{j_2},%20...,%20V_{j_s})%20S_j.)
+   ![](https://latex.codecogs.com/svg.latex?V_j%20=%20diag(V_{j_1},%20V_{j_2},%20...,%20V_{j_s})%20S_j.)
 
-For symmetric matrices, only the basis matrices for the rows and columns are the same, and thus only one set of basis matrices (not both) is needed.
+   For symmetric matrices, the basis matrices for the rows and for the columns are the same, and thus only one set of basis matrices is needed.
 
 4. Intermediate blocks ![](https://latex.codecogs.com/svg.latex?B_{ij}).
 
@@ -53,25 +53,25 @@ For symmetric matrices, only the basis matrices for the rows and columns are the
 
 
 
-The matrix ![](https://latex.codecogs.com/svg.latex?A) is split into two (or three) types of blocks
+The H2 matrix ![](https://latex.codecogs.com/svg.latex?A) is split into two (or three) types of blocks:
 
-1. Inadmissible blocks ![](https://latex.codecogs.com/svg.latex?D_{ij}=A_{ij}) stored in dense form.
+1. Inadmissible blocks ![](https://latex.codecogs.com/svg.latex?D_{ij}=A_{ij}) stored in dense form;
 
-2. Admissible blocks ![](https://latex.codecogs.com/svg.latex?A_{ij}) approximated in low-rank form as ![](https://latex.codecogs.com/svg.latex?A_{ij}%20\approx%20U_i%20B_{ij}V_j^T).
+2. Admissible blocks ![](https://latex.codecogs.com/svg.latex?A_{ij}) approximated in low-rank form as ![](https://latex.codecogs.com/svg.latex?A_{ij}%20\approx%20U_i%20B_{ij}V_j^T);
 
-3. (optional) Partially admissible blocks ![](https://latex.codecogs.com/svg.latex?A_{ij}) approximated as ![](https://latex.codecogs.com/svg.latex?A_{ij}%20\approx%20B_{ij}%20V_j^T)  or ![](https://latex.codecogs.com/svg.latex?A_{ij}%20\approx%20U_i%20B_{ij}) where ![](https://latex.codecogs.com/svg.latex?B_{ij}) is computed in a different way compared to ![](https://latex.codecogs.com/svg.latex?B_{ij}) for admissible blocks.
+3. (optional) Partially admissible blocks ![](https://latex.codecogs.com/svg.latex?A_{ij}) approximated as ![](https://latex.codecogs.com/svg.latex?A_{ij}%20\approx%20B_{ij}%20V_j^T)  or ![](https://latex.codecogs.com/svg.latex?A_{ij}%20\approx%20U_i%20B_{ij}) where ![](https://latex.codecogs.com/svg.latex?B_{ij}) is computed in a different way than ![](https://latex.codecogs.com/svg.latex?B_{ij}) for admissible blocks.
 
    Note: Partially admissible blocks are a special subset of low-rank blocks in H2 format. Such blocks could appear when applying a nonsymmetric admissibility condition to identify low-rank blocks. For example, when using the admissibility condition in FMM, there can be a block  ![](https://latex.codecogs.com/svg.latex?A_{ij}) where box  ![](https://latex.codecogs.com/svg.latex?i)  is admissible to box  ![](https://latex.codecogs.com/svg.latex?j)  but not the other way around. In this case,  ![](https://latex.codecogs.com/svg.latex?A_{ij})  is approximated as ![](https://latex.codecogs.com/svg.latex?A_{ij}%20\approx%20B%20_{ij}V_j^T) sharing the basis matrix ![](https://latex.codecogs.com/svg.latex?V_j)  with node ![](https://latex.codecogs.com/svg.latex?j)   but not that with node ![](https://latex.codecogs.com/svg.latex?i) . (This approximation corresponds to the S2M->M2M->M2L operation in FMM). 
 
    If partially admissible blocks are not used, then all low-rank blocks in the H2 matrix are treated as typical admissible blocks. For more details, please refer to:
    
-   [ H. Huang, X. Xing, and E. Chow, [H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method](https://www.cc.gatech.edu/~echow/pubs/h2pack.pdf), _ACM Transactions on Mathematical Software_, 47(1), Article 3 (2020).](https://www.cc.gatech.edu/~echow/pubs/h2pack.pdf)
+   [ H. Huang, X. Xing, and E. Chow, [H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method](https://www.cc.gatech.edu/~echow/pubs/h2pack.pdf), _ACM Transactions on Mathematical Software_, 47(1), Article 3 (2020).]
 
 
 *Remark*: If the H2 matrix is symmetric, we have the following properties:
 
-- The two partition trees are the same.
-- The row basis matrices ![](https://latex.codecogs.com/svg.latex?U_i/R_i) are the same as the corresponding column basis matrices  ![](https://latex.codecogs.com/svg.latex?V_i/S_i) .
+- The two partition trees are the same
+- The row basis matrices ![](https://latex.codecogs.com/svg.latex?U_i/R_i) are the same as the corresponding column basis matrices  ![](https://latex.codecogs.com/svg.latex?V_i/S_i)
 - ![](https://latex.codecogs.com/svg.latex?B_{ij}%20=%20B_{ji}^T)
 - ![](https://latex.codecogs.com/svg.latex?D_{ij}%20=%20D_{ji}^T)
 
@@ -94,45 +94,45 @@ In this example, all the stored components are:
 
 Note that blocks ![](https://latex.codecogs.com/svg.latex?D_{ij}) and
 ![](https://latex.codecogs.com/svg.latex?B_{ij}) that are made redundant
-by symmetric are not stored. Either one of the pair of symmetric blocks
+by symmetry are not stored. Either one of the pair of symmetric blocks
 can be stored.
 
 
 ## A. Metadata JSON file
 
-The metadata JSON file describes the basic information of an H2 matrix. It has 18 JSON name/value pairs. In the following list, each bold word is the name of a name/value pair in the JSON file, and is followed by the description of its value(s) and requirements.
+The metadata JSON file describes the structure of an H2 matrix. It has 18 JSON name/value pairs. In the following list, each bold word is the name of a name/value pair in the JSON file, and is followed by the description of its value(s) and requirements.
 
 #### 1. nrow_matrix
 
 Value: Number of rows of the H2 matrix.
 
-Requirement: Non-negative integer.  
+Requirement: Positive integer.  
 
 #### 2. ncol_matrix
 
 Value: Number of columns of the H2 matrix.
 
-Requirement: Non-negative integer.  
+Requirement: Positive integer.  
 
 #### 3. is_symmetric
 
-Value: Whether the H2 matrix is symmetric. 
+Value: Whether the H2 matrix is symmetric.
 
-Requirement: 0 (nonsymmetric) or 1 (symmetric). 
+Requirement: 0 (nonsymmetric) or 1 (symmetric).
 
-Note: If the H2 matrix is symmetric, only one partition tree and one set of basis matrices ![](https://latex.codecogs.com/svg.latex?\{U_i\}/\{R_i\}) are stored in the file used for both rows and columns of the matrix. Due to the symmetry ![](https://latex.codecogs.com/svg.latex?B_{ji}%20=%20B_{ij}^T) and ![](https://latex.codecogs.com/svg.latex?D_{ji}%20=%20D_{ji}^T), only one of the two blocks ![](https://latex.codecogs.com/svg.latex?B_{ij}) (![](https://latex.codecogs.com/svg.latex?D_{ij})) and ![](https://latex.codecogs.com/svg.latex?B_{ji}) (![](https://latex.codecogs.com/svg.latex?D_{ji}))  for each pair ![](https://latex.codecogs.com/svg.latex?(i,j)) is stored in this file. There is no specific restriction on which one of the two to be stored. 
+Note: If the H2 matrix is symmetric, only one partition tree and one set of basis matrices ![](https://latex.codecogs.com/svg.latex?\{U_i\}/\{R_i\}) are stored in the file used for both rows and columns of the matrix. Due to the symmetry ![](https://latex.codecogs.com/svg.latex?B_{ji}%20=%20B_{ij}^T) and ![](https://latex.codecogs.com/svg.latex?D_{ji}%20=%20D_{ji}^T), only one of the two blocks ![](https://latex.codecogs.com/svg.latex?B_{ij}) (![](https://latex.codecogs.com/svg.latex?D_{ij})) and ![](https://latex.codecogs.com/svg.latex?B_{ji}) (![](https://latex.codecogs.com/svg.latex?D_{ji}))  for each pair ![](https://latex.codecogs.com/svg.latex?(i,j)) is stored in this file. There is no specific restriction on which one of the two will be stored.
 
 #### 4. num_node_row
 
 Value: Number of nodes in the partition tree for matrix rows. 
 
-Requirement: Non-negative integer. 
+Requirement: Positive integer. 
 
 #### 5. num_node_col
 
 Value: Number of nodes in the partition tree for matrix columns. 
 
-Requirement: Non-negative integer. 
+Requirement: Positive integer. 
 
 #### 6. root_node_row
 
