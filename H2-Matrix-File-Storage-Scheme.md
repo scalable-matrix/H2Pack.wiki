@@ -188,29 +188,27 @@ Value: JSON object array, of size `num_node_row`. Each object has 6 name/value p
 
    Requirement: Non-negative integer, 0 <= `cluster_head` <= `cluster_tail` <= `nrow_matrix-1`. 
 
-   Note: For example, a tree node may contains a cluster of points with indices ranging from 12 to 123 (the 123-th point is included). In this case, `cluster_head=12` and `cluster_tail=123` .
-
 5. **num_children**
 
-   Value: Number of children the node has.
+   Value: Number of children of the node.
 
    Requirement: Non-negative integer, 0 <= `num_children`.
 
 6. **children**
 
-   Value: JSON integer array, of size `num_children`, each value is an index of a children node.
+   Value: JSON integer array, of size `num_children`, each value is the index of a child node.
 
    Requirement: Non-negative integer, 0 <= `index` < `num_node_row`.
 
 #### 11. nodes_col
 
-Value: JSON object array, of size `num_node_row`. Each object has the same 6 name/value pairs as in `nodes_row` and contains the information the partition tree for matrix columns. Each node is associated with a contiguous cluster of columns in the stored matrix.
+Value: JSON object array, of size `num_node_row`. Each object has the same 6 name/value pairs as `nodes_row` and specifies the partition tree for matrix columns. Each node is associated with a contiguous cluster of columns in the stored matrix.
 
-Note: Can be NULL if the H2 matrix is symmetric. 
+Note: Not used if the H2 matrix is symmetric. 
 
 #### 12. basis_matrices_row
 
-Value: JSON object array, of size `num_node_row`. Each object has 3 name/value pairs describing the size information of the basis matrices $\{U_i\}$/$\{R_i\}$ associated with nodes in the partition tree for matrix rows.
+Value: JSON object array, of size `num_node_row`. Each object has 3 name/value pairs describing the size information of the basis matrices *U_i/R_i* associated with nodes in the partition tree for matrix rows.
 
 1. **node**
 
@@ -232,9 +230,9 @@ Value: JSON object array, of size `num_node_row`. Each object has 3 name/value p
 
 #### 13. basis_matrices_col
 
-Value: JSON object array, of size `num_node_col`. Each object has 3 name/value pairs describing the size information of the basis matrices  ![](https://latex.codecogs.com/svg.latex?\{U_i\}/\{R_i\}) associated with nodes in the partition tree for matrix columns.
+Value: JSON object array, of size `num_node_col`. Each object has 3 name/value pairs describing the size information of the basis matrices  ![](https://latex.codecogs.com/svg.latex?\{V_i\}/\{S_i\}) associated with nodes in the partition tree for matrix columns.
 
-Note: Can be NULL if the H2 matrix is symmetric. 
+Note: Note used if the H2 matrix is symmetric.
 
 #### 14. num_inadmissible_blocks
 
