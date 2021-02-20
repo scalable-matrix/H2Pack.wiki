@@ -34,20 +34,20 @@ An H2 matrix is composed of the following.
 
 1. For H2 matrices specified by two sets of points (necessarily the case if the matrix is rectangular rather than square), then two partition trees are needed, one to partition the rows, and one to partition the columns of the matrix.  For matrices specified by a single set of points (necessarily the case if the matrix is symmetric), then a single partition tree for partitioning the rows is needed. The same partition tree is used for partitioning the columns in this case.
 
-2. Basis matrices for matrix rows, specifically, *U<sub>i</sub>* for each leaf node *i* and *R<sub>i</sub>* for each nonleaf node *i*. The nested basis matrices *U<sub>i</sub>* for a nonleaf node *i* with children *i<sub>1</sub>, i<sub>2</sub>, ..., i<sub>s</sub>* are not explicitly formed and are defined as 
+2. Basis matrices for matrix rows, specifically, *U<sub>i</sub>* for each leaf node *i* and *R<sub>i</sub>* for each nonleaf node *i*. The nested basis matrices *U<sub>i</sub>* for a nonleaf node *i* with children *i<sub>1</sub>, i<sub>2</sub>, ..., i<sub>s</sub>* are not explicitly formed and are defined as
 
    *U<sub>i</sub> = diag(U<sub>i<sub>1</sub></sub>, U<sub>i<sub>2</sub></sub>, ..., U<sub>i<sub>s</sub></sub>) R<sub>i</sub>*
 
-3. Basis matrices for matrix columns, specifically, *V<sub>j</sub>* for each leaf node *j* and *S<sub>j</sub>* for each nonleaf node  *j*. The nested basis matrices *V<sub>j</sub>* for a nonleaf node  *j* with children *j<sub>1</sub>, j<sub>2</sub>, ..., j<sub>s</sub>* are not explicitly formed and are defined as 
+3. Basis matrices for matrix columns, specifically, *V<sub>j</sub>* for each leaf node *j* and *S<sub>j</sub>* for each nonleaf node  *j*. The nested basis matrices *V<sub>j</sub>* for a nonleaf node  *j* with children *j<sub>1</sub>, j<sub>2</sub>, ..., j<sub>s</sub>* are not explicitly formed and are defined as
 
    *V<sub>j</sub> = diag(V<sub>j<sub>1</sub></sub>, V<sub>j<sub>2</sub></sub>, ..., V<sub>j<sub>s</sub></sub>) S<sub>j</sub>*
 
    For symmetric matrices, only the basis matrices for the rows need to
 be stored.  The basis matrices for the columns are assumed to be the same.
 
-4. Intermediate blocks *B<sub>ij</sub>* used in the approximations 
+4. Intermediate blocks *B<sub>ij</sub>* used in the approximations
    *U<sub>i</sub> B<sub>ij</sub> V<sub>j</sub><sup>T</sup>*
-   to admissible blocks 
+   to admissible blocks
 
 5. Inadmissible blocks *D<sub>ij</sub>*
 
@@ -65,22 +65,22 @@ green blocks are admissible blocks and are compressed in low-rank form
 *A<sub>ij</sub> = U<sub>i</sub> B<sub>ij</sub> U<sub>j</sub><sup>T</sup>*
 (e.g., *A<sub>3,5</sub>* in the figure).
 
-In this example, all the stored components are: 
+In this example, all the stored components are:
 
-1. basis matrices 
-*U<sub>10</sub>, U<sub>11</sub>, 
- U<sub>12</sub>, U<sub>13</sub>, 
- U<sub>14</sub>*, and 
-*R<sub>3</sub>, R<sub>4</sub>, 
+1. basis matrices
+*U<sub>10</sub>, U<sub>11</sub>,
+ U<sub>12</sub>, U<sub>13</sub>,
+ U<sub>14</sub>*, and
+*R<sub>3</sub>, R<sub>4</sub>,
  R<sub>5</sub>, R<sub>6</sub>*
-2. intermediate blocks 
+2. intermediate blocks
 *B<sub>7,9</sub>,
  B<sub>7,10</sub>, B<sub>8,10</sub>,
  B<sub>9,11</sub>, B<sub>9,12</sub>,
  B<sub>10,12</sub>, B<sub>11,13</sub>,
  B<sub>11,14</sub>, B<sub>12,14</sub>* and
 *B<sub>3,5</sub>, B<sub>3,6</sub>, B<sub>4,6</sub>*
-3. inadmissible blocks 
+3. inadmissible blocks
 *D<sub>7,7</sub>, D<sub>8,8</sub>, ..., D<sub>14,14</sub>,* and
 *D<sub>7,8</sub>, D<sub>8,9</sub>, ..., D<sub>13,14</sub>*
 
@@ -93,14 +93,13 @@ that are symmetric with each other can be stored.
 ### Partially admissible blocks
 
 Recall that an admissible block *A<sub>ij</sub>* is approximated in low-rank form as *U<sub>i</sub> B<sub>ij</sub> V<sub>j</sub><sup>T</sup>*.
-
 The file format described here also allows the storage of *partially* admissible blocks *A<sub>ij</sub>* approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* or *U<sub>i</sub> B<sub>ij</sub>* where *B<sub>ij</sub>* is computed in a different way than *B<sub>ij</sub>* for admissible blocks.
 
-Partially admissible blocks are a special subset of low-rank blocks in H2 format. Such blocks could appear when applying a nonsymmetric admissibility condition to identify low-rank blocks. For example, when using the admissibility condition in FMM, there can be a block  *A<sub>ij</sub>* where box  *i*  is admissible to box  *j*  but not the other way around. In this case,  *A<sub>ij</sub>*  is approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* sharing the basis matrix *V<sub>j</sub>* with node *j* but not that with node *i*. (This approximation corresponds to the S2M->M2M->M2L operation in FMM). 
+Partially admissible blocks are a special subset of low-rank blocks in H2 matrix representations. Such blocks could appear when applying a nonsymmetric admissibility condition to specify which blocks are treated as low-rank. For example, when using the admissibility condition in FMM, there can be a block  *A<sub>ij</sub>* where box  *i*  is admissible to box  *j*  but not the other way around. In this case,  *A<sub>ij</sub>*  is approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* sharing the basis matrix *V<sub>j</sub>* with node *j* but not that with node *i*. (This approximation corresponds to the S2M->M2M->M2L operation in FMM).
 
 If partially admissible blocks are not used, then all low-rank blocks in the H2 matrix are treated as typical admissible blocks. For more details, please refer to: H. Huang, X. Xing, and E. Chow, [H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method](https://www.cc.gatech.edu/~echow/pubs/h2pack.pdf), _ACM Transactions on Mathematical Software_, 47(1), Article 3 (2020).
 
-Remark: H2Pack constructs H2 matrices with partially admissible blocks, depending on the geometry of the points. If you need H2Pack to output a file format that does not contain partially admissible blocks, please contact the authors of H2Pack. (H2Pack can naturally read and use H2 matrices without partially admissible blocks.)
+Remark: H2Pack constructs H2 matrices with partially admissible blocks, depending on the geometry of the points. If you need H2Pack to output a file that does not contain partially admissible blocks, please contact the authors of H2Pack. (H2Pack can naturally read and use H2 matrices without partially admissible blocks.)
 
 
 ## A. Metadata JSON file
@@ -111,13 +110,13 @@ The metadata JSON file describes the structure of an H2 matrix. It has 18 JSON n
 
 Value: Number of rows in the H2 matrix.
 
-Requirement: Positive integer.  
+Requirement: Positive integer.
 
 #### 2. ncol_matrix
 
 Value: Number of columns in the H2 matrix.
 
-Requirement: Positive integer.  
+Requirement: Positive integer.
 
 #### 3. is_symmetric
 
@@ -134,25 +133,25 @@ restriction on which one of the two will be stored.
 
 #### 4. num_node_row
 
-Value: Number of nodes in the partition tree for matrix rows. 
+Value: Number of nodes in the partition tree for matrix rows.
 
-Requirement: Positive integer. 
+Requirement: Positive integer.
 
 #### 5. num_node_col
 
-Value: Number of nodes in the partition tree for matrix columns. 
+Value: Number of nodes in the partition tree for matrix columns.
 
-Requirement: Positive integer. 
+Requirement: Positive integer.
 
 #### 6. root_node_row
 
-Value: Index of the root node in the partition tree for matrix rows. 
+Value: Index of the root node in the partition tree for matrix rows.
 
 Requirement: Non-negative integer, 0 <= `root_node_row` < `num_node_row`.
 
 #### 7. root_node_col
 
-Value: Index of the root node in the partition tree for matrix column. 
+Value: Index of the root node in the partition tree for matrix columns.
 
 Requirement: Non-negative integer, 0 <= `root_node_col` < `num_node_col`.
 
@@ -184,19 +183,19 @@ Value: JSON object array of size `num_node_row`. Each object has 6 name/value pa
 
    Value: Level of the node.
 
-   Requirement: Non-negative integer, 0 <= `value` < `num_level`.
+   Requirement: Non-negative integer, 0 <= `level` < `num_level_row`.
 
 3. **cluster_head**
 
-   Value: Index of the first row in the row subset associated with the node. 
+   Value: Index of the first row in the row subset associated with the node.
 
-   Requirement: Non-negative integer, 0 <= `cluster_head` <= `cluster_tail` < `nrow_matrix`. 
+   Requirement: Non-negative integer, 0 <= `cluster_head` <= `cluster_tail` < `nrow_matrix`.
 
 4. **cluster_tail**
 
-   Value: Index of the last row in the row subset associated with the node. 
+   Value: Index of the last row in the row subset associated with the node.
 
-   Requirement: Non-negative integer, 0 <= `cluster_head` <= `cluster_tail` <= `nrow_matrix-1`. 
+   Requirement: Non-negative integer, 0 <= `cluster_head` <= `cluster_tail` <= `nrow_matrix-1`.
 
 5. **num_children**
 
@@ -206,7 +205,7 @@ Value: JSON object array of size `num_node_row`. Each object has 6 name/value pa
 
 6. **children**
 
-   Value: JSON integer array of size `num_children`, each value is the index of a child node.
+   Value: JSON integer array of size `num_children`, each integer is the index of a child node.
 
    Requirement: Non-negative integer, 0 <= `index` < `num_node_row`.
 
@@ -214,28 +213,28 @@ Value: JSON object array of size `num_node_row`. Each object has 6 name/value pa
 
 Value: JSON object array of size `num_node_row`. Each object has the same 6 name/value pairs as `nodes_row` and specifies the partition tree for matrix columns. Each node is associated with a contiguous cluster of columns in the stored matrix.
 
-Note: Not used if the H2 matrix is symmetric. 
+Note: Not used if the H2 matrix is symmetric.
 
 #### 12. basis_matrices_row
 
-Value: JSON object array of size `num_node_row`. Each object has 3 name/value pairs describing the size information of the basis matrices 
+Value: JSON object array of size `num_node_row`. Each object has 3 name/value pairs describing the size information of the basis matrices
 *U<sub>i</sub>* or *R<sub>i</sub>* associated with nodes in the partition tree for matrix rows.
 
 1. **node**
 
-   Value: Index of the node that this U matrix is associated with.
+   Value: Index of the node associated with this basis matrix.
 
    Requirement: Non-negative integer, 0 <= `node` < `num_node_row`.
 
 2. **num_row**
 
-   Value: Number of rows of the U matrix.
+   Value: Number of rows of the basis matrix.
 
    Requirement: Non-negative integer.
 
 3. **num_col**
 
-   Value: Number of columns of the U matrix.
+   Value: Number of columns of the basis matrix.
 
    Requirement: Non-negative integer. `num_col <= num_row`.
 
@@ -249,7 +248,7 @@ Note: Not used if the H2 matrix is symmetric.
 
 #### 14. num_admissible_blocks
 
-Value: Number of admissible blocks *B<sub>ij</sub>*  stored in the binary file.
+Value: Number of admissible blocks *B<sub>ij</sub>* stored.
 
 Requirement: Non-negative integer.
 
@@ -257,7 +256,7 @@ Note: Blocks made redundant by symmetry are not counted.
 
 #### 15. num_inadmissible_blocks
 
-Value: Number of inadmissible blocks *D<sub>ij</sub>* stored in the binary file.
+Value: Number of inadmissible blocks *D<sub>ij</sub>* stored.
 
 Requirement: Non-negative integer.
 
@@ -271,29 +270,29 @@ Requirement: 0 or 1.
 
 #### 17. B_matrices
 
-Value: JSON object array of size `num_admissible_pair`. Each object has 5 name/value pairs describing the size information of the intermediate blocks *B<sub>ij</sub>* with all admissible node pairs.
+Value: JSON object array of size `num_admissible_blocks`. Each object has 5 name/value pairs describing the size information of the intermediate blocks *B<sub>ij</sub>* with all admissible node pairs.
 
 1. **node_row**
 
-   Value: Index of the row tree node that are associated with the rows of the *B* matrix.
+   Value: Index of the row tree node that is associated with the rows of the *B<sub>ij</sub>* matrix.
 
    Requirement: Non-negative integer, 0 <= `node_row` < `num_node_row`.
 
 2. **node_col**
 
-   Value: Index of the column tree node that are associated with the columns of the *B* matrix.
+   Value: Index of the column tree node that is associated with the columns of the *B<sub>ij</sub>* matrix.
 
    Requirement: Non-negative integer, 0 <= `node_col` < `num_node_col`.
 
 3. **num_row**
 
-   Value: Number of rows of the *B* matrix.
+   Value: Number of rows of the *B<sub>ij</sub>* matrix.
 
    Requirement: Non-negative integer.
 
 4. **num_col**
 
-   Value: Number of columns of the *B* matrix.
+   Value: Number of columns of the *B<sub>ij</sub>* matrix.
 
    Requirement: Non-negative integer.
 
@@ -306,31 +305,31 @@ Value: JSON object array of size `num_admissible_pair`. Each object has 5 name/v
 
 #### 18. D_matrices
 
-Value: JSON object array of size `num_inadmissible_pair`.  Each object has 4 name/value pairs describing the information of dense inadmissible blocks *D<sub>ij</sub>* with all inadmissible node pairs. 
+Value: JSON object array of size `num_inadmissible_blocks`.  Each object has 4 name/value pairs describing the information of dense inadmissible blocks *D<sub>ij</sub>* with all inadmissible node pairs.
 
-Note: For a symmetric H2 matrix, we require that the JSON file first stores the information of diagonal blocks *D<sub>ii</sub>*, and then stores the information of off-diagonal blocks *D<sub>ij</sub>*. 
+Note: For a symmetric H2 matrix, we require that the JSON file first stores the information of diagonal blocks *D<sub>ii</sub>*, and then stores the information of off-diagonal blocks *D<sub>ij</sub>*.
 
 1. **node_row**
 
-   Value: Index of the node that is associated with the rows of the *D* matrix.
+   Value: Index *i* of the row tree node that is associated with the rows of the *D<sub>ij</sub>* matrix.
 
    Requirement: Non-negative integer, 0 <= `node_row` < `num_node_row`.
 
 2. **node_col**
 
-   Value: Index of the node that are associated with the columns of the *D* matrix.
+   Value: Index $j$ of the row column node that is associated with the columns of the *D<sub>ij</sub>* matrix.
 
    Requirement: Non-negative integer, 0 <= `node_col` < `num_node_col`.
 
 3. **num_row**
 
-   Value: Number of rows of the *D* matrix.
+   Value: Number of rows of the *D<sub>ij</sub>* matrix.
 
    Requirement: Non-negative integer.
 
 4. **num_col**
 
-   Value: Number of columns of the *D* matrix.
+   Value: Number of columns of the *D<sub>ij</sub>* matrix.
 
    Requirement: Non-negative integer.
 
@@ -338,7 +337,7 @@ Note: For a symmetric H2 matrix, we require that the JSON file first stores the 
 
 ## B. Binary data file
 
-The binary data file stores the basis matrices, the *B* matrices, and the *D* matrices in binary. Little-endian is used. All matrices are stored in row-major order.
+The binary data file stores the numerical values in the basis matrices, the *B<sub>ij</sub>* matrices, and the *D<sub>ij</sub>* matrices. Little-endian is used. All matrix entries are stored in row-major order.
 
 #### 1. Basis matrices for matrix rows
 
@@ -352,29 +351,27 @@ Note: If the H2 matrix is symmetric, these basis matrices for matrix columns are
 
 #### 3. B matrices
 
-The next section of the binary file stores the *B* matrices. The *B* matrices must be stored in the same order as stored in the JSON file (see A.17 above).
+The next section of the binary file stores the *B<sub>ij</sub>* matrices. The *B<sub>ij</sub>* matrices must be stored in the same order as stored in the JSON file (see A.17 above).
 
 #### 4. D matrices
 
-The last section of the binary file stores the *D* matrices. The *D* matrices must be stored in the same order as stored in the JSON file (see A.18 above).
+The last section of the binary file stores the *D<sub>ij</sub>* matrices. The *D<sub>ij</sub>* matrices must be stored in the same order as stored in the JSON file (see A.18 above).
 
 
 
 ## C. Optional auxiliary JSON file
 
-An H2 matrix library can store extra information it provides, uses, or needs in an optional auxiliary JSON file. One H2 matrix library may utilize some name/value pairs or utilize none of the name/value pairs in the optional auxiliary  JSON file generated by another H2 matrix library.
-
-Below is a set of auxiliary name/value pairs that are provided and needed by H2Pack for a symmetric kernel function *K(X, X)*:
+An H2 matrix library can store additional information it provides, uses, or needs in an optional auxiliary JSON file. The following defines the auxiliary JSON file supported by H2Pack fir symmetric kernel functions *K(X, X)*. Its use is optional and is only required to support special functionality.
 
 1. **dim_point**
 
-   Value: Dimension of points. 
+   Value: Dimension of points.
 
    Requirement: Non-negative integer.
 
 2. **dim_kernel**
 
-   Value: Dimension of kernel function. 
+   Value: Dimension of kernel function.
 
    Requirement: Non-negative integer, and `nrow_matrix`=`dim_point`*`dim_kernel`.
 
@@ -382,13 +379,13 @@ Below is a set of auxiliary name/value pairs that are provided and needed by H2P
 
 3. **num_point**
 
-   Value: Number of points. 
+   Value: Number of points.
 
-   Requirement: Non-negative integer. 
+   Requirement: Non-negative integer.
 
 4. **point_coordinate**
 
-   Value:  JSON object array of size `num_point` x `dim_point` containing the coordinates of all the points. 
+   Value:  JSON object array of size `num_point` x `dim_point` containing the coordinates of all the points.
 
    Requirement: Floating point numbers.
 
@@ -410,7 +407,7 @@ Below is a set of auxiliary name/value pairs that are provided and needed by H2P
 
 6. **skeleton_points**
 
-   Value: JSON object array of size `num_node`. Each object has 3 name/value pairs below that contains the skeleton point set information associated with one node. 
+   Value: JSON object array of size `num_node`. Each object has 3 name/value pairs below that contains the skeleton point set information associated with one node.
 
    - **node**
 
@@ -426,6 +423,6 @@ Below is a set of auxiliary name/value pairs that are provided and needed by H2P
 
    - **skeleton_point_indices**
 
-     Value:  JSON integer array of size `num_skeleton_point`. Each value is the index of a skeleton point.
+     Value:  JSON integer array of size `num_skeleton_point`. Each integer is the index of a skeleton point.
 
      Requirement: these indices must be a subset of the point indices associated to the given node.
