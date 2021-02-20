@@ -41,7 +41,7 @@ An H2 matrix is composed of the following.
 
 2. Basis matrices for matrix rows, i.e., *U<sub>i</sub>* for each leaf node *i* and *R<sub>i</sub>* for each nonleaf node *i*. The nested basis matrices *U<sub>i</sub>* for a nonleaf node *i* with children *i<sub>1</sub>, i<sub>2</sub>, ..., i<sub>s</sub>* are not explicitly formed and are defined as 
 
-   *U<sub>i</sub> = diag(U_{i<sub>1</sub>}, U_{i<sub>2</sub>}, ..., U_{i<sub>s</sub>}) R<sub>i</sub>*
+   *U<sub>i</sub> = diag(U<sub>i<sub>1</sub></sub>, U_{i<sub>2</sub>}, ..., U_{i<sub>s</sub>}) R<sub>i</sub>*
 
 3. Basis matrices for matrix columns, i.e., *V<sub>j</sub>* for each leaf node *j* and *S<sub>j</sub>* for each nonleaf node  *j*. The nested basis matrices *V<sub>j</sub>* for a nonleaf node  *j* with children *j<sub>1</sub>, j<sub>2</sub>, ..., j<sub>s</sub>* are not explicitly formed and are defined as 
 
