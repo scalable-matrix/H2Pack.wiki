@@ -5,20 +5,18 @@ format is described.  *This is a proposed format and is subject to change.*
 
 See the examples directory for examples of XXXX
 
-Could have the same set of points and nonsymmetric
-
 ### Overview
 
-An H2 matrix is stored in two files: the metadata of the H2 matrix is
+An H2 matrix is stored in two files: the structure of the H2 matrix is
 stored in a JavaScript Object Notation (JSON) file, and the H2 matrix
-components are stored in a binary file. The JSON file describes the
-structure of the H2 matrix and is text-based and human-readable, while the
+components are stored in a binary file. The JSON file contains the
+metadata of the H2 matrix and is text-based and human-readable, while the
 binary file stores the floating point values of the H2 matrix components.
 
 Some H2 matrix packages may have special functionality and a third file
-could be used to support this functionality. For example, a third file
-could be used to store the coordinates of the points associated with a
-kernel matrix.
+could be used to support this functionality. For example, a third JSON
+file is used by H2Pack to store the coordinates of the points associated
+with a kernel matrix, as well as other quantities.
 
 The format described below is for general, nonsymmetric H2 matrices.
 Some simplifications, also described below, can be used for symmetric
@@ -26,28 +24,26 @@ H2 matrices.
 
 ### Data types
 
-In both the JSON file and the binary file:
-
-* Indices are 0-based;
-* 4-byte signed integer is used for integer data;
-* 8-byte floating point is used for floating point data.
+* Indices are 0-based
+* 4-byte signed integer is used for integer data
+* 8-byte floating point is used for floating point data
 
 ### Notation
 
 An H2 matrix is composed of the following.
 
-1. Two partition trees that hierarchically partition the row and column indices of the matrix. 
-(Only one partition tree is needed for symmetric H2 matrices.)
+1. For H2 matrices specified two sets of points (necessarily the case if the matrix is rectangular rather than square), then two partition trees are needed, one to partition the rows, and one to partition the columns of the matrix.  For matrices specified by a single set of points (necessarily the case if the matrix is symmetric), then a single partition tree for partitioning the rows is needed. The same partition tree is used for partitioning the columns.
 
 2. Basis matrices for matrix rows, i.e., *U<sub>i</sub>* for each leaf node *i* and *R<sub>i</sub>* for each nonleaf node *i*. The nested basis matrices *U<sub>i</sub>* for a nonleaf node *i* with children *i<sub>1</sub>, i<sub>2</sub>, ..., i<sub>s</sub>* are not explicitly formed and are defined as 
 
-   *U<sub>i</sub> = diag(U<sub>i<sub>1</sub></sub>, U_{i<sub>2</sub>}, ..., U_{i<sub>s</sub>}) R<sub>i</sub>*
+   *U<sub>i</sub> = diag(U<sub>i<sub>1</sub></sub>, U<sub>i<sub>2</sub></sub>, ..., U<sub>i<sub>s</sub></sub>) R<sub>i</sub>*
 
 3. Basis matrices for matrix columns, i.e., *V<sub>j</sub>* for each leaf node *j* and *S<sub>j</sub>* for each nonleaf node  *j*. The nested basis matrices *V<sub>j</sub>* for a nonleaf node  *j* with children *j<sub>1</sub>, j<sub>2</sub>, ..., j<sub>s</sub>* are not explicitly formed and are defined as 
 
-   *V<sub>j</sub> = diag(V_{j<sub>1</sub>}, V_{j<sub>2</sub>}, ..., V_{j<sub>s</sub>}) S<sub>j</sub>
+   *V<sub>j</sub> = diag(V<sub>j<sub>1</sub></sub>, V<sub>j<sub>2</sub></sub>, ..., V<sub>j<sub>s</sub></sub>) S<sub>j</sub>
 
-   For symmetric matrices, the basis matrices for the rows and for the columns are the same, and thus only one set of basis matrices is needed.
+   For symmetric matrices, only the basis matrices for the rows need to
+be stored.  The basis matrices for the columns are assumed to be the same.
 
 4. Intermediate blocks *B<sub>ij</sub>*.
 
@@ -71,7 +67,7 @@ The H2 matrix *A* is split into two (or three) types of blocks:
 *Remark*: If the H2 matrix is symmetric, we have the following properties:
 
 - The two partition trees are the same
-- The row basis matrices *U<sub>i</sub> and R<sub>i</sub>* are the same as the corresponding column basis matrices *V<sub>i</sub> and S<sub>i</sub>*
+- The row basis matrices *U<sub>i</sub> and R<sub>i</sub>* are the same as the corresponding column basis matrices *V<sub>i</sub> and S<sub>i</sub>*, respectively
 - *B<sub>ij</sub> = B<sub>ji</sub><sup>T</sup>*
 - *D<sub>ij</sub> = D<sub>ji</sub><sup>T</sup>*
 
@@ -79,23 +75,41 @@ The H2 matrix *A* is split into two (or three) types of blocks:
 
 ### Example
 
-Below shows a symmetric H2 matrix with a 4-level binary partition tree.
+The figure below shows a symmetric H2 matrix with a 4 level binary partition tree.
 
 [[images/partition.png]]
 
-On the left is a 4-level partition tree for the partitioning of rows in this H2 matrix. This partition tree is also shared for the partitioning of columns since we assume the matrix is symmetric.  All the red blocks are inadmissible blocks  *D<sub>ij</sub>* (see the example of *D<sub>8,9</sub>* in the plot). All the green blocks are the admissible blocks and are to be compressed in low-rank form *A<sub>ij</sub> = U<sub>i</sub> B<sub>ij</sub> U<sub>j</sub><sup>T</sup>* (see the example of *A<sub>3,5</sub>* in the plot).  
+On the left is the partition tree for the partitioning of rows of the
+matrix. This partition tree is also used for partitioning the columns
+since the matrix is symmetric.  All the red blocks are inadmissible
+blocks  *D<sub>ij</sub>* (e.g., *D<sub>8,9</sub>* in the figure). All the
+green blocks are admissible blocks and are compressed in low-rank form
+*A<sub>ij</sub> = U<sub>i</sub> B<sub>ij</sub> U<sub>j</sub><sup>T</sup>*
+(e.g., *A<sub>3,5</sub>* in the figure).
 
 In this example, all the stored components are: 
 
-1. the partition tree for both rows and columns.  XXX
-2. basis matrices *U<sub>10</sub>,U<sub>11</sub>, U<sub>12</sub>, U<sub>13</sub>, U<sub>14</sub>*, and *R<sub>3</sub>, R<sub>4</sub>, R<sub>5</sub>, R<sub>6</sub>;
-3. inadmissible blocks *D<sub>7,7</sub>, D<sub>8,8</sub>, ..., D<sub>14,14</sub>, D<sub>7,8</sub>, D<sub>8,9</sub>, ..., D<sub>13,14</sub>*;
-4. intermediate blocks *B<sub>7,9</sub>, B<sub>7,10</sub>, B<sub>8,10</sub>, B<sub>9,11</sub>, B<sub>9, 12</sub>, B<sub>10, 12</sub>, B<sub>11, 13</sub>, B<sub>11, 14</sub>, B<sub>12, 14</sub>* and *B<sub>3,5</sub>, B<sub>3,6</sub>, B<sub>4,6</sub>*. 
+1. basis matrices 
+*U<sub>10</sub>, U<sub>11</sub>, 
+ U<sub>12</sub>, U<sub>13</sub>, 
+ U<sub>14</sub>*, and 
+*R<sub>3</sub>, R<sub>4</sub>, 
+ R<sub>5</sub>, R<sub>6</sub>*
+2. intermediate blocks 
+*B<sub>7,9</sub>,
+ B<sub>7,10</sub>, B<sub>8,10</sub>,
+ B<sub>9,11</sub>, B<sub>9,12</sub>,
+ B<sub>10,12</sub>, B<sub>11,13</sub>,
+ B<sub>11,14</sub>, B<sub>12,14</sub>* and
+*B<sub>3,5</sub>, B<sub>3,6</sub>, B<sub>4,6</sub>*
+3. inadmissible blocks 
+*D<sub>7,7</sub>, D<sub>8,8</sub>, ..., D<sub>14,14</sub>,* and
+*D<sub>7,8</sub>, D<sub>8,9</sub>, ..., D<sub>13,14</sub>*
 
 Note that blocks *D<sub>ij</sub>* and
 *B<sub>ij</sub>* that are made redundant
-by symmetry are not stored. Either one of the pair of symmetric blocks
-can be stored.
+by symmetry are not stored. Either one of a pair of blocks
+that are symmetric with each other can be stored.
 
 
 ## A. Metadata JSON file
@@ -328,25 +342,25 @@ Note: For a symmetric H2 matrix, we require that the JSON file first stores the 
 
 ## B. Binary data file
 
-The binary data file stores the basis matrices, *B* matrices, and *D* matrices in binary. Little Endian is used. All matrices are stored in row-major style.
+The binary data file stores the basis matrices, the *B* matrices, and the *D* matrices in binary. Little-endian is used. All matrices are stored in row-major order.
 
 #### 1. Basis matrices for matrix rows
 
-The next section of the binary data are the basis matrices *U<sub>i</sub>/R<sub>i</sub>* for matrix rows. These basis matrices must be stored in the same order as their meta information in **basis_matrices_row** (see A.12 above).
+The first section of the binary file stores the basis matrices *U<sub>i</sub>* and *R<sub>i</sub>* for matrix rows. These basis matrices must be stored in the same order as stored in the JSON file (see A.12 **basis_matrices_row** above).
 
 #### 2. Basis matrices for matrix columns
 
-The next section of the binary data are the basis matrices *V<sub>i</sub>/S<sub>i</sub>* for matrix columns. These basis matrices must be stored in the same order as their meta information in **basis_matrices_col** (see A.13 above).
+The next section of the binary file stores the basis matrices *V<sub>i</sub>* and *S<sub>i</sub>* for matrix columns. These basis matrices must be stored in the same order as stored in the JSON file (see A.13 **basis_matrices_col** above).
 
 Note: If the H2 matrix is symmetric, these basis matrices for matrix columns are not stored.
 
 #### 3. B matrices
 
-The next section of the binary data are the *B* matrices. The *B* matrices must be stored in the same order as the *B* matrices meta information in **B_matrices** (see A.17 above).
+The next section of the binary file stores the *B* matrices. The *B* matrices must be stored in the same order as stored in the JSON file (see A.17 above).
 
 #### 4. D matrices
 
-The next section of the binary data are the *D* matrices. The *D* matrices must be stored in the same order as the *D* matrices meta  information in **D_matrices** (see A.18 above).
+The last section of the binary file stores the *D* matrices. The *D* matrices must be stored in the same order as stored in the JSON file (see A.18 above).
 
 
 
