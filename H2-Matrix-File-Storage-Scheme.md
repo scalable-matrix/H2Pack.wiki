@@ -47,21 +47,21 @@ An H2 matrix is composed of the following.
 
    For symmetric matrices, the basis matrices for the rows and for the columns are the same, and thus only one set of basis matrices is needed.
 
-4. Intermediate blocks *B_{ij}*.
+4. Intermediate blocks *B<sub>ij</sub>*.
 
-5. Inadmissible blocks *D_{ij}*.
+5. Inadmissible blocks *D<sub>ij</sub>*.
 
 
 
 The H2 matrix *A* is split into two (or three) types of blocks:
 
-1. Inadmissible blocks *D_{ij}=A_{ij}* stored in dense form;
+1. Inadmissible blocks *D<sub>ij</sub>=A<sub>ij</sub>* stored in dense form;
 
-2. Admissible blocks *A_{ij}* approximated in low-rank form as *U<sub>i</sub> B_{ij} V<sub>j</sub>^T*;
+2. Admissible blocks *A<sub>ij</sub>* approximated in low-rank form as *U<sub>i</sub> B<sub>ij</sub> V<sub>j</sub><sup>T</sup>*;
 
-3. (optional) Partially admissible blocks *A_{ij}* approximated as *B_{ij} V<sub>j</sub>^T* or *U<sub>i</sub> B_{ij}* where *B_{ij}* is computed in a different way than *B_{ij}* for admissible blocks.
+3. (optional) Partially admissible blocks *A<sub>ij</sub>* approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* or *U<sub>i</sub> B<sub>ij</sub>* where *B<sub>ij</sub>* is computed in a different way than *B<sub>ij</sub>* for admissible blocks.
 
-   Note: Partially admissible blocks are a special subset of low-rank blocks in H2 format. Such blocks could appear when applying a nonsymmetric admissibility condition to identify low-rank blocks. For example, when using the admissibility condition in FMM, there can be a block  *A_{ij}* where box  *i*  is admissible to box  *j*  but not the other way around. In this case,  *A_{ij}*  is approximated as *B_{ij} V<sub>j</sub>^T* sharing the basis matrix *V<sub>j</sub>* with node *j* but not that with node *i*. (This approximation corresponds to the S2M->M2M->M2L operation in FMM). 
+   Note: Partially admissible blocks are a special subset of low-rank blocks in H2 format. Such blocks could appear when applying a nonsymmetric admissibility condition to identify low-rank blocks. For example, when using the admissibility condition in FMM, there can be a block  *A<sub>ij</sub>* where box  *i*  is admissible to box  *j*  but not the other way around. In this case,  *A<sub>ij</sub>*  is approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* sharing the basis matrix *V<sub>j</sub>* with node *j* but not that with node *i*. (This approximation corresponds to the S2M->M2M->M2L operation in FMM). 
 
    If partially admissible blocks are not used, then all low-rank blocks in the H2 matrix are treated as typical admissible blocks. For more details, please refer to:
    
@@ -72,8 +72,8 @@ The H2 matrix *A* is split into two (or three) types of blocks:
 
 - The two partition trees are the same
 - The row basis matrices *U<sub>i</sub>/R<sub>i</sub>* are the same as the corresponding column basis matrices  *V<sub>i</sub>/S<sub>i</sub>*
-- *B_{ij} = B_{ji}^T*
-- *D_{ij} = D_{ji}^T*
+- *B<sub>ij</sub> = B<sub>ji</sub><sup>T</sup>*
+- *D<sub>ij</sub> = D<sub>ji</sub><sup>T</sup>*
 
 
 
@@ -83,7 +83,7 @@ Below shows a symmetric H2 matrix with a 4-level binary partition tree.
 
 [[images/partition.png]]
 
-On the left is a 4-level partition tree for the partitioning of rows in this H2 matrix. This partition tree is also shared for the partitioning of columns since we assume the matrix is symmetric.  All the red blocks are inadmissible blocks  *D_{ij}* *see the example of (D_{8,9}* in the plot). All the green blocks are the admissible blocks and are to be compressed in low-rank form *A_{ij} = U<sub>i</sub> B_{ij} U<sub>j</sub>^T* (see the example of (A_{3,5}) in the plot).  
+On the left is a 4-level partition tree for the partitioning of rows in this H2 matrix. This partition tree is also shared for the partitioning of columns since we assume the matrix is symmetric.  All the red blocks are inadmissible blocks  *D<sub>ij</sub>* (see the example of D_{8,9} in the plot). All the green blocks are the admissible blocks and are to be compressed in low-rank form *A<sub>ij</sub> = U<sub>i</sub> B<sub>ij</sub> U<sub>j</sub><sup>T</sup>* (see the example of (A_{3,5}) in the plot).  
 
 In this example, all the stored components are: 
 
@@ -92,8 +92,8 @@ In this example, all the stored components are:
 3. inadmissible blocks *D_{7,7}, D_{8,8}, ..., D_{14,14}, D_{7,8}, D_{8,9}, ..., D_{13,14}*;
 4. intermediate blocks *B_{7,9}, B_{7,10}, B_{8,10}, B_{9,11}, B_{9, 12}, B_{10, 12}, B_{11, 13}, B_{11, 14}, B_{12, 14}* and *B_{3,5}, B_{3,6}, B_{4,6}*. 
 
-Note that blocks *D_{ij}* and
-*B_{ij}* that are made redundant
+Note that blocks *D<sub>ij</sub>* and
+*B<sub>ij</sub>* that are made redundant
 by symmetry are not stored. Either one of the pair of symmetric blocks
 can be stored.
 
@@ -120,7 +120,7 @@ Value: Whether the H2 matrix is symmetric.
 
 Requirement: 0 (nonsymmetric) or 1 (symmetric).
 
-Note: If the H2 matrix is symmetric, only one partition tree and one set of basis matrices (U<sub>i</sub>/R<sub>i</sub>) are stored in the file used for both rows and columns of the matrix. Due to the symmetry *B_{ji} = B_{ij}^T* and *D_{ji} = D_{ji}^T*, only one of the two blocks *B_{ij}* *(D_{ij})* and *B_{ji}* *(D_{ji})*  for each pair *(i,j)* is stored in this file. There is no specific restriction on which one of the two will be stored.
+Note: If the H2 matrix is symmetric, only one partition tree and one set of basis matrices (U<sub>i</sub>/R<sub>i</sub>) are stored in the file used for both rows and columns of the matrix. Due to the symmetry *B<sub>ji</sub> = B<sub>ij</sub><sup>T</sup>* and *D<sub>ji</sub> = D<sub>ji</sub><sup>T</sup>*, only one of the two blocks *B<sub>ij</sub>* *(D<sub>ij</sub>)* and *B<sub>ji</sub>* *(D<sub>ji</sub>)*  for each pair *(i,j)* is stored in this file. There is no specific restriction on which one of the two will be stored.
 
 #### 4. num_node_row
 
@@ -239,7 +239,7 @@ Note: Not used if the H2 matrix is symmetric.
 
 #### 14. num_admissible_blocks
 
-Value: Number of admissible blocks *B_{ij}*  stored in the binary file.
+Value: Number of admissible blocks *B<sub>ij</sub>*  stored in the binary file.
 
 Requirement: Non-negative integer.
 
@@ -247,7 +247,7 @@ Note: Blocks made redundant by symmetry are not counted.
 
 #### 15. num_inadmissible_blocks
 
-Value: Number of inadmissible blocks *D_{ij}* stored in the binary file.
+Value: Number of inadmissible blocks *D<sub>ij</sub>* stored in the binary file.
 
 Requirement: Non-negative integer.
 
@@ -261,7 +261,7 @@ Requirement: 0 or 1.
 
 #### 17. B_matrices
 
-Value: JSON object array, of size `num_admissible_pair`. Each object has 5 name/value pairs describing the size information of the intermediate blocks *B_{ij}* with all admissible node pairs.
+Value: JSON object array, of size `num_admissible_pair`. Each object has 5 name/value pairs describing the size information of the intermediate blocks *B<sub>ij</sub>* with all admissible node pairs.
 
 1. **node_row**
 
@@ -296,9 +296,9 @@ Value: JSON object array, of size `num_admissible_pair`. Each object has 5 name/
 
 #### 18. D_matrices
 
-Value: JSON object array, of size `num_inadmissible_pair`.  Each object has 4 name/value pairs describing the information of dense inadmissible blocks D_{ij} with all inadmissible node pairs. 
+Value: JSON object array, of size `num_inadmissible_pair`.  Each object has 4 name/value pairs describing the information of dense inadmissible blocks D<sub>ij</sub> with all inadmissible node pairs. 
 
-Note: For a symmetric H2 matrix, we require that the JSON file first stores the information of diagonal blocks *D_{ii}*, and then stores the information of off-diagonal blocks *D_{ij}*. 
+Note: For a symmetric H2 matrix, we require that the JSON file first stores the information of diagonal blocks *D_{ii}*, and then stores the information of off-diagonal blocks *D<sub>ij</sub>*. 
 
 1. **node_row**
 
