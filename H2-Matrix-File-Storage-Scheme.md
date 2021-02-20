@@ -361,7 +361,7 @@ The last section of the binary file stores the *D<sub>ij</sub>* matrices. The *D
 
 ## C. Optional auxiliary JSON file
 
-An H2 matrix library can store additional information it provides, uses, or needs in an optional auxiliary JSON file. The following defines the auxiliary JSON file supported by H2Pack fir symmetric kernel functions *K(X, X)*. Its use is optional and is only required to support special functionality.
+An H2 matrix library can store additional information it provides, uses, or needs in an optional auxiliary JSON file. The following defines the auxiliary JSON file supported by H2Pack for symmetric kernel functions. The use of this file is optional and is only required to support additional functionality in H2Pack.
 
 1. **dim_point**
 
@@ -425,4 +425,4 @@ An H2 matrix library can store additional information it provides, uses, or need
 
      Value:  JSON integer array of size `num_skeleton_point`. Each integer is the index of a skeleton point.
 
-     Requirement: these indices must be a subset of the point indices associated to the given node.
+     Requirement: these indices must be a subset of the point indices associated with the given node.
