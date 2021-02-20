@@ -19,7 +19,7 @@ file is used by H2Pack to store the coordinates of the points associated
 with a kernel matrix, as well as other quantities.
 
 The format described below is for general, nonsymmetric H2 matrices.
-Some simplifications, also described below, can be used for symmetric
+Some simplifications, also described below, are used for symmetric
 H2 matrices.
 
 ### Data types
@@ -32,15 +32,15 @@ H2 matrices.
 
 An H2 matrix is composed of the following.
 
-1. For H2 matrices specified two sets of points (necessarily the case if the matrix is rectangular rather than square), then two partition trees are needed, one to partition the rows, and one to partition the columns of the matrix.  For matrices specified by a single set of points (necessarily the case if the matrix is symmetric), then a single partition tree for partitioning the rows is needed. The same partition tree is used for partitioning the columns.
+1. For H2 matrices specified by two sets of points (necessarily the case if the matrix is rectangular rather than square), then two partition trees are needed, one to partition the rows, and one to partition the columns of the matrix.  For matrices specified by a single set of points (necessarily the case if the matrix is symmetric), then a single partition tree for partitioning the rows is needed. The same partition tree is used for partitioning the columns in this case.
 
-2. Basis matrices for matrix rows, i.e., *U<sub>i</sub>* for each leaf node *i* and *R<sub>i</sub>* for each nonleaf node *i*. The nested basis matrices *U<sub>i</sub>* for a nonleaf node *i* with children *i<sub>1</sub>, i<sub>2</sub>, ..., i<sub>s</sub>* are not explicitly formed and are defined as 
+2. Basis matrices for matrix rows, specifically, *U<sub>i</sub>* for each leaf node *i* and *R<sub>i</sub>* for each nonleaf node *i*. The nested basis matrices *U<sub>i</sub>* for a nonleaf node *i* with children *i<sub>1</sub>, i<sub>2</sub>, ..., i<sub>s</sub>* are not explicitly formed and are defined as 
 
    *U<sub>i</sub> = diag(U<sub>i<sub>1</sub></sub>, U<sub>i<sub>2</sub></sub>, ..., U<sub>i<sub>s</sub></sub>) R<sub>i</sub>*
 
-3. Basis matrices for matrix columns, i.e., *V<sub>j</sub>* for each leaf node *j* and *S<sub>j</sub>* for each nonleaf node  *j*. The nested basis matrices *V<sub>j</sub>* for a nonleaf node  *j* with children *j<sub>1</sub>, j<sub>2</sub>, ..., j<sub>s</sub>* are not explicitly formed and are defined as 
+3. Basis matrices for matrix columns, specifically, *V<sub>j</sub>* for each leaf node *j* and *S<sub>j</sub>* for each nonleaf node  *j*. The nested basis matrices *V<sub>j</sub>* for a nonleaf node  *j* with children *j<sub>1</sub>, j<sub>2</sub>, ..., j<sub>s</sub>* are not explicitly formed and are defined as 
 
-   *V<sub>j</sub> = diag(V<sub>j<sub>1</sub></sub>, V<sub>j<sub>2</sub></sub>, ..., V<sub>j<sub>s</sub></sub>) S<sub>j</sub>
+   *V<sub>j</sub> = diag(V<sub>j<sub>1</sub></sub>, V<sub>j<sub>2</sub></sub>, ..., V<sub>j<sub>s</sub></sub>) S<sub>j</sub>*
 
    For symmetric matrices, only the basis matrices for the rows need to
 be stored.  The basis matrices for the columns are assumed to be the same.
@@ -48,29 +48,6 @@ be stored.  The basis matrices for the columns are assumed to be the same.
 4. Intermediate blocks *B<sub>ij</sub>*.
 
 5. Inadmissible blocks *D<sub>ij</sub>*.
-
-
-
-The H2 matrix *A* is split into two (or three) types of blocks:
-
-1. Inadmissible blocks *D<sub>ij</sub> = A<sub>ij</sub>* stored in dense form;
-
-2. Admissible blocks *A<sub>ij</sub>* approximated in low-rank form as *U<sub>i</sub> B<sub>ij</sub> V<sub>j</sub><sup>T</sup>*;
-
-3. (optional) Partially admissible blocks *A<sub>ij</sub>* approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* or *U<sub>i</sub> B<sub>ij</sub>* where *B<sub>ij</sub>* is computed in a different way than *B<sub>ij</sub>* for admissible blocks.
-
-   Note: Partially admissible blocks are a special subset of low-rank blocks in H2 format. Such blocks could appear when applying a nonsymmetric admissibility condition to identify low-rank blocks. For example, when using the admissibility condition in FMM, there can be a block  *A<sub>ij</sub>* where box  *i*  is admissible to box  *j*  but not the other way around. In this case,  *A<sub>ij</sub>*  is approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* sharing the basis matrix *V<sub>j</sub>* with node *j* but not that with node *i*. (This approximation corresponds to the S2M->M2M->M2L operation in FMM). 
-
-   If partially admissible blocks are not used, then all low-rank blocks in the H2 matrix are treated as typical admissible blocks. For more details, please refer to: H. Huang, X. Xing, and E. Chow, [H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method](https://www.cc.gatech.edu/~echow/pubs/h2pack.pdf), _ACM Transactions on Mathematical Software_, 47(1), Article 3 (2020).
-
-
-*Remark*: If the H2 matrix is symmetric, we have the following properties:
-
-- The two partition trees are the same
-- The row basis matrices *U<sub>i</sub> and R<sub>i</sub>* are the same as the corresponding column basis matrices *V<sub>i</sub> and S<sub>i</sub>*, respectively
-- *B<sub>ij</sub> = B<sub>ji</sub><sup>T</sup>*
-- *D<sub>ij</sub> = D<sub>ji</sub><sup>T</sup>*
-
 
 
 ### Example
@@ -112,6 +89,22 @@ by symmetry are not stored. Either one of a pair of blocks
 that are symmetric with each other can be stored.
 
 
+### Partially admissible blocks
+The H2 matrix *A* is split into two (or three) types of blocks:
+
+1. Inadmissible blocks *D<sub>ij</sub> = A<sub>ij</sub>* stored in dense form;
+
+2. Admissible blocks *A<sub>ij</sub>* approximated in low-rank form as *U<sub>i</sub> B<sub>ij</sub> V<sub>j</sub><sup>T</sup>*;
+
+3. (optional) Partially admissible blocks *A<sub>ij</sub>* approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* or *U<sub>i</sub> B<sub>ij</sub>* where *B<sub>ij</sub>* is computed in a different way than *B<sub>ij</sub>* for admissible blocks.
+
+   Note: Partially admissible blocks are a special subset of low-rank blocks in H2 format. Such blocks could appear when applying a nonsymmetric admissibility condition to identify low-rank blocks. For example, when using the admissibility condition in FMM, there can be a block  *A<sub>ij</sub>* where box  *i*  is admissible to box  *j*  but not the other way around. In this case,  *A<sub>ij</sub>*  is approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* sharing the basis matrix *V<sub>j</sub>* with node *j* but not that with node *i*. (This approximation corresponds to the S2M->M2M->M2L operation in FMM). 
+
+   If partially admissible blocks are not used, then all low-rank blocks in the H2 matrix are treated as typical admissible blocks. For more details, please refer to: H. Huang, X. Xing, and E. Chow, [H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method](https://www.cc.gatech.edu/~echow/pubs/h2pack.pdf), _ACM Transactions on Mathematical Software_, 47(1), Article 3 (2020).
+
+   Remark: H2Pack constructs H2 matrices with partially admissible blocks, depending on the geometry of the points. If you need H2Pack to output a file format that does not contain partially admissible blocks, please contact the authors of H2Pack. (H2Pack can naturally read and use H2 matrices without partially admissible blocks.)
+
+
 ## A. Metadata JSON file
 
 The metadata JSON file describes the structure of an H2 matrix. It has 18 JSON name/value pairs. In the following list, each bold word is the name of a name/value pair in the JSON file, and is followed by the description of its value(s) and requirements.
@@ -134,7 +127,7 @@ Value: Whether the H2 matrix is symmetric.
 
 Requirement: 0 (nonsymmetric) or 1 (symmetric).
 
-Note: If the H2 matrix is symmetric, only one partition tree and one set of basis matrices U<sub>i</sub> and R<sub>i</sub> are stored in the file used for both rows and columns of the matrix. Due to the symmetry *B<sub>ji</sub> = B<sub>ij</sub><sup>T</sup>* and *D<sub>ji</sub> = D<sub>ji</sub><sup>T</sup>*, only one of the two blocks *B<sub>ij</sub>* *(D<sub>ij</sub>)* and *B<sub>ji</sub>* *(D<sub>ji</sub>)*  for each pair *(i,j)* is stored in this file. There is no specific restriction on which one of the two will be stored.
+Note: If the H2 matrix is symmetric, only one partition tree and one set of basis matrices U<sub>i</sub> and R<sub>i</sub> are stored in the file used for both rows and columns of the matrix. Due to the symmetry *B<sub>ji</sub> = B<sub>ij</sub><sup>T</sup>* and *D<sub>ji</sub> = D<sub>ji</sub><sup>T</sup>*, only one of the two blocks that are symmetric with each other is stored. There is no specific restriction on which one of the two will be stored.
 
 #### 4. num_node_row
 
@@ -346,11 +339,11 @@ The binary data file stores the basis matrices, the *B* matrices, and the *D* ma
 
 #### 1. Basis matrices for matrix rows
 
-The first section of the binary file stores the basis matrices *U<sub>i</sub>* and *R<sub>i</sub>* for matrix rows. These basis matrices must be stored in the same order as stored in the JSON file (see A.12 **basis_matrices_row** above).
+The first section of the binary file stores the basis matrices *U<sub>i</sub>* and *R<sub>i</sub>* for matrix rows. These basis matrices must be stored in the same order as stored in the JSON file (see A.12 `basis_matrices_row` above).
 
 #### 2. Basis matrices for matrix columns
 
-The next section of the binary file stores the basis matrices *V<sub>i</sub>* and *S<sub>i</sub>* for matrix columns. These basis matrices must be stored in the same order as stored in the JSON file (see A.13 **basis_matrices_col** above).
+The next section of the binary file stores the basis matrices *V<sub>i</sub>* and *S<sub>i</sub>* for matrix columns. These basis matrices must be stored in the same order as stored in the JSON file (see A.13 `basis_matrices_col` above).
 
 Note: If the H2 matrix is symmetric, these basis matrices for matrix columns are not stored.
 
@@ -405,8 +398,8 @@ Below is a set of auxiliary name/value pairs that are provided and needed by H2P
    Requirement: A permutation vector containing 0, 1, ..., `num_point-1`
 
    Note: Input points are often permuted before constructing the
-   H2 matrix, and the values in **cluster_head** (see A.10.3)
-   and **cluster_tail** (see A.10.4) are based on the permuted
+   H2 matrix, and the values in `cluster_head` (see A.10.3)
+   and `cluster_tail` (see A.10.4) are based on the permuted
    coordinates. The i-th value of the point permutation array is the
    original point index of the i-th permuted point.
 
