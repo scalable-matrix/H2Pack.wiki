@@ -5,6 +5,8 @@ format is described.  *This is a proposed format and is subject to change.*
 
 See the examples directory for examples of XXXX
 
+Could have the same set of points and nonsymmetric
+
 ### Overview
 
 An H2 matrix is stored in two files: the metadata of the H2 matrix is
@@ -55,7 +57,7 @@ An H2 matrix is composed of the following.
 
 The H2 matrix *A* is split into two (or three) types of blocks:
 
-1. Inadmissible blocks *D<sub>ij</sub>=A<sub>ij</sub>* stored in dense form;
+1. Inadmissible blocks *D<sub>ij</sub> = A<sub>ij</sub>* stored in dense form;
 
 2. Admissible blocks *A<sub>ij</sub>* approximated in low-rank form as *U<sub>i</sub> B<sub>ij</sub> V<sub>j</sub><sup>T</sup>*;
 
@@ -63,15 +65,13 @@ The H2 matrix *A* is split into two (or three) types of blocks:
 
    Note: Partially admissible blocks are a special subset of low-rank blocks in H2 format. Such blocks could appear when applying a nonsymmetric admissibility condition to identify low-rank blocks. For example, when using the admissibility condition in FMM, there can be a block  *A<sub>ij</sub>* where box  *i*  is admissible to box  *j*  but not the other way around. In this case,  *A<sub>ij</sub>*  is approximated as *B<sub>ij</sub> V<sub>j</sub><sup>T</sup>* sharing the basis matrix *V<sub>j</sub>* with node *j* but not that with node *i*. (This approximation corresponds to the S2M->M2M->M2L operation in FMM). 
 
-   If partially admissible blocks are not used, then all low-rank blocks in the H2 matrix are treated as typical admissible blocks. For more details, please refer to:
-   
-   [ H. Huang, X. Xing, and E. Chow, [H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method](https://www.cc.gatech.edu/~echow/pubs/h2pack.pdf), _ACM Transactions on Mathematical Software_, 47(1), Article 3 (2020).]
+   If partially admissible blocks are not used, then all low-rank blocks in the H2 matrix are treated as typical admissible blocks. For more details, please refer to: H. Huang, X. Xing, and E. Chow, [H2Pack: High-performance H2 matrix package for kernel matrices using the proxy point method](https://www.cc.gatech.edu/~echow/pubs/h2pack.pdf), _ACM Transactions on Mathematical Software_, 47(1), Article 3 (2020).
 
 
 *Remark*: If the H2 matrix is symmetric, we have the following properties:
 
 - The two partition trees are the same
-- The row basis matrices *U<sub>i</sub>/R<sub>i</sub>* are the same as the corresponding column basis matrices  *V<sub>i</sub>/S<sub>i</sub>*
+- The row basis matrices *U<sub>i</sub> and R<sub>i</sub>* are the same as the corresponding column basis matrices *V<sub>i</sub> and S<sub>i</sub>*
 - *B<sub>ij</sub> = B<sub>ji</sub><sup>T</sup>*
 - *D<sub>ij</sub> = D<sub>ji</sub><sup>T</sup>*
 
@@ -83,14 +83,14 @@ Below shows a symmetric H2 matrix with a 4-level binary partition tree.
 
 [[images/partition.png]]
 
-On the left is a 4-level partition tree for the partitioning of rows in this H2 matrix. This partition tree is also shared for the partitioning of columns since we assume the matrix is symmetric.  All the red blocks are inadmissible blocks  *D<sub>ij</sub>* (see the example of D_{8,9} in the plot). All the green blocks are the admissible blocks and are to be compressed in low-rank form *A<sub>ij</sub> = U<sub>i</sub> B<sub>ij</sub> U<sub>j</sub><sup>T</sup>* (see the example of (A_{3,5}) in the plot).  
+On the left is a 4-level partition tree for the partitioning of rows in this H2 matrix. This partition tree is also shared for the partitioning of columns since we assume the matrix is symmetric.  All the red blocks are inadmissible blocks  *D<sub>ij</sub>* (see the example of *D<sub>8,9</sub>* in the plot). All the green blocks are the admissible blocks and are to be compressed in low-rank form *A<sub>ij</sub> = U<sub>i</sub> B<sub>ij</sub> U<sub>j</sub><sup>T</sup>* (see the example of *A<sub>3,5</sub>* in the plot).  
 
 In this example, all the stored components are: 
 
 1. the partition tree for both rows and columns.  XXX
-2. basis matrices *U_7,U_8,U_9,U_{10},U_{11}, U_{12}, U_{13}, U_{14}*, and *R<sub>3</sub>, R<sub>4</sub>, R<sub>5</sub>, R_6*;
-3. inadmissible blocks *D_{7,7}, D_{8,8}, ..., D_{14,14}, D_{7,8}, D_{8,9}, ..., D_{13,14}*;
-4. intermediate blocks *B_{7,9}, B_{7,10}, B_{8,10}, B_{9,11}, B_{9, 12}, B_{10, 12}, B_{11, 13}, B_{11, 14}, B_{12, 14}* and *B_{3,5}, B_{3,6}, B_{4,6}*. 
+2. basis matrices *U<sub>10</sub>,U<sub>11</sub>, U<sub>12</sub>, U<sub>13</sub>, U<sub>14</sub>*, and *R<sub>3</sub>, R<sub>4</sub>, R<sub>5</sub>, R<sub>6</sub>;
+3. inadmissible blocks *D<sub>7,7</sub>, D<sub>8,8</sub>, ..., D<sub>14,14</sub>, D<sub>7,8</sub>, D<sub>8,9</sub>, ..., D<sub>13,14</sub>*;
+4. intermediate blocks *B<sub>7,9</sub>, B<sub>7,10</sub>, B<sub>8,10</sub>, B<sub>9,11</sub>, B<sub>9, 12</sub>, B<sub>10, 12</sub>, B<sub>11, 13</sub>, B<sub>11, 14</sub>, B<sub>12, 14</sub>* and *B<sub>3,5</sub>, B<sub>3,6</sub>, B<sub>4,6</sub>*. 
 
 Note that blocks *D<sub>ij</sub>* and
 *B<sub>ij</sub>* that are made redundant
@@ -120,7 +120,7 @@ Value: Whether the H2 matrix is symmetric.
 
 Requirement: 0 (nonsymmetric) or 1 (symmetric).
 
-Note: If the H2 matrix is symmetric, only one partition tree and one set of basis matrices (U<sub>i</sub>/R<sub>i</sub>) are stored in the file used for both rows and columns of the matrix. Due to the symmetry *B<sub>ji</sub> = B<sub>ij</sub><sup>T</sup>* and *D<sub>ji</sub> = D<sub>ji</sub><sup>T</sup>*, only one of the two blocks *B<sub>ij</sub>* *(D<sub>ij</sub>)* and *B<sub>ji</sub>* *(D<sub>ji</sub>)*  for each pair *(i,j)* is stored in this file. There is no specific restriction on which one of the two will be stored.
+Note: If the H2 matrix is symmetric, only one partition tree and one set of basis matrices U<sub>i</sub> and R<sub>i</sub> are stored in the file used for both rows and columns of the matrix. Due to the symmetry *B<sub>ji</sub> = B<sub>ij</sub><sup>T</sup>* and *D<sub>ji</sub> = D<sub>ji</sub><sup>T</sup>*, only one of the two blocks *B<sub>ij</sub>* *(D<sub>ij</sub>)* and *B<sub>ji</sub>* *(D<sub>ji</sub>)*  for each pair *(i,j)* is stored in this file. There is no specific restriction on which one of the two will be stored.
 
 #### 4. num_node_row
 
@@ -265,25 +265,25 @@ Value: JSON object array, of size `num_admissible_pair`. Each object has 5 name/
 
 1. **node_row**
 
-   Value: Index of the row tree node that are associated with the rows of the B matrix.
+   Value: Index of the row tree node that are associated with the rows of the *B* matrix.
 
    Requirement: Non-negative integer, 0 <= `node_row` < `num_node_row`.
 
 2. **node_col**
 
-   Value: Index of the column tree node that are associated with the columns of the B matrix.
+   Value: Index of the column tree node that are associated with the columns of the *B* matrix.
 
    Requirement: Non-negative integer, 0 <= `node_col` < `num_node_col`.
 
 3. **num_row**
 
-   Value: Number of rows of the B matrix.
+   Value: Number of rows of the *B* matrix.
 
    Requirement: Non-negative integer.
 
 4. **num_col**
 
-   Value: Number of columns of the B matrix.
+   Value: Number of columns of the *B* matrix.
 
    Requirement: Non-negative integer.
 
@@ -296,31 +296,31 @@ Value: JSON object array, of size `num_admissible_pair`. Each object has 5 name/
 
 #### 18. D_matrices
 
-Value: JSON object array, of size `num_inadmissible_pair`.  Each object has 4 name/value pairs describing the information of dense inadmissible blocks D<sub>ij</sub> with all inadmissible node pairs. 
+Value: JSON object array, of size `num_inadmissible_pair`.  Each object has 4 name/value pairs describing the information of dense inadmissible blocks *D<sub>ij</sub>* with all inadmissible node pairs. 
 
-Note: For a symmetric H2 matrix, we require that the JSON file first stores the information of diagonal blocks *D_{ii}*, and then stores the information of off-diagonal blocks *D<sub>ij</sub>*. 
+Note: For a symmetric H2 matrix, we require that the JSON file first stores the information of diagonal blocks *D<sub>ii</sub>*, and then stores the information of off-diagonal blocks *D<sub>ij</sub>*. 
 
 1. **node_row**
 
-   Value: Index of the node that is associated with the rows of the D matrix.
+   Value: Index of the node that is associated with the rows of the *D* matrix.
 
    Requirement: Non-negative integer, 0 <= `node_row` < `num_node_row`.
 
 2. **node_col**
 
-   Value: Index of the node that are associated with the columns of the D matrix.
+   Value: Index of the node that are associated with the columns of the *D* matrix.
 
    Requirement: Non-negative integer, 0 <= `node_col` < `num_node_col`.
 
 3. **num_row**
 
-   Value: Number of rows of the D matrix.
+   Value: Number of rows of the *D* matrix.
 
    Requirement: Non-negative integer.
 
 4. **num_col**
 
-   Value: Number of columns of the D matrix.
+   Value: Number of columns of the *D* matrix.
 
    Requirement: Non-negative integer.
 
@@ -328,7 +328,7 @@ Note: For a symmetric H2 matrix, we require that the JSON file first stores the 
 
 ## B. Binary data file
 
-The binary data file stores the basis matrices, B matrices, and D matrices in binary. Little Endian is used. All matrices are stored in row-major style.
+The binary data file stores the basis matrices, *B* matrices, and *D* matrices in binary. Little Endian is used. All matrices are stored in row-major style.
 
 #### 1. Basis matrices for matrix rows
 
@@ -342,11 +342,11 @@ Note: If the H2 matrix is symmetric, these basis matrices for matrix columns are
 
 #### 3. B matrices
 
-The next section of the binary data are the B matrices. The B matrices must be stored in the same order as the B matrices meta information in **B_matrices** (see A.17 above).
+The next section of the binary data are the *B* matrices. The *B* matrices must be stored in the same order as the *B* matrices meta information in **B_matrices** (see A.17 above).
 
 #### 4. D matrices
 
-The next section of the binary data are the D matrices. The D matrices must be stored in the same order as the D matrices meta  information in **D_matrices** (see A.18 above).
+The next section of the binary data are the *D* matrices. The *D* matrices must be stored in the same order as the *D* matrices meta  information in **D_matrices** (see A.18 above).
 
 
 
@@ -368,7 +368,7 @@ Below is a set of auxiliary name/value pairs that are provided and needed by H2P
 
    Requirement: Non-negative integer, and `size_matrix`=`dim_point`*`dim_kernel`.
 
-   Note: For example, the Gaussian kernel (K(x, y) = \exp(-|x-y|^2)) returns a scalar value for a pair of point and `dim_kernel` is 1; the Stokes kernel (K(x, y) = \frac{1}{|x-y|}I + \frac{(x-y)(x-y)^\intercal}{|x-y|^3}) returns a 3-by-3 matrix for a pair of points in 3-dimensional (3D) space and `dim_kernel` is 3.
+   Examples: The Gaussian kernel has dimension 1 and the Stokes kernel has dimension 3.
 
 3. **num_point**
 
@@ -417,8 +417,3 @@ Below is a set of auxiliary name/value pairs that are provided and needed by H2P
      Value:  JSON integer array, of size `num_skeleton_point`. Each value is an index of a skeleton point.
 
      Requirement: these indices should be a subset of the point indices contained by the associated node.
-
-7. **comment**
-
-   Value: additional information on the H2 matrix such as the input parameters for constructing this H2 matrix in H2Pack, i.e., max_points_in_leaf_node, relative_accuracy, is_HSS_matrix, kernel function name, kernel function parameter, etc.
-
