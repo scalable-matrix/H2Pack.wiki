@@ -336,7 +336,7 @@ The next section of the binary data are the basis matrices (U_i/R_i) for matrix 
 
 #### 2. Basis matrices for matrix columns
 
-The next section of the binary data are the basis matrices (V_i/W_i) for matrix columns. These basis matrices must be stored in the same order as their meta information in **basis_matrices_col** (see A.13 above).
+The next section of the binary data are the basis matrices (V_i/S_i) for matrix columns. These basis matrices must be stored in the same order as their meta information in **basis_matrices_col** (see A.13 above).
 
 Note: If the H2 matrix is symmetric, these basis matrices for matrix columns are not stored.
 
@@ -386,11 +386,15 @@ Below is a set of auxiliary name/value pairs that are provided and needed by H2P
 
 5. **permutation_array**
 
-   Value:  JSON object array, of size `num_point`, permutation that reorder the point set in **Object C-4 point_coordinate** to match the ordering of rows/columns of the stored H2 matrix
+   Value:  JSON object array, of size `num_point`, permutation that reorder the point set in **point_coordinate** to match the ordering of rows/columns of the stored H2 matrix
 
    Requirement: A permutation vector containing 0, 1, ..., `num_point-1`
 
-   Note: Input points are often permuted before constructing the H2/HSS matrix, and the values in **Object A-10.3 cluster_head**  and **Object A-10.4 cluster_tail** are based on the permuted coordinates. The i-th value of the point permutation array is the original point index of the i-th permuted point. 
+   Note: Input points are often permuted before constructing the
+   H2 matrix, and the values in **cluster_head** (see A.10.3)
+   and **cluster_tail** (see A.10.4) are based on the permuted
+   coordinates. The i-th value of the point permutation array is the
+   original point index of the i-th permuted point.
 
 6. **skeleton_points**
 
