@@ -397,7 +397,7 @@ An H2 matrix library can store additional information it provides, uses, or need
    permutation of `point_coordinate` to match the ordering
    of the rows and columns of the stored H2 matrix.
 
-   Requirement: A permutation vector containing 0, 1, ..., `num_point-1`
+   Requirement: A permutation vector containing 0, 1, ..., `num_point-1`.
 
    Note: Input points are often permuted before constructing the
    H2 matrix, and the values in `cluster_head` (see A.10.3)
