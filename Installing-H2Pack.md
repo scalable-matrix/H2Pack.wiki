@@ -16,8 +16,8 @@ We have tested the following combinations:
 | Intel Core i5-7300U (AVX2)         | macOS 10.15.4        | GCC 9.2.0  | OpenBLAS 0.3.10 | LAPACK 3.9.0   |
 | AMD Threadripper 2950X (AVX2)      | WSL Ubuntu 20.04 LTS | GCC 9.3.0  | OpenBLAS 0.3.12 | LAPACK 3.9.0   |
 | Intel Xeon W-2104 (AVX-512)        | Ubuntu 20.04.1 LTS   | GCC 9.3.0  | OpenBLAS 0.3.10 | LAPACK 3.9.0   |
-| Huawei Kunpeng 920 （ARMv8)        | Debian 10 (ECS VM)   | GCC 8.3.0  | OpenBLAS 0.3.12 | LAPACK 3.9.0   |
-| Apple M1 （ARMv8)                  | Debian 10 (QEMU VM)  | GCC 8.3.0  | OpenBLAS 0.3.12 | LAPACK 3.9.0   |
+| Huawei Kunpeng 920 (ARMv8)         | Debian 10 (ECS VM)   | GCC 8.3.0  | OpenBLAS 0.3.12 | LAPACK 3.9.0   |
+| Apple M1 (ARMv8)                   | Debian 10 (QEMU VM)  | GCC 8.3.0  | OpenBLAS 0.3.12 | LAPACK 3.9.0   |
 | Fujitsu A64FX (SVE-512)            | CentOS 8.3           | GCC 10.2.0 | OpenBLAS 0.3.13 | LAPACK 3.9.0   |
 
 On x64 processors, Intel Parallel Studio (ICC and MKL) usually gives the best performance. If you do not have or do not wish to use MKL, we recommend you to compile OpenBLAS, which will automatically compile the latest version of LAPACK for you. (If you are using OpenBLAS, it should be compiled with the USE_OPENMP=1 option.) Once you have your compiler and libraries ready, we can download and compile H2Pack. On ARM processors, the performance is not tuned yet.
@@ -41,7 +41,7 @@ Now, just run `make -f <name of your makefile>` to compile H2Pack. If everything
 * `H2Pack/include`: contains all header files needed by an application that uses H2Pack
 * `H2Pack/lib`: contains a static linking library file `libH2Pack.a` and a dynamic linking library file `libH2Pack.so`
 
-At this point, you may want to compile and run the examples in the `example` directory. You may need to change the makefile in that directory in the same way you changed the makefile in the `src` directory.
+At this point, you may want to compile and run the examples in the `examples` directory. You may need to change the makefile in that directory in the same way you changed the makefile in the `src` directory.
 
 Notes for using OpenBLAS:
 * It should be compiled with the `USE_OPENMP=1` option
