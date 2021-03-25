@@ -17,7 +17,7 @@ void H2P_store_to_file(
 );
 ```
 
-This functions requires an auxiliary python script `examples/meta_txt_to_json.py` in the H2Pack directory. Please copy this python script to the working directory of your application. 
+This function requires an auxiliary python script `examples/meta_txt_to_json.py` in the H2Pack directory. Please copy this python script to the working directory of your application. 
 
 ### Reading an H2 representation
 
@@ -47,12 +47,12 @@ void H2P_read_from_file(
 );
 ```
 
-This functions requires an auxiliary python script `examples/meta_json_to_txt.py` in the H2Pack directory. Please copy this python script to the working directory of your application. 
+This function requires an auxiliary python script `examples/meta_json_to_txt.py` in the H2Pack directory. Please copy this python script to the working directory of your application. 
 
 ### H2Pack H2 file storage examples
 
 H2Pack provides two H2 file storage example programs. These example programs are located in the `examples` directory and you can compile all example programs using `make -f GCC-OpenBLAS.make` or `make -f ICC-MKL.make` (see [Installing H2Pack](https://github.com/scalable-matrix/H2Pack/wiki/Installing-H2Pack) for choosing the makefile). 
 
-To generate a set of example H2 storage files, you can run `examples/example_H2.exe`. No running parameter is needed. The generated H2 storage files are `Coulomb_3D_1e-6_meta.json`, `Coulomb_3D_1e-6_aux.json`, and `Coulomb_3D_1e-6.bin`. The generated H2 storage file names can be changed in `examples/example_H2.c`. 
+To generate a set of example H2 storage files, you can run `examples/example_H2.exe`. No parameters are needed. The generated H2 storage files are `Coulomb_3D_1e-6_meta.json`, `Coulomb_3D_1e-6_aux.json`, and `Coulomb_3D_1e-6.bin`. The generated H2 storage file names can be changed in `examples/example_H2.c`. 
 
-To construct an H2Pack structure from a set of H2 storage files, you can run `examples/example_read_H2_file.exe`. No running parameter is needed. The target H2 storage files to read are  `Coulomb_3D_1e-6_meta.json`, `Coulomb_3D_1e-6_aux.json`, and `Coulomb_3D_1e-6.bin`. The target H2 storage file names can be changed in `examples/example_read_H2_file.c`. 
+To construct an H2Pack structure from a set of H2 storage files, you can run `examples/example_read_H2_file.exe`. No parameters are needed. The target H2 storage files to read are  `Coulomb_3D_1e-6_meta.json`, `Coulomb_3D_1e-6_aux.json`, and `Coulomb_3D_1e-6.bin`. The target H2 storage file names can be changed in `examples/example_read_H2_file.c`. 
