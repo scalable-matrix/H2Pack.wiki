@@ -4,7 +4,7 @@ H2 matrices between different H2 matrix packages. Below, the file storage
 format is described.  *This is a proposed format and is subject to change.*
 
 For the application interface and examples, see
-[Using H2 Matrix File Storage](https://github.com/scalable-matrix/H2Pack/wiki/Using-H2-Matrix-File-Storage.md).
+[Using H2 Matrix File Storage](https://github.com/scalable-matrix/H2Pack/wiki/Using-H2-Matrix-File-Storage).
 
 ### Overview
 
