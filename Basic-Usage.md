@@ -50,11 +50,11 @@ The typical usage of H2Pack involves the following ordered steps:
 
 ### Step 0: Add H2Pack header file and compile
 
-To use H2Pack in a C/C++ program, add  `#include "H2Pack.h"` to your source files and add  `-I<H2Pack path>/src/include` to the compiler flags (see the `example` directory for examples).  You can also include `H2Pack_2D_kernels.h` or `H2Pack_3D_kernels.h` to use the optimized kernels provided by H2Pack (see  [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
+To use H2Pack in a C/C++ program, add  `#include "H2Pack.h"` to your source files and add  `-I<H2Pack path>/include` to the compiler flags (see the `example` directory for examples).  You can also include `H2Pack_2D_kernels.h` or `H2Pack_3D_kernels.h` to use the optimized kernels provided by H2Pack (see  [Using and Writing Kernel Functions](https://github.com/scalable-matrix/H2Pack/wiki/Using-and-Writing-Kernel-Functions)  for more information).
 
 ### Step 1: Initialize an H2Pack data structure
 
-Define a pointer to a H2Pack data structure and call `H2P_init()` to initialize the H2Pack data structure. For example, use the following code to initialize a H2Pack data structure for a scalar kernel function for 3D points and set the relative error threshold to be ![](https://latex.codecogs.com/svg.latex?10^{-6}). 
+Define a pointer to an H2Pack data structure and call `H2P_init()` to initialize the H2Pack data structure. For example, use the following code to initialize an H2Pack data structure for a scalar kernel function for 3D points and set the relative error threshold to be ![](https://latex.codecogs.com/svg.latex?10^{-6}). 
 
 ```c
 int pt_dim = 3, krnl_dim = 1;
@@ -65,7 +65,7 @@ H2Pack_p h2pack;
 H2P_init(&h2pack, pt_dim, krnl_dim, QR_REL_NRM, &rel_tol);
 ```
 
-**Note:**`DTYPE` is a macro defined in `src/include/H2Pack_config.h`. `DTYPE` controls the floating point data type used in H2Pack, and by default is defined as `double`. 
+**Note:**`DTYPE` is a macro defined in `include/H2Pack_config.h`. `DTYPE` controls the floating point data type used in H2Pack, and by default is defined as `double`. 
 
 The declaration of `H2P_init()` is:
 
