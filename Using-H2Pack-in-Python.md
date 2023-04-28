@@ -19,7 +19,8 @@ import numpy as np
  
 #  generate random points in a 3D box
 N = 80000
-coord = np.random.uniform(0, 5, size=(3, N))
+pt_dim = 3
+coord = np.random.uniform(0, 1, size=(pt_dim, N))
 
 #  dimension and parameters of the kernel function
 krnl_dim = 1
@@ -30,7 +31,7 @@ A = pyh2pack.H2Mat(kernel="Quadratic_3D", krnl_dim=krnl_dim, pt_coord=coord, pt_
 
 #  H2 matvec
 x = np.random.normal(size=(krnl_dim*N))
-y = A.h2matvec(x)
+y = A.matvec(x)
 
 #  direct matvec for a subset of rows
 start_pt = 8000
